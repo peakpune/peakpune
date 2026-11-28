@@ -2,6 +2,7 @@
 // Top-level pages are hand-set below (headline, line, tag, colour, motif). Place and trek pages use their own name plus a section motif.
 // Dev-only: needs Google Chrome on PATH as google-chrome. The generated PNGs are committed, so CI and Cloudflare never run this.
 // meet.png is a custom poster: regenerate it from scripts/og/meet-poster.html (see that file), not from this script.
+// gaming-cafe.png is also custom (dark cards theme, hand-designed): do not overwrite it from this script.
 //   node scripts/og/generate.mjs
 import { build, ogSlug } from '../build.mjs';
 import { execFileSync } from 'node:child_process';
