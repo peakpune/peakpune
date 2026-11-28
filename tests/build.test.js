@@ -6,23 +6,18 @@ test('escapes HTML and script-closing JSON-LD',()=>{assert.equal(esc('<a href="x
 test('only http(s) links survive',()=>{assert.equal(safeUrl('javascript:alert(1)'),null);assert.equal(safeUrl('https://example.org/'),'https://example.org/');});
 test('title names only the fields the row has',()=>{assert.equal(placeTitle(r),'X <b>, Kothrud, Pune: timings | Peak Pune');});
 test('structured data omits unknown address and unsafe url',()=>{const ld=placeLd(r);assert.equal(ld['@type'],'Museum');assert.ok(!('streetAddress' in ld.address));assert.ok(!('sameAs' in ld));assert.equal(ld.geo.latitude,18.5);});
-test('meet page has a scheduled Event entity and remains indexable in sitemap',()=>{
-  const d=mkdtempSync(join(tmpdir(),'pp-meet-event-'));const urls=build({outDir:d});
-  const h=readFileSync(join(d,'meet/index.html'),'utf8');
-  const graphs=[...h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m=>JSON.parse(m[1]));
-  const event=graphs.flatMap(g=>g['@graph']||[]).find(x=>x['@type']==='Event');
-  assert.deepEqual({name:event.name,eventStatus:event.eventStatus,url:event.url,organizer:event.organizer.name,locality:event.location.address.addressLocality,place:event.location.name,startDate:event.startDate}, {name:"Peak Pune's First Meet",eventStatus:'https://schema.org/EventScheduled',url:'https://peakpune.com/meet/',organizer:'Peak Pune',locality:'Pune',place:'Shivajinagar, Pune',startDate:'2026-11-28T15:30:00+05:30'});
-  assert.equal(event.startDate,'2026-11-28T15:30:00+05:30');
-  assert.ok(event.description.includes('Saturday, 28 November 2026'));
-  assert.equal(event.location.name, 'Shivajinagar, Pune');
-  assert.ok(!JSON.stringify(event).includes('streetAddress'));
-  assert.match(h,/<meta name="robots" content="index,follow/);
-  assert.ok(h.includes('<link rel="canonical" href="https://peakpune.com/meet/">'));
-  assert.ok(readFileSync(join(d,'sitemap.xml'),'utf8').includes('<loc>https://peakpune.com/meet/</loc>'));
-  assert.ok(urls.some(([p])=>p==='/meet/'));
+test('first meet is archived: no /meet page, homepage and Events point to the WhatsApp channel',()=>{
+  const d=mkdtempSync(join(tmpdir(),'pp-meet-archived-'));const urls=build({outDir:d});
+  assert.ok(!urls.some(([p])=>p==='/meet/'));
+  assert.ok(!readFileSync(join(d,'sitemap.xml'),'utf8').includes('peakpune.com/meet/'));
+  for(const path of ['index.html','events/index.html']){
+    const h=readFileSync(join(d,path),'utf8');
+    assert.ok(h.includes('For next meetup'),path);
+    assert.ok(h.includes('https://whatsapp.com/channel/0029VbE00gNEVccC06aRUK2e'),path);
+    assert.ok(!/href="\/meet\/?"/.test(h),path);
+    assert.ok(!/meet-payment|og\/meet\.png|aakash\.kamdi@superyes/i.test(h),path);
+  }
 });
-test('official First Meet appears on upcoming events surface and links to /meet',()=>{const d=mkdtempSync(join(tmpdir(),'pp-official-meet-'));build({outDir:d});const h=readFileSync(join(d,'events/index.html'),'utf8');const card=h.match(/<a class="meet-event-card"[\s\S]*?<\/a>/)?.[0]||'';assert.ok(card);assert.match(card,/href="\/meet\/"/);for(const copy of ['Peak Pune First Meet','Saturday, 28 November 2026','3:30 PM IST','cafe in Shivajinagar','Shivajinagar','10 spots','Rs 150','/og/meet.png'])assert.ok(card.toLowerCase().includes(copy.toLowerCase()),copy);assert.ok(!/5:30|Shivajinagar park|3 spots left|9 filled/i.test(card));});
-test('meet urgency and fresh capacity are truthful across the page, Events card, and homepage',()=>{const d=mkdtempSync(join(tmpdir(),'pp-meet-count-'));build({outDir:d});for(const path of ['meet/index.html','events/index.html','index.html']){const h=readFileSync(join(d,path),'utf8');assert.ok(h.includes('3:30 PM'),path);assert.ok(h.includes('10 spots'),path);assert.ok(h.includes('first come'),path);assert.ok(!/10 open|3 spots left|9 filled|9 spots filled|7 spots left/i.test(h),path);}});
 test('build writes one canonical page per sitemap url',()=>{const d=mkdtempSync(join(tmpdir(),'pp-'));const urls=build({outDir:d});assert.ok(urls.length>30);
   for(const [p] of urls){const f=join(d,p,'index.html');assert.ok(existsSync(f),p);const h=readFileSync(f,'utf8');assert.ok(h.includes(`<link rel="canonical" href="${SITE_URL}${p}">`),p);assert.equal((h.match(/<h1/g)||[]).length,1,p);JSON.parse(h.match(/ld\+json">(.*?)<\/script>/s)[1]);}
   const sm=readFileSync(join(d,'sitemap.xml'),'utf8');assert.equal((sm.match(/<loc>/g)||[]).length,urls.length);assert.ok(!sm.includes('404'));});

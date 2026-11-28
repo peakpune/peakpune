@@ -2,3 +2,7 @@
 # section; the old placeholder page carried a noindex tag, which Search Console flagged.
 /stops /PuneMetroguide/#near-stations 301
 /stops/ /PuneMetroguide/#near-stations 301
+
+# First meet happened; page archived (archive/first-meet-2026-11-28/). 302, not 301: /meet/ may return for the next meet.
+/meet / 302
+/meet/ / 302
