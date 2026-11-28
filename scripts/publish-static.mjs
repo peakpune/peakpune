@@ -32,3 +32,7 @@ writeFileSync(birthdayPage, readFileSync(birthdayPage, 'utf8').trimEnd() + '\n')
 // Same for the gaming cafe page, so GitHub's editor can change its contact details.
 const gamingCafePage = 'public/gaming-cafe/index.html';
 writeFileSync(gamingCafePage, readFileSync(gamingCafePage, 'utf8').trimEnd() + '\n');
+
+// Same for the home page, so GitHub's editor can change its meetup note.
+const homePage = 'public/index.html';
+writeFileSync(homePage, readFileSync(homePage, 'utf8').trimEnd() + '\n');
