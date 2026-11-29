@@ -52,6 +52,7 @@ const HAND = {
   koregaonpark: ['Area guide', 'Koregaon Park', 'Map and guide: restaurants, cafes, bars and parks.', 'map'],
   eastpune: ['Area guide', 'East Pune', 'Map and guide: Kalyani Nagar, Viman Nagar, Kharadi, Magarpatta and more.', 'map'],
   meetups: ['Meetups', 'Pune communities', 'Running, trekking, travel and cycling groups you can join.', 'people'],
+  'enduranceclubs': ['Endurance clubs', 'Run long. Ride far.', 'Free running and cycling clubs in Pune, one on foot, one on two wheels.', 'people'],
   groups: ['Groups', 'Pune WhatsApp groups', 'Channels and group chats for runners, trekkers and travellers, run by their own admins.', 'bubbles'],
   links: ['Links', 'Peak Pune links', 'Instagram, WhatsApp, events, places and communities, in one place.', 'link'],
   manifesto: ['Manifesto', 'Less scrolling. More living.', 'The Peak Pune manifesto.', 'radar'],
