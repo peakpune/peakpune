@@ -39,13 +39,13 @@ const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/,
 const NAV_GROUPS = [
   ['Explore', [['/places/', 'Places', 'Places across Pune'], ['/koregaonpark/', 'Koregaon Park', 'Map guide to the KP area'], ['/eastpune/', 'East Pune', 'Guide to East Pune'], ['/interests/', 'Interests', 'Browse by what you like'], ['/markets/', 'Markets', 'Markets and famous shops'], ['/history/', 'History', 'Sourced history of Pune places'], ['/sky/', 'Sky', 'Moon, eclipses, planets and meteor showers']]],
   ['Outdoors and travel', [['/outdoors/', 'Runs and treks', 'Running loops and treks near Pune'], ['/PuneMetroguide/', 'Metro guide', 'Lines, stations and places nearby']]],
-  ['Community', [['/meetups/', 'Meetups', 'Groups that organise; we link to them'], ['/watch-together/', 'Watch together', 'Pool up for the same film'], ['/about/', 'About Peak Pune', 'Where listings come from']]],
+  ['Community', [['/meetups/', 'Meetups', 'Groups that organise; we link to them'], ['/enduranceclubs/', 'Endurance clubs', 'Running and cycling clubs'], ['/watch-together/', 'Watch together', 'Pool up for the same film'], ['/about/', 'About Peak Pune', 'Where listings come from']]],
 ];
 const MENU_GROUPS = [
   ['Start', [['/', 'Home'], ['/events/', 'Events']]],
   ['Explore', [['/places/', 'Places'], ['/koregaonpark/', 'Koregaon Park'], ['/eastpune/', 'East Pune'], ['/interests/', 'Interests'], ['/markets/', 'Markets'], ['/history/', 'History'], ['/sky/', 'Sky']]],
   ['Outdoors and travel', [['/outdoors/', 'Runs and treks'], ['/PuneMetroguide/', 'Metro guide']]],
-  ['Community', [['/meetups/', 'Meetups'], ['/watch-together/', 'Watch together'], ['/about/', 'About Peak Pune']]],
+  ['Community', [['/meetups/', 'Meetups'], ['/enduranceclubs/', 'Endurance clubs'], ['/watch-together/', 'Watch together'], ['/about/', 'About Peak Pune']]],
 ];
 const TYPE_LABEL = { museum: 'Museums', heritage: 'Heritage and history', temple: 'Temples', bookstore: 'Bookstores', gallery: 'Galleries', 'cultural-centre': 'Cultural centres', archive: 'Archives', cafe: 'Cafes', restaurant: 'Restaurants', bar: 'Bars and brewpubs', sweets: 'Sweets and snacks', park: 'Parks and gardens', zoo: 'Zoo' };
 const TYPE_SINGULAR = { museum: 'Museum', heritage: 'Heritage site', temple: 'Temple', bookstore: 'Bookstore', gallery: 'Art gallery', 'cultural-centre': 'Cultural centre', archive: 'Archive', cafe: 'Cafe', restaurant: 'Restaurant', bar: 'Bar and brewpub', sweets: 'Sweet shop', park: 'Park', zoo: 'Zoo' };
@@ -430,6 +430,7 @@ function meetupsBlock(allRows) {
   const render = (m) => (m.identity_only ? idCard(m) : card(m));
   const rest = rows.filter((m) => m.activity_state !== 'active' && !m.identity_only);
   return `${featured.some((m) => m.identity_only) ? ID_STYLE : ''}<section class="section"><div class="section-head"><h2>Communities to join</h2><p>${featured.length} Pune groups with a public joining page. Rules, costs and group links live on their own sites.</p></div><div class="grid">${featured.map(render).join('')}</div></section>
+<section class="section"><h2>Only the long stuff?</h2><p>Running and cycling clubs, together on one page: <a href="/enduranceclubs/">Endurance clubs in Pune</a>.</p></section>
 <section class="section"><h2>Add your community</h2><p>Run a Pune community and want it listed here? Reach out to the Peak Pune admins in the <a href="https://chat.whatsapp.com/BVTlwmhkqGU4WKzCsZFG95?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener noreferrer">Peak Pune WhatsApp group</a>.</p></section>
 ${rest.length ? `<section class="section"><h2>More communities</h2><div class="grid">${rest.map(card).join('')}</div></section>` : ''}`;
 }
@@ -456,6 +457,7 @@ const STATIC = [
   { file: 'markets', path: '/markets/', fill: 'markets', title: 'Where Pune shops: market areas and standout shops | Peak Pune', description: 'Pune shopping areas from Laxmi Road to FC Road, plus standout retail houses and food institutions, each with a source.', crumbs: [['Markets', '/markets/']] },
   { file: 'sky', path: '/sky/', title: 'Pune sky calendar: moon, eclipses, meteors | Peak Pune', description: 'What to look up for in Pune over the next 3 months: moon phases, eclipses, planets, meteor showers and bright stars, calculated for Pune with times in IST.', crumbs: [['Sky', '/sky/']] },
   { file: 'meetups', path: '/meetups/', fill: 'meetups', ctaShort: true, title: 'Pune communities: running, trekking, travel, cycling', description: 'Pune communities to join: PuneRunners, Pune Trekkers, Karawaan and Morning Pedal, each with a public joining page.', crumbs: [['Meetups', '/meetups/']] },
+  { file: 'enduranceclubs', path: '/enduranceclubs/', ctaShort: true, title: 'Endurance clubs in Pune: running and cycling | Peak Pune', description: "Pune's free endurance clubs: PuneRunners Club for running and Morning Pedal for group cycling. Every pace, free to join; dates and routes live on their own sites.", crumbs: [['Endurance clubs', '/enduranceclubs/']] },
   { file: 'manifesto', path: '/manifesto/', title: 'The manifesto: less scrolling, more living | Peak Pune', description: 'The Peak Pune manifesto: Pune is not boring, you are just looking in the wrong places. Why the radar exists, in our own words.', crumbs: [['Manifesto', '/manifesto/']] },
   { file: 'watch-together', path: '/watch-together/', ctaShort: true, title: 'Watch together: pool up for the same film in Pune | Peak Pune', description: 'Start or join a small pool for a film in Pune. See the headcount for each show, and book your own tickets on District. A guide, not a booking service.', crumbs: [['Watch together', '/watch-together/']] },
   { file: 'partner', path: '/partner/', ctaShort: true, title: 'Work with Peak Pune: cafes, venues, organisers', description: 'Run a cafe, venue, event or community in Pune? Send Peak Pune a short note. Peak Pune is a radar, not a directory, and cannot promise a listing.', crumbs: [['Work with Peak Pune', '/partner/']] },
