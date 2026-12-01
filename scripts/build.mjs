@@ -123,7 +123,7 @@ ${ctaText}
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="foot-brand"><a class="wordmark" href="/">${mark}<span class="sr-only">Peak Pune</span></a><p>Pune's unofficial guide to doing interesting shit. Less scrolling. More living.</p><p class="hash">#PeakPune · #OnlyInPune</p></div>
-<nav aria-label="Sections"><h2>Explore</h2><a href="/places/">Places</a><a href="/map/">City map</a><a href="/koregaonpark/">Koregaon Park</a><a href="/eastpune/">East Pune</a><a href="/history/">History</a><a href="/markets/">Markets</a><a href="/nightout/">NightOut</a><a href="/sky/">Sky</a><a href="/outdoors/">Runs and treks</a><a href="/interests/">Interests</a><a href="/events/">Events</a><a href="/meetups/">Meetups</a><a href="/watch-together/">Watch together</a><a href="/PuneMetroguide/">Pune Metro guide</a><a href="/about/">About Peak Pune</a></nav>
+<nav aria-label="Sections"><h2>Explore</h2><a href="/guide/">Pune guide</a><a href="/places/">Places</a><a href="/map/">City map</a><a href="/koregaonpark/">Koregaon Park</a><a href="/eastpune/">East Pune</a><a href="/history/">History</a><a href="/markets/">Markets</a><a href="/nightout/">NightOut</a><a href="/sky/">Sky</a><a href="/outdoors/">Runs and treks</a><a href="/interests/">Interests</a><a href="/events/">Events</a><a href="/meetups/">Meetups</a><a href="/watch-together/">Watch together</a><a href="/PuneMetroguide/">Pune Metro guide</a><a href="/about/">About Peak Pune</a></nav>
 <nav aria-label="Community"><h2>Join</h2><a href="https://chat.whatsapp.com/BVTlwmhkqGU4WKzCsZFG95?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener noreferrer">Join WhatsApp</a><a href="https://whatsapp.com/channel/0029VbE00gNEVccC06aRUK2e" target="_blank" rel="noopener noreferrer">Channel for updates</a><a href="https://www.reddit.com/r/OurPune/" target="_blank" rel="noopener noreferrer">r/OurPune</a><a class="ig-link" href="https://www.instagram.com/thepeakpune/" target="_blank" rel="noopener noreferrer" aria-label="IG - PeakPune (Peak Pune on Instagram)"><svg class="ig-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span>IG - PeakPune</span></a></nav>
 <nav aria-label="Powered by"><h2>Powered by</h2><a href="https://punerunners.com/" target="_blank" rel="noopener">PuneRunners.com</a><a href="https://punetrekkers.org/" target="_blank" rel="noopener">PuneTrekkers.org</a><a href="https://karawaan.in/" target="_blank" rel="noopener">karawaan.in</a><a href="/powered-by/">About these links</a><a href="/partner/">Work with Peak Pune</a></nav>
 <p class="fine">Place and route details are sourced and dated. Event plans are platform listings, not organiser-confirmed. Map data © OpenStreetMap contributors.</p>
@@ -453,12 +453,36 @@ const shopCard = (s) => `<article class="card"><div class="inner"><span class="e
 const areaCard = (a) => `<article class="card"><div class="inner"><span class="eyebrow">${esc(a.area)}</span><h3>${esc(a.name)}</h3><p><strong>Best for: ${esc(a.best_for)}</strong></p><p>${esc(a.known_for)}</p><p class="note">${esc(a.notes)}</p>${srcChips(a.sources)}</div></article>`;
 
 const nightSpot = (s) => `<article class="card"><div class="inner"><span class="eyebrow">${esc(s.area)}</span><h3>${esc(s.name)}</h3><p><strong>${esc(s.hours)}</strong></p><p class="note">${esc(s.address)}</p>${srcChips([{ label: 'Open in Maps', url: s.maps }, ...s.sources.map(([label, url]) => ({ label, url }))])}</div></article>`;
+
+// Area landing pages built from the same data/nightout/spots.json rows, so every spot keeps its hours, Maps link and source.
+const NIGHT_AREAS = [
+  ['kharadi', 'Kharadi', ['Kharadi']],
+  ['wakad-hinjewadi', 'Wakad and Hinjewadi', ['Wakad', 'Hinjawadi']],
+  ['kondhwa-nibm-undri', 'Kondhwa, NIBM and Undri', ['Kondhwa', 'NIBM', 'Undri']],
+  ['pimpri-chinchwad', 'Pimpri-Chinchwad', ['Pimpri', 'Chinchwad', 'Akurdi', 'Nigdi', 'Pimple Saudagar', 'Pimple Nilakh']],
+  ['baner-balewadi', 'Baner and Balewadi', ['Baner', 'Balewadi']],
+  ['viman-nagar-kalyani-nagar-koregaon-park', 'Viman Nagar, Kalyani Nagar and Koregaon Park', ['Viman Nagar', 'Kalyani Nagar', 'Koregaon Park']],
+  ['camp-old-pune', 'Camp, JM Road and the old city', ['Camp', 'JM Road', 'Sadashiv Peth', 'Deccan Gymkhana']],
+  ['kothrud-pashan-bavdhan', 'Kothrud, Pashan and Bavdhan', ['Kothrud', 'Kothrud and Erandwane', 'Erandwane', 'Bavdhan', 'Pashan']],
+  ['hadapsar-magarpatta', 'Magarpatta and Solapur Road', ['Magarpatta', 'Pune-Solapur Road']],
+];
+const nightAreaLinks = (cur) => NIGHT_AREAS.map(([slug, label]) => (slug === cur ? '' : `<a class="chip" href="/nightout/${slug}/">${esc(label)}</a>`)).join('');
+function nightAreaMain(d, label, areas, slug) {
+  const groups = d.groups.map((g) => ({ ...g, spots: g.spots.filter((x) => areas.includes(x.area)) })).filter((g) => g.spots.length);
+  const n = groups.reduce((a, g) => a + g.spots.length, 0);
+  const secs = groups.map((g) => `<section class="section"><div class="section-head"><h2>${esc(g.title)}</h2><p>${esc(g.blurb)}</p></div><div class="grid">${g.spots.map(nightSpot).join('')}</div></section>`).join('');
+  const hero = `<div class="hero"><div><div class="eyebrow">NightOut</div><h1>Open late in<br><em>${esc(label)}.</em></h1><p class="lede">${n} place${n === 1 ? '' : 's'} in ${esc(label)} listed as open after midnight. Hours are as read from each listing on ${esc(d.read)}.</p></div></div>`;
+  const how = `<section class="section"><div class="section-head"><h2>About these hours</h2></div><p>Hours are copied from each place's own site or its Zomato or District listing, as read on ${esc(d.read)}. Peak Pune has not visited these places, and hours change, so check the listing before you head out. Pune police order pubs and bars to close by 1:30 am. Know a late spot we missed? <a href="/partner/">Tell us</a>.</p></section>`;
+  const more = `<section class="section"><div class="section-head"><h2>Other areas</h2></div><nav class="chips" aria-label="Other areas"><a class="chip" href="/nightout/">All of Pune</a>${nightAreaLinks(slug)}</nav></section>`;
+  return { main: hero + secs + how + more, n, groups };
+}
 function nightoutBlock(d) {
   const jump = d.groups.map((g) => `<a class="chip" href="#${esc(g.id)}">${esc(g.title)}</a>`).join('');
   const groups = d.groups.map((g) => `<section class="section" id="${esc(g.id)}"><div class="section-head"><h2>${esc(g.title)}</h2><p>${esc(g.blurb)}</p></div><div class="grid">${g.spots.map(nightSpot).join('')}</div></section>`).join('');
   const rule = `<section class="section"><div class="section-head"><h2>The 1:30 am rule</h2></div><p>${esc(d.rule.text)} Source: <a href="${esc(d.rule.source[1])}" target="_blank" rel="noopener noreferrer">${esc(d.rule.source[0])}</a>.</p></section>`;
   const how = `<section class="section"><div class="section-head"><h2>About these hours</h2></div><p>Hours are copied from each place's own site or its Zomato or District listing, as read on ${esc(d.read)}. Peak Pune has not visited these places, and hours change, so check the listing before you head out. Know a late spot we missed? <a href="/partner/">Tell us</a>.</p></section>`;
-  return `<nav class="chips" aria-label="On this page">${jump}</nav>${groups}${rule}${how}`;
+  const byArea = `<section class="section"><div class="section-head"><h2>By area</h2><p>The same list, one page per part of the city.</p></div><nav class="chips" aria-label="By area">${nightAreaLinks('')}</nav></section>`;
+  return `<nav class="chips" aria-label="On this page">${jump}</nav>${byArea}${groups}${rule}${how}`;
 }
 
 const STATIC = [
@@ -513,6 +537,18 @@ export function build({ outDir = join(root, 'public'), log = () => {}, dryRun = 
     out(p.path, bareStrip(p.bare, page({ ...p, ctaText: p.bare ? '' : p.ctaShort ? ctaShort : cta, main, ld: [{ '@type': p.ldType || 'WebPage', '@id': SITE_URL + p.path, url: SITE_URL + p.path, name: p.title, description: p.description, isPartOf: { '@id': `${SITE_URL}/#site` }, ...(p.ldType === 'AboutPage' ? { about: { '@id': `${SITE_URL}/#org` } } : {}) }, ...(p.file === 'meet' ? [{ '@type': 'Event', '@id': `${SITE_URL}/meet/#event`, name: "Peak Pune's First Meet", eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', description: `${p.description} Please be on time; no late arrivals. The board game cafe is in Shivajinagar; its exact location is shared in the group after Aakash confirms your spot. Hosted by Shreya, Admin of PeakPune, with co-host Aakash, founder of PeakPune.`, startDate: '2026-11-28T15:30:00+05:30', url: `${SITE_URL}/meet/`, location: { '@type': 'Place', name: 'Shivajinagar, Pune', address: { '@type': 'PostalAddress', addressLocality: 'Pune', addressRegion: 'Maharashtra', addressCountry: 'IN' } }, organizer: { '@id': `${SITE_URL}/#org`, '@type': 'Organization', name: 'Peak Pune', url: `${SITE_URL}/` } }] : []), ...(p.faqHeading ? [faqLd(pageFaq(main, p.faqHeading))] : [])] })));
     // Pages with nothing published yet stay out of the sitemap.
     if (!p.noindex) urls.push([p.path, null]);
+  }
+  {
+    const nd = JSON.parse(read('data/nightout/spots.json'));
+    for (const [slug, label, areas] of NIGHT_AREAS) {
+      const path = `/nightout/${slug}/`;
+      const { main, n, groups } = nightAreaMain(nd, label, areas, slug);
+      const title = `Open late in ${label}, Pune: food and bars after midnight | Peak Pune`;
+      const description = `${n} place${n === 1 ? '' : 's'} in ${label}, Pune listed as open after midnight, with closing times, a Google Maps link and a source for each.`;
+      const list = { '@type': 'ItemList', name: `Open late in ${label}, Pune`, itemListElement: groups.flatMap((g) => g.spots).map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: x.maps })) };
+      out(path, page({ path, title, description, main, current: '/nightout/', crumbs: [['NightOut', '/nightout/'], [label, path]], ctaText: ctaShort, ld: [{ '@type': 'CollectionPage', '@id': SITE_URL + path, url: SITE_URL + path, name: title, description, isPartOf: { '@id': `${SITE_URL}/#site` } }, list] }));
+      urls.push([path, null]);
+    }
   }
   const placesDir = join(outDir, 'places');
   if (!dryRun && existsSync(placesDir)) rmSync(placesDir, { recursive: true });
