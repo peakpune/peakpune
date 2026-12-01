@@ -452,7 +452,7 @@ function historyBlock(rows) {
 const shopCard = (s) => `<article class="card"><div class="inner"><span class="eyebrow">${esc(s.area)}${s.since ? ` · since ${esc(s.since)}` : ''}</span><h3>${esc(s.name)}</h3><p><strong>${esc(s.known_for)}</strong></p><p class="note">${esc(s.note)}</p>${srcChips(s.sources)}</div></article>`;
 const areaCard = (a) => `<article class="card"><div class="inner"><span class="eyebrow">${esc(a.area)}</span><h3>${esc(a.name)}</h3><p><strong>Best for: ${esc(a.best_for)}</strong></p><p>${esc(a.known_for)}</p><p class="note">${esc(a.notes)}</p>${srcChips(a.sources)}</div></article>`;
 
-const nightSpot = (s) => `<article class="card"><div class="inner"><span class="eyebrow">${esc(s.area)}</span><h3>${esc(s.name)}</h3><p><strong>${esc(s.hours)}</strong></p><p class="note">${esc(s.address)}</p>${srcChips(s.sources.map(([label, url]) => ({ label, url })))}</div></article>`;
+const nightSpot = (s) => `<article class="card"><div class="inner"><span class="eyebrow">${esc(s.area)}</span><h3>${esc(s.name)}</h3><p><strong>${esc(s.hours)}</strong></p><p class="note">${esc(s.address)}</p>${srcChips([{ label: 'Open in Maps', url: s.maps }, ...s.sources.map(([label, url]) => ({ label, url }))])}</div></article>`;
 function nightoutBlock(d) {
   const jump = d.groups.map((g) => `<a class="chip" href="#${esc(g.id)}">${esc(g.title)}</a>`).join('');
   const groups = d.groups.map((g) => `<section class="section" id="${esc(g.id)}"><div class="section-head"><h2>${esc(g.title)}</h2><p>${esc(g.blurb)}</p></div><div class="grid">${g.spots.map(nightSpot).join('')}</div></section>`).join('');

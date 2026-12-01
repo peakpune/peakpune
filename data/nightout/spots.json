@@ -20,7 +20,8 @@
        "Zomato",
        "https://www.zomato.com/pune/irani-cafe-camp-area"
       ]
-     ]
+     ],
+     "maps": "https://www.google.com/maps/search/?api=1&query=IRANI+CAFE+-+CAMP&query_place_id=ChIJy04qkVDBwjsRLMPP9WeoZfk"
     },
     {
      "name": "Irani Chai Bun Maska & Dosa",
@@ -36,7 +37,8 @@
        "Zomato",
        "https://www.zomato.com/pune/irani-chai-bun-maska-dosa-pune-solapur-road"
       ]
-     ]
+     ],
+     "maps": "https://www.google.com/maps/search/?api=1&query=Irani+bun+maska+and+dosa&query_place_id=ChIJ4c0NEgDpwjsRzJ5Hw4i-gZk"
     },
     {
      "name": "Tea Post",
@@ -48,7 +50,8 @@
        "District",
        "https://www.district.in/dining/pune/tea-post-jm-road"
       ]
-     ]
+     ],
+     "maps": "https://www.google.com/maps/search/?api=1&query=TeaPost+JM+Road&query_place_id=ChIJb7HMiojBwjsR3VtxHjBKehE"
     },
     {
      "name": "Maratha Mutton Khanawal",
@@ -60,23 +63,8 @@
        "Zomato",
        "https://www.zomato.com/pune/maratha-mutton-khanawal-pune-solapur-road"
       ]
-     ]
-    },
-    {
-     "name": "Mitra Da Dhaba",
-     "area": "Pimpri",
-     "hours": "Open 24 hours",
-     "address": "Monika Apartment, Pimpri",
-     "sources": [
-      [
-       "District",
-       "https://www.district.in/dining/pune/mitra-da-dhaba-pimpri"
-      ],
-      [
-       "Zomato",
-       "https://www.zomato.com/pune/mitra-da-dhaba-pimpri"
-      ]
-     ]
+     ],
+     "maps": "https://www.google.com/maps/search/?api=1&query=Maratha+Mutton+Khanawal+-Unlimited&query_place_id=ChIJmWCVOjnhwjsRSUxKn2ZEPxk"
     },
     {
      "name": "Cafe Deja Vu, Kothrud",
@@ -88,7 +76,8 @@
        "Cafe Deja Vu",
        "https://www.cafedejavu.in/kothrud"
       ]
-     ]
+     ],
+     "maps": "https://www.google.com/maps/search/?api=1&query=Cafe+Deja+Vu+-+Kothrud&query_place_id=ChIJq2JffQC_wjsRv0K9gVIcltY"
     },
     {
      "name": "Cafe Deja Vu, Bavdhan",
@@ -100,19 +89,8 @@
        "Cafe Deja Vu",
        "https://www.cafedejavu.in/"
       ]
-     ]
-    },
-    {
-     "name": "Food Lovers",
-     "area": "Wakad",
-     "hours": "Open 24 hours",
-     "address": "Yashoda Serenia, Hinjewadi Wakad Road",
-     "sources": [
-      [
-       "Zomato",
-       "https://www.zomato.com/pune/food-lovers-1-wakad"
-      ]
-     ]
+     ],
+     "maps": "https://www.google.com/maps/search/?api=1&query=Cafe+Deja+Vu+Bavdhan&query_place_id=ChIJCW5LCpO_wjsRsTXQEZbpiZ4"
     }
    ]
   },
@@ -121,30 +99,6 @@
    "title": "Food till 2 am and later",
    "blurb": "Not 24 hours, but the kitchen stays open into the early morning.",
    "spots": [
-    {
-     "name": "Dhaba MH 12",
-     "area": "Chinchwad",
-     "hours": "12 noon to 9:45 am",
-     "address": "MIDC, near Mohan Nagar Police Chowki",
-     "sources": [
-      [
-       "District",
-       "https://www.district.in/dining/dhabamh12"
-      ]
-     ]
-    },
-    {
-     "name": "Night Queen",
-     "area": "Viman Nagar",
-     "hours": "7 pm to 5 am",
-     "address": "New Airport Road",
-     "sources": [
-      [
-       "Zomato",
-       "https://www.zomato.com/pune/night-queen-viman-nagar"
-      ]
-     ]
-    },
     {
      "name": "The Chef Story",
      "area": "Viman Nagar",
@@ -155,19 +109,8 @@
        "Zomato",
        "https://www.zomato.com/pune/the-chef-story-cafe-restaurant-viman-nagar"
       ]
-     ]
-    },
-    {
-     "name": "Al Madina Biryani House",
-     "area": "Camp",
-     "hours": "10 am to 4 am",
-     "address": "Bhawani Peth, near Gavali Ghota",
-     "sources": [
-      [
-       "Zomato",
-       "https://www.zomato.com/pune/al-madina-biryani-house-camp-area"
-      ]
-     ]
+     ],
+     "maps": "https://www.google.com/maps/search/?api=1&query=The+Chef+Story+cafe+and+restuarant&query_place_id=ChIJK-tlmqfBwjsRXXZauL5h5O4"
     },
     {
      "name": "AK Biryani House",
@@ -179,7 +122,8 @@
        "Zomato",
        "https://www.zomato.com/pune/ak-biryani-house-1-camp-area"
       ]
-     ]
+     ],
+     "maps": "https://www.google.com/maps/search/?api=1&query=A+K+biryani+House&query_place_id=ChIJj8uAUCXBwjsRCKjP2Qvs7WU"
     },
     {
      "name": "G Bhai Hotel",
@@ -191,7 +135,8 @@
        "Zomato",
        "https://www.zomato.com/pune/g-bhai-hotel-and-catering-camp-area"
       ]
-     ]
+     ],
+     "maps": "https://www.google.com/maps/search/?api=1&query=G+Bhai+Hotel&query_place_id=ChIJeeYrcQDBwjsR_V3cc8RLV2M"
     },
     {
      "name": "Itss Yummyy",
@@ -207,43 +152,8 @@
        "Zomato",
        "https://www.zomato.com/pune/itss-yummyy-erandwane"
       ]
-     ]
-    },
-    {
-     "name": "Night Biryani",
-     "area": "Karve Nagar",
-     "hours": "12 noon to 3 am",
-     "address": "Patwardhan Baug, DP Road, near Mhatre Bridge",
-     "sources": [
-      [
-       "Zomato",
-       "https://www.zomato.com/pune/night-biryani-karve-nagar"
-      ]
-     ]
-    },
-    {
-     "name": "Marrakesh",
-     "area": "Wakad",
-     "hours": "11 am to 3 am",
-     "address": "Sahil Vighnesh Residency, Hinjewadi Road",
-     "sources": [
-      [
-       "Zomato",
-       "https://www.zomato.com/pune/marrakesh-1-wakad"
-      ]
-     ]
-    },
-    {
-     "name": "The Chinese Restaurant",
-     "area": "Kothrud",
-     "hours": "1 pm to 2 am",
-     "address": "Maruti Mandir, Karve Road, near Kachare Baug",
-     "sources": [
-      [
-       "Zomato",
-       "https://www.zomato.com/pune/the-chinese-restaurant-kothrud"
-      ]
-     ]
+     ],
+     "maps": "https://www.google.com/maps/search/?api=1&query=Itss+Yummyy&query_place_id=ChIJN8yyGJS_wjsRGxqXJley35U"
     }
    ]
   },
@@ -262,7 +172,8 @@
        "Zomato",
        "https://www.zomato.com/pune/effingut-2-koregaon-park"
       ]
-     ]
+     ],
+     "maps": "https://www.google.com/maps/search/?api=1&query=Effingut+Koregaon+Park+-+Pune%27s+most+loved+craft+brew+pub&query_place_id=ChIJ1-N4hQfBwjsRZXv27ie1i2M"
     },
     {
      "name": "Elephant & Co.",
@@ -274,7 +185,8 @@
        "Zomato",
        "https://www.zomato.com/pune/elephant-co-kalyani-nagar"
       ]
-     ]
+     ],
+     "maps": "https://www.google.com/maps/search/?api=1&query=Elephant+and+Co.+Kalyani+Nagar&query_place_id=ChIJTT4TkhHBwjsRXbFWelNB6MY"
     },
     {
      "name": "Ek Quarter by Kukoo",
@@ -286,7 +198,8 @@
        "District",
        "https://www.district.in/dining/pune/ek-quarter-by-kukoo-kalyani-nagar"
       ]
-     ]
+     ],
+     "maps": "https://www.google.com/maps/search/?api=1&query=Ek+Quarter+%E2%80%93+By+Kukoo&query_place_id=ChIJ_X1y1LnBwjsRyg97lIVAoWk"
     },
     {
      "name": "Dorf Brewhouse",
@@ -302,7 +215,8 @@
        "Zomato",
        "https://www.zomato.com/pune/dorf-brewhouse-baner"
       ]
-     ]
+     ],
+     "maps": "https://www.google.com/maps/search/?api=1&query=Dorf+Brewhouse&query_place_id=ChIJdZ-QQwC_wjsR11uDXVP7MtY"
     },
     {
      "name": "Flo Brew Pub",
@@ -318,7 +232,8 @@
        "Zomato",
        "https://www.zomato.com/pune/flo-brew-pub-balewadi"
       ]
-     ]
+     ],
+     "maps": "https://www.google.com/maps/search/?api=1&query=FLO+Brew+Pub+%28Baner%29&query_place_id=ChIJva5KIwq5wjsRZue4_ZxbLhQ"
     }
    ]
   }
