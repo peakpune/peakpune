@@ -66,6 +66,7 @@ const HAND = {
   interests: ['Interests', 'Pune by interest', 'Treks, running, books, history, food and more.', 'tags'],
   history: ['History', 'History of Pune', 'A sourced timeline in English and Marathi.', 'history'],
   markets: ['Markets', 'Where Pune shops', 'Market areas and standout shops, from Laxmi Road to FC Road.', 'market'],
+  nightout: ['NightOut', 'What is open in the night', 'Pune after midnight: 24-hour spots, late food and bars, with hours and maps.', 'sky'],
   sky: ['Sky', 'Pune sky calendar', 'Moon phases, eclipses, planets and meteor showers for the next 3 months.', 'sky'],
   punemetroguide: ['Metro guide', 'Pune Metro guide', 'Lines, stations, fares and an offline journey planner.', 'metro'],
   404: ['404', 'Closed 1 to 4', 'This page is closed, possibly forever.', 'closed'],
