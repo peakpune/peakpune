@@ -452,8 +452,18 @@ function historyBlock(rows) {
 const shopCard = (s) => `<article class="card"><div class="inner"><span class="eyebrow">${esc(s.area)}${s.since ? ` · since ${esc(s.since)}` : ''}</span><h3>${esc(s.name)}</h3><p><strong>${esc(s.known_for)}</strong></p><p class="note">${esc(s.note)}</p>${srcChips(s.sources)}</div></article>`;
 const areaCard = (a) => `<article class="card"><div class="inner"><span class="eyebrow">${esc(a.area)}</span><h3>${esc(a.name)}</h3><p><strong>Best for: ${esc(a.best_for)}</strong></p><p>${esc(a.known_for)}</p><p class="note">${esc(a.notes)}</p>${srcChips(a.sources)}</div></article>`;
 
+const nightSpot = (s) => `<article class="card"><div class="inner"><span class="eyebrow">${esc(s.area)}</span><h3>${esc(s.name)}</h3><p><strong>${esc(s.hours)}</strong></p><p class="note">${esc(s.address)}</p>${srcChips(s.sources.map(([label, url]) => ({ label, url })))}</div></article>`;
+function nightoutBlock(d) {
+  const jump = d.groups.map((g) => `<a class="chip" href="#${esc(g.id)}">${esc(g.title)}</a>`).join('');
+  const groups = d.groups.map((g) => `<section class="section" id="${esc(g.id)}"><div class="section-head"><h2>${esc(g.title)}</h2><p>${esc(g.blurb)}</p></div><div class="grid">${g.spots.map(nightSpot).join('')}</div></section>`).join('');
+  const rule = `<section class="section"><div class="section-head"><h2>The 1:30 am rule</h2></div><p>${esc(d.rule.text)} Source: <a href="${esc(d.rule.source[1])}" target="_blank" rel="noopener noreferrer">${esc(d.rule.source[0])}</a>.</p></section>`;
+  const how = `<section class="section"><div class="section-head"><h2>About these hours</h2></div><p>Hours are copied from each place's own site or its Zomato or District listing, as read on ${esc(d.read)}. Peak Pune has not visited these places, and hours change, so check the listing before you head out. Know a late spot we missed? <a href="/partner/">Tell us</a>.</p></section>`;
+  return `<nav class="chips" aria-label="On this page">${jump}</nav>${groups}${rule}${how}`;
+}
+
 const STATIC = [
   { file: 'history', path: '/history/', fill: 'history', title: 'History of Pune: a sourced timeline in English and Marathi', description: 'A starter timeline of Pune, from stone tools on the Mutha to the modern city. Every entry cites a named source and is written in English and Marathi.', crumbs: [['History', '/history/']] },
+  { file: 'nightout', path: '/nightout/', fill: 'nightout', ctaShort: true, title: 'Pune NightOut: what is open late at night | Peak Pune', description: 'What is open in Pune at night: places listed as open 24 hours, food past 2 am and bars that stay open till 1:30 am, by area, with the hours and a source for each.', crumbs: [['NightOut', '/nightout/']] },
   { file: 'markets', path: '/markets/', fill: 'markets', title: 'Where Pune shops: market areas and standout shops | Peak Pune', description: 'Pune shopping areas from Laxmi Road to FC Road, plus standout retail houses and food institutions, each with a source.', crumbs: [['Markets', '/markets/']] },
   { file: 'sky', path: '/sky/', title: 'Pune sky calendar: moon, eclipses, meteors | Peak Pune', description: 'What to look up for in Pune over the next 3 months: moon phases, eclipses, planets, meteor showers and bright stars, calculated for Pune with times in IST.', crumbs: [['Sky', '/sky/']] },
   { file: 'meetups', path: '/meetups/', fill: 'meetups', ctaShort: true, title: 'Pune communities: running, trekking, travel, cycling', description: 'Pune communities to join: PuneRunners, Pune Trekkers, Karawaan and Morning Pedal, each with a public joining page.', crumbs: [['Meetups', '/meetups/']] },
@@ -495,6 +505,7 @@ export function build({ outDir = join(root, 'public'), log = () => {}, dryRun = 
     let main = read(`site/pages/${p.file}.html`);
     if (p.fill === 'meetups') main = main.replace('<!--MEETUPS-->', meetupsBlock(publishRows(JSON.parse(read('data/batch-4-meetups/meetups.json')))));
     if (p.fill === 'history') main = main.replace('<!--HISTORY-->', historyBlock(publishRows(JSON.parse(read('data/batch-6-history/history.json')))));
+    if (p.fill === 'nightout') main = main.replace('<!--NIGHTOUT-->', nightoutBlock(JSON.parse(read('data/nightout/spots.json'))));
     if (p.fill === 'markets') { const m = JSON.parse(read('data/batch-7-shopping/shopping.json')); main = main.replace('<!--AREAS-->', publishRows(m.areas).map(areaCard).join('')).replace('<!--RETAIL-->', publishRows(m.shops).filter((s) => s.category === 'retail').map(shopCard).join('')).replace('<!--FOOD-->', publishRows(m.shops).filter((s) => s.category === 'food').map(shopCard).join('')); }
     if (p.fill === 'moments') main = main.replace('<!--MOMENTS-->', momentsBlock(publishRows(JSON.parse(read('data/batch-5-moments-reference/moments.json')))));
     if (p.bare) main = main.replace('<!--MARK-->', mark);

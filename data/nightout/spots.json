@@ -1,0 +1,47 @@
+{
+  "read": "1 December 2026",
+  "groups": [
+    {
+      "id": "all-night",
+      "title": "Open all night",
+      "blurb": "Listed as open 24 hours.",
+      "spots": [
+        {"name": "Latitude, Blue Diamond", "area": "Koregaon Park", "hours": "Open 24 hours", "address": "Blue Diamond, Koregaon Road", "sources": [["Zomato", "https://www.zomato.com/pune/latitude-blue-diamond-koregaon-park"], ["District", "https://www.district.in/dining/pune/latitude-blue-diamond-koregaon-park"]]},
+        {"name": "Irani Cafe", "area": "Camp", "hours": "Open 24 hours", "address": "Nucleus Mall, 1st Church Road", "sources": [["District", "https://www.district.in/dining/pune/irani-cafe-camp-area"], ["Zomato", "https://www.zomato.com/pune/irani-cafe-camp-area"]]},
+        {"name": "Cafe Deja Vu, Kothrud", "area": "Kothrud and Erandwane", "hours": "Open 24x7", "address": "100 ft DP Road, near Mhatre Bridge", "sources": [["Cafe Deja Vu", "https://www.cafedejavu.in/kothrud"]]},
+        {"name": "Cafe Deja Vu, Bavdhan", "area": "Bavdhan", "hours": "Open 24x7", "address": "Mumbai Highway, beside Chellaram Hospital", "sources": [["Cafe Deja Vu", "https://www.cafedejavu.in/"]]},
+        {"name": "Boulevard, The Orchid Hotel", "area": "Balewadi", "hours": "Open 24 hours", "address": "Pune-Bangalore Road, near Balewadi Sports Complex", "sources": [["The Orchid Hotel", "https://www.orchidhotel.com/pune/restaurant.html"]]},
+        {"name": "Three Kitchens, The Ritz-Carlton", "area": "Yerwada", "hours": "Open 24/7", "address": "Golf Course Square, Airport Road", "sources": [["The Ritz-Carlton", "https://www.ritzcarlton.com/en/hotels/pnqrz-the-ritz-carlton-pune/dining/"]]},
+        {"name": "24/7 Gallery Cafe, Hyatt Place", "area": "Hinjewadi", "hours": "Open 24/7", "address": "Rajiv Gandhi Infotech Park, Phase 1", "sources": [["Hyatt Restaurants", "https://www.hyattrestaurants.com/en/pune/restaurant/247-gallery-cafe"]]},
+        {"name": "Food Lovers", "area": "Wakad", "hours": "Open 24 hours", "address": "Yashoda Serenia, Hinjewadi Wakad Road", "sources": [["Zomato", "https://www.zomato.com/pune/food-lovers-1-wakad"]]}
+      ]
+    },
+    {
+      "id": "late-food",
+      "title": "Food past 2 am",
+      "blurb": "Not 24 hours, but the kitchen or counter stays open into the early morning.",
+      "spots": [
+        {"name": "Blue Tokai Coffee Roasters", "area": "Kharadi", "hours": "6 am to 5 am", "address": "Global Business Hub, near EON IT Park", "sources": [["District", "https://www.district.in/dining/pune/blue-tokai-coffee-roasters-kharadi"]]},
+        {"name": "Al Madina Biryani House", "area": "Camp", "hours": "10 am to 4 am", "address": "Bhawani Peth, near Gavali Ghota", "sources": [["Zomato", "https://www.zomato.com/pune/al-madina-biryani-house-camp-area"]]},
+        {"name": "AK Biryani House", "area": "Camp", "hours": "1 pm to 4 am", "address": "Bhawani Peth, near Gavali Ghota", "sources": [["Zomato", "https://www.zomato.com/pune/ak-biryani-house-1-camp-area"]]},
+        {"name": "Itss Yummyy", "area": "Erandwane", "hours": "12 noon to 3 am", "address": "Near Padale Palace", "sources": [["District", "https://www.district.in/dining/pune/itss-yummyy-erandwane"], ["Zomato", "https://www.zomato.com/pune/itss-yummyy-erandwane"]]},
+        {"name": "Night Biryani", "area": "Karve Nagar", "hours": "12 noon to 3 am", "address": "Patwardhan Baug, DP Road, near Mhatre Bridge", "sources": [["Zomato", "https://www.zomato.com/pune/night-biryani-karve-nagar"]]},
+        {"name": "Marrakesh", "area": "Wakad", "hours": "11 am to 3 am", "address": "Sahil Vighnesh Residency, Hinjewadi Road", "sources": [["Zomato", "https://www.zomato.com/pune/marrakesh-1-wakad"]]}
+      ]
+    },
+    {
+      "id": "bars",
+      "title": "Bars and pubs, till 1:30 am",
+      "blurb": "Pune police set 1:30 am as the closing time for pubs and bars. These list 1:30 am as their last hour.",
+      "spots": [
+        {"name": "Effingut", "area": "Koregaon Park", "hours": "12 noon to 1:30 am", "address": "Plot 389, Lane 6", "sources": [["Zomato", "https://www.zomato.com/pune/effingut-2-koregaon-park"]]},
+        {"name": "Koregaon Park Social", "area": "Koregaon Park and Mundhwa", "hours": "11 am to 1:30 am", "address": "The Kopa Mall, North Main Road", "sources": [["Zomato", "https://www.zomato.com/pune/koregaon-park-social-mundhwa"]]},
+        {"name": "Elephant & Co.", "area": "Kalyani Nagar", "hours": "12 noon to 1:30 am", "address": "Metro Traders Compound, off Nagar Road", "sources": [["Zomato", "https://www.zomato.com/pune/elephant-co-kalyani-nagar"]]},
+        {"name": "Ek Quarter by Kukoo", "area": "Kalyani Nagar", "hours": "12 noon to 1:30 am", "address": "Goodwill Enclave, East Avenue", "sources": [["District", "https://www.district.in/dining/pune/ek-quarter-by-kukoo-kalyani-nagar"]]},
+        {"name": "Dorf Brewhouse", "area": "Baner", "hours": "12 noon to 1:30 am", "address": "Capital Building, Pashan Link Road", "sources": [["District", "https://www.district.in/dining/pune/dorf-brewhouse-baner"], ["Zomato", "https://www.zomato.com/pune/dorf-brewhouse-baner"]]},
+        {"name": "Flo Brew Pub", "area": "Balewadi", "hours": "12 noon to 1:30 am", "address": "Elite Premio, Dasara Chowk, near Balewadi High Street", "sources": [["District", "https://www.district.in/dining/pune/flo-brew-pub-balewadi"], ["Zomato", "https://www.zomato.com/pune/flo-brew-pub-balewadi"]]}
+      ]
+    }
+  ],
+  "rule": {"text": "Pune police order pubs, bars and permit rooms to close by 1:30 am. In November 2026 a Koregaon Park pub was shut for staying open past 2 am.", "source": ["The Times of India, 3 Nov 2026", "https://timesofindia.indiatimes.com/city/pune/pune-police-order-koregaon-park-pub-to-shut-down-for-operating-beyond-permitted-hours/articleshow/135473284.cms"]}
+}
