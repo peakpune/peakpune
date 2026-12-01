@@ -4,6 +4,7 @@
 
 ## Explore
 
+- [Pune guide](https://peakpune.com/guide/): start here, every guide in one place
 - [Places](https://peakpune.com/places/): checked places across Pune, by type and neighbourhood
 - [Koregaon Park guide](https://peakpune.com/koregaonpark/): map guide to the KP area
 - [East Pune guide](https://peakpune.com/eastpune/): map guide to East Pune
@@ -11,6 +12,7 @@
 - [Markets](https://peakpune.com/markets/): market areas and famous shops
 - [History](https://peakpune.com/history/): sourced history of Pune places, English and Marathi
 - [Sky](https://peakpune.com/sky/): moon, eclipses, planets and meteor showers visible from Pune
+- [NightOut](https://peakpune.com/nightout/): what is open late in Pune, by area and closing time
 
 ## Outdoors and travel
 
