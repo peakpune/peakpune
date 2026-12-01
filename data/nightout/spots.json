@@ -1,0 +1,924 @@
+{
+  "read": "1 December 2026",
+  "groups": [
+    {
+      "id": "all-night",
+      "title": "Open all night",
+      "blurb": "Listed as open 24 hours.",
+      "spots": [
+        {
+          "name": "RushHrs",
+          "area": "Baner",
+          "hours": "24 hours",
+          "address": "Shop 01, Zunjar Niwas, Main Baner Road, Near Savatamali Mandir, Baner, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/rushhrs-baner"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=RushHrs&query_place_id=ChIJfUZQRte-wjsRVnfG2gsgQF0"
+        },
+        {
+          "name": "Cafe Deja Vu, Bavdhan",
+          "area": "Bavdhan",
+          "hours": "Open 24x7",
+          "address": "Mumbai Highway, beside Chellaram Hospital",
+          "sources": [
+            [
+              "Cafe Deja Vu",
+              "https://www.cafedejavu.in/"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Cafe+Deja+Vu+Bavdhan&query_place_id=ChIJCW5LCpO_wjsRsTXQEZbpiZ4"
+        },
+        {
+          "name": "Irani Cafe",
+          "area": "Camp",
+          "hours": "Open 24 hours",
+          "address": "Nucleus Mall, 1st Church Road",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/irani-cafe-camp-area"
+            ],
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/irani-cafe-camp-area"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=IRANI+CAFE+-+CAMP&query_place_id=ChIJy04qkVDBwjsRLMPP9WeoZfk"
+        },
+        {
+          "name": "Tea Post",
+          "area": "JM Road",
+          "hours": "Open 24 hours",
+          "address": "Pragati Bhavan, Ghole Patil Road",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/tea-post-jm-road"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=TeaPost+JM+Road&query_place_id=ChIJb7HMiojBwjsR3VtxHjBKehE"
+        },
+        {
+          "name": "Hyderabadi Nawabi Biryani House",
+          "area": "Kharadi",
+          "hours": "24 hours",
+          "address": "Shop 1, Ground Floor, Guru Govind Housing Society, Survey 46, Hissa 1A/1B/1, Kharadi, Pune",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/hyderabadi-nawabi-biryani-house-kharadi"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Hyderabadi+Nawabi+Biryani+House&query_place_id=ChIJ24IYYuDDwjsR2oM6RLshhpA"
+        },
+        {
+          "name": "Cafe Deja Vu, Kothrud",
+          "area": "Kothrud and Erandwane",
+          "hours": "Open 24x7",
+          "address": "100 ft DP Road, near Mhatre Bridge",
+          "sources": [
+            [
+              "Cafe Deja Vu",
+              "https://www.cafedejavu.in/kothrud"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Cafe+Deja+Vu+-+Kothrud&query_place_id=ChIJq2JffQC_wjsRv0K9gVIcltY"
+        },
+        {
+          "name": "Cafe New Diamond",
+          "area": "Magarpatta",
+          "hours": "24 hours",
+          "address": "Sasane Colony, Keshav Nagar, Opposite Konark Virtue, Magarpatta, Pune",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/diamond-cafe-magarpatta"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=CAFE+NEW+DIAMOND&query_place_id=ChIJ04Mp9PDBwjsROAJL7_k0KtI"
+        },
+        {
+          "name": "Punjabi Rasoi",
+          "area": "Pimpri",
+          "hours": "24 hours",
+          "address": "Society Sant, Tukaram Nagar, Datta Mandir Road, Near Rohan Heights Housing, Pimpri, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/punjabi-rasoi-1-pimpri"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Punjabi+Rasoi&query_place_id=ChIJL6hoJWe4wjsRgfwTXhtZS6E"
+        },
+        {
+          "name": "Irani Chai Bun Maska & Dosa",
+          "area": "Pune-Solapur Road",
+          "hours": "Open 24 hours",
+          "address": "Kawadipat, Pune-Solapur Road",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/irani-chai-bun-maska-dosa-pune-solapur-road"
+            ],
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/irani-chai-bun-maska-dosa-pune-solapur-road"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Irani+bun+maska+and+dosa&query_place_id=ChIJ4c0NEgDpwjsRzJ5Hw4i-gZk"
+        },
+        {
+          "name": "Maratha Mutton Khanawal",
+          "area": "Pune-Solapur Road",
+          "hours": "Open 24 hours",
+          "address": "Uruli Kanchan Haweli, Pune-Solapur Road",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/maratha-mutton-khanawal-pune-solapur-road"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Maratha+Mutton+Khanawal+-Unlimited&query_place_id=ChIJmWCVOjnhwjsRSUxKn2ZEPxk"
+        }
+      ]
+    },
+    {
+      "id": "late-food",
+      "title": "Food till 2 am and later",
+      "blurb": "Not 24 hours, but the kitchen stays open into the early morning.",
+      "spots": [
+        {
+          "name": "Daisy Carnival Restaurant",
+          "area": "Akurdi",
+          "hours": "Open until 4 am",
+          "address": "Bijali Nagar Road, Near Gurudvar Chowk, Akurdi, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/daisy-carnival-restaurant-akurdi"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Daisy+Carnival+Restaurant&query_place_id=ChIJlabhFcK5wjsRM936VlE_nMQ"
+        },
+        {
+          "name": "Caffee Delicioso",
+          "area": "Baner",
+          "hours": "Open until 2 am",
+          "address": "Shop 1, Pan Card Club Road, Baner, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/caffee-delicioso-baner"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=CAFFEE+DELICIOSO&query_place_id=ChIJM0Oiw_S_wjsR6FBg-LLRnYI"
+        },
+        {
+          "name": "AK Biryani House",
+          "area": "Camp",
+          "hours": "1 pm to 4 am",
+          "address": "Bhawani Peth, near Gavali Ghota",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/ak-biryani-house-1-camp-area"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=A+K+biryani+House&query_place_id=ChIJj8uAUCXBwjsRCKjP2Qvs7WU"
+        },
+        {
+          "name": "G Bhai Hotel",
+          "area": "Camp",
+          "hours": "8:30 am to 3 am",
+          "address": "Amol Sagar Estate, opposite Bhawani Peth",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/g-bhai-hotel-and-catering-camp-area"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=G+Bhai+Hotel&query_place_id=ChIJeeYrcQDBwjsR_V3cc8RLV2M"
+        },
+        {
+          "name": "KNS Burger & Subs",
+          "area": "Chinchwad",
+          "hours": "Open until 2:45 am",
+          "address": "",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/kns-burgers-subs-chinchwad"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=KNS+Burger+%26+Subs&query_place_id=ChIJG6nG0765wjsR-4MggWuab58"
+        },
+        {
+          "name": "The Food Wala Cafe",
+          "area": "Chinchwad",
+          "hours": "Open until 4 am",
+          "address": "Plot 58/59/10, Pimpri Ind. Area, D Ii Block, Midc, Tal. Haveli, Pcmc Ward 50, Near Mohan Nagar Police Chowki, Chinchwad, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/food-wala-chinchwad"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=The+Food+Wala+Cafe&query_place_id=ChIJu2SHRWS5wjsR3W41FkVue9M"
+        },
+        {
+          "name": "Govinda Pure Veg",
+          "area": "Deccan Gymkhana",
+          "hours": "Open until 4 am",
+          "address": "Deccan Zed Bridge, Govind Chowpathi, Gadgil Pul, Ghole Road, Deccan Gymkhana, Pune",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/govinda-deccan-veg-deccan-gymkhana"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Govinda+Pure+Veg&query_place_id=ChIJXfw8uXfAwjsRFkhppbdJ87c"
+        },
+        {
+          "name": "Night Riders",
+          "area": "Dhanori",
+          "hours": "Open until 6:45 am",
+          "address": "Bharat Mata Road, Near fish market, Dhanori, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/night-riders-dhanori"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Night+Riders&query_place_id=ChIJufASGMHGwjsR-eCDOb0bEaE"
+        },
+        {
+          "name": "Itss Yummyy",
+          "area": "Erandwane",
+          "hours": "12 noon to 3 am",
+          "address": "Near Padale Palace",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/itss-yummyy-erandwane"
+            ],
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/itss-yummyy-erandwane"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Itss+Yummyy&query_place_id=ChIJN8yyGJS_wjsRGxqXJley35U"
+        },
+        {
+          "name": "Circle Of Crust",
+          "area": "Hinjawadi",
+          "hours": "Open until 4 am",
+          "address": "2B, 1, Suratwala Mark Plazzo, Hinjawadi, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/circle-of-crust-hinjawadi"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Circle+Of+Crust&query_place_id=ChIJwVTYW3-7wjsRsvp-bw8HE-U"
+        },
+        {
+          "name": "The Cue Lounge Cafe",
+          "area": "Hinjawadi",
+          "hours": "Open until 3 am",
+          "address": "Top Floor, Hulawale Wasti, Near Kisan Maharaj Park, Hinjawadi, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/the-cue-lounge-cafe-2-hinjawadi"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=The+cue+Lounge+Cafe&query_place_id=ChIJ16juOAC7wjsR2S8Oe0qpoJ8"
+        },
+        {
+          "name": "Arabian Grills",
+          "area": "Katraj",
+          "hours": "Open until 2 am",
+          "address": "Shop 41, Bharti Vihar, Near Bharati Vidyapeeth College, Katraj, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/arabian-grills-katraj"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Arabian+Grills&query_place_id=ChIJpXUBSMvrwjsRGhYyHZBLqtk"
+        },
+        {
+          "name": "Shivneri Chaha",
+          "area": "Katraj",
+          "hours": "Open until 4 am",
+          "address": "Survey 14/C, Shop 4, Shreenam Heritage Building, Gujarwadi, Mangadewadi, Katraj, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/shivneri-chaha-katraj"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Shivneri+Chaha&query_place_id=ChIJnXmY983rwjsRI0dbHLryYRA"
+        },
+        {
+          "name": "Amiza Biryani",
+          "area": "Kharadi",
+          "hours": "Open until 2 am",
+          "address": "Shop 3/1, Willtek House, Opposite Zensar IT Tower, Kharadi, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/amiza-biryani-kharadi"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Amiza+Biryani&query_place_id=ChIJo95z7dnDwjsRpBXAAJdTvv4"
+        },
+        {
+          "name": "CAFE COFFEE PICS",
+          "area": "Kharadi",
+          "hours": "Open until 3:30 am",
+          "address": "Shop 6, Om Galaxy Co-Operative Housing Society, Texas Tower Road, Opposite Zensar IT Park, Kharadi, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/cafe-coffee-pics-1-kharadi"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=CAFE+COFFEE+PICS&query_place_id=ChIJta5WtB_DwjsRd8s2cu7hR1w"
+        },
+        {
+          "name": "Coffee Breath Cafe",
+          "area": "Kharadi",
+          "hours": "Open until 4 am",
+          "address": "Shop 3, Global High Street, EON Free Zone, Global Precioso Road, Kharadi, Pune",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/coffee-breath-kharadi"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Coffee+Breath+Cafe&query_place_id=ChIJlXu4FCbDwjsRqisI8ukvlqw"
+        },
+        {
+          "name": "Avi's Biryani",
+          "area": "Kondhwa",
+          "hours": "Open until 4 am",
+          "address": "H 28, Near Maruti Temple, Bibwewadi, Kondhwa, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/avis-biryani-kondhwa"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Avi%27s+Biryani&query_place_id=ChIJK8M8UizrwjsRcXmJMIJ4TJY"
+        },
+        {
+          "name": "Deccan Darbar",
+          "area": "Kondhwa",
+          "hours": "Open until 3:30 am",
+          "address": "10/11, Kapre Mala, Kausar Baugh, Kondhwa, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/deccan-darbar-kondhwa"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Deccan+Darbar+Restaurant+%26+Cafe&query_place_id=ChIJBXYd7ATrwjsRRpBlIXzOQZw"
+        },
+        {
+          "name": "Double Tea Cafe",
+          "area": "Kondhwa",
+          "hours": "Open until 6 am",
+          "address": "SR NO.10, Kapre Mala, Kausar Baugh, Kondhwa, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/double-tea-cafe-kondhwa"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Double+Tea+Cafe&query_place_id=ChIJQbQxSGLqwjsRt5Mj77Bh03U"
+        },
+        {
+          "name": "Mr. Farru's Cafe",
+          "area": "Kondhwa",
+          "hours": "Open until 2 am",
+          "address": "Shop 210, 1st Floor, Konarak Indrayu, Opposite Satyanand Hospital, Kondhwa, Pune",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/mr-farrus-cafe-food-dessert-1-kondhwa"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Mr.farru%27s+cafe+food+%26+Dessert&query_place_id=ChIJe1v_IN7rwjsRQXdoR_LzeDs"
+        },
+        {
+          "name": "Sardarji's Paratha & Chaap House",
+          "area": "Kondhwa",
+          "hours": "Open until 2 am",
+          "address": "Showroom A-1, Majestique Biznow Tower, B G Lonkar Road, Near Yamaha Showroom, Kondhwa, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/sardarjis-paratha-chaap-house-kondhwa"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Sardarji%27s+Paratha+%26+Chaap+House&query_place_id=ChIJzeg44l_rwjsR24huF-SN4Zs"
+        },
+        {
+          "name": "Shraddha Paratha House",
+          "area": "Kothrud",
+          "hours": "Open until 5 am",
+          "address": "Happy Colony, Lane 3, Kothrud, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/the-paratha-house-kothrud"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Shraddha+Paratha+House&query_place_id=ChIJv9BlzOq_wjsRNVHysbKtE9E"
+        },
+        {
+          "name": "Quma cafe",
+          "area": "NIBM",
+          "hours": "Open until 4:15 am",
+          "address": "Survey 38/2B/3A/3, 38/2B/3A/32, Shop C27, Ground Floor, B & C Wing, Mohammadwadi, Near Archana Kohinoor, NIBM Road, Pune",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/quma-cafe-1-nibm-road"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Quma+cafe&query_place_id=ChIJ8zE_vTvrwjsRH8lpmN6iRmE"
+        },
+        {
+          "name": "Swad Kitchen",
+          "area": "Nigdi",
+          "hours": "Open until 2 am",
+          "address": "Near Income Tax Office, Akurdi Station Road, Nigdi, Pune",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/swad-kitchen-nigdi"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=SWAD+KITCHEN+VEG+%26+NON+VEG+FAMILY+RESTURANT&query_place_id=ChIJzcQwM-a5wjsRONJSvtf20mU"
+        },
+        {
+          "name": "Happy da Punjab",
+          "area": "Pashan",
+          "hours": "Open until 3 am",
+          "address": "Survey 28/1, Sutarwadi, Aundh, Pashan, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/happy-da-punjab-pashan"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Happy+da+punjab&query_place_id=ChIJnxmcg5S_wjsRNkTGMbn1Dy8"
+        },
+        {
+          "name": "Tony Dhaba",
+          "area": "Pashan",
+          "hours": "Open until 2 am",
+          "address": "",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/tony-dhaba-nx-pashan"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Tony+Dhaba+Nx+Pashan&query_place_id=ChIJcdnuLbK_wjsRyHjs2CfheMI"
+        },
+        {
+          "name": "Kabab E Roll",
+          "area": "Pimple Nilakh",
+          "hours": "Open until 4 am",
+          "address": "Shop 4, Shivai Complex, Vishal Nagar, Pimple Nilakh, Pune",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/kabab-e-roll-pimple-nilakh"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Kabab+E+Roll&query_place_id=ChIJv66MaiO5wjsRE-B1TpaqxD8"
+        },
+        {
+          "name": "Rollsz",
+          "area": "Pimple Saudagar",
+          "hours": "Open until 4 am",
+          "address": "Shop 8, Royal Imperio Commercial Complex, Kokane Chowk, Rahatni Road, Pimple Saudagar, Pune",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/rollsz-pimple-saudagar"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=ROLLSZ&query_place_id=ChIJ6RFHHt-5wjsRFmJd98TMFLo"
+        },
+        {
+          "name": "The Burger Cafe",
+          "area": "Pimple Saudagar",
+          "hours": "Open until 2:30 am",
+          "address": "Shop 14, Near P K Cycle World, Pimple Saudagar, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/the-burger-cafe-pimple-saudagar"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=The+Burger+Cafe&query_place_id=ChIJ61OENwG5wjsRPvWreabplP0"
+        },
+        {
+          "name": "Bread Bash",
+          "area": "Pimpri",
+          "hours": "Open until 3 am",
+          "address": "6/25, Block C, Near Shalimar Stores, Pimpri, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/bread-bash-pimpri"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=BREAD+BASH+PIMPRI&query_place_id=ChIJd_X5ds65wjsRb07rs2ziyFs"
+        },
+        {
+          "name": "Chai Chaska Cafe",
+          "area": "Pimpri",
+          "hours": "Open until 2 am",
+          "address": "S 54/439, Serial 169B To 174, Ward 20, B Sant Tukaram Nagar, Pimpri, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/the-chai-chaska-pimpri"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Chai+Chaska+Cafe+-+Pimple+Saudagar&query_place_id=ChIJpTOlPAC5wjsRpIvHANZXQrc"
+        },
+        {
+          "name": "Rounak",
+          "area": "Pimpri",
+          "hours": "Open until 4 am",
+          "address": "Indar Nivas C 1/2 Block, Shop 393Indar Nivas C 1/2 Block, Shop 393, Pcmc Ward 71, Pimpri, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/rounak-pimpri"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Rounak&query_place_id=ChIJEeKgr1e4wjsRa16kQZgXF_E"
+        },
+        {
+          "name": "Diamond Biryani",
+          "area": "Sadashiv Peth",
+          "hours": "Open until 5 am",
+          "address": "252 A, Shastri Road, SS Center, Kasba Vishrambag, Opposite Bharati Vidyapeeth University, Sadashiv Peth, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/diamond-restaurant-sadashiv-peth"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Diamond+Biryani&query_place_id=ChIJuXArD8nBwjsRquiCYDXErX4"
+        },
+        {
+          "name": "MH-12 Biryani House",
+          "area": "Sadashiv Peth",
+          "hours": "Open until 2 am",
+          "address": "Manas Society, Sahyadri, IAS Academy, Kasba Vishrambag, Sadashiv Peth, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/the-mk-biryani-house-1-sadashiv-peth"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=MH+-+12+Biryani+House&query_place_id=ChIJYypDmALBwjsR_GjATr8awlo"
+        },
+        {
+          "name": "Night cravers",
+          "area": "Undri",
+          "hours": "Open until 8 am",
+          "address": "Shop 32 B, Survey 5, Ground Floor, City Center Road, Undri, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/night-cravers-undri"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Night+cravers&query_place_id=ChIJO_mKrYjrwjsRSYNt9sZ5UZo"
+        },
+        {
+          "name": "Tealogy Cafe",
+          "area": "Undri",
+          "hours": "Open until 3 am",
+          "address": "",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/tealogy-cafe-undri"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Tealogy+Cafe+Undri&query_place_id=ChIJJWRX0wTrwjsR1z6louyrSQ4"
+        },
+        {
+          "name": "Noste Cafeteria",
+          "area": "Viman Nagar",
+          "hours": "Open until 3 am",
+          "address": "Row House 7, Ward 99, Viman Nagar, Pune",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/noste-cafeteria-viman-nagar"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Noste+Cafeteria&query_place_id=ChIJV1YZ9KbBwjsRY1WaZaP_L8k"
+        },
+        {
+          "name": "Rollfie",
+          "area": "Viman Nagar",
+          "hours": "Open until 4 am",
+          "address": "210/2, Opp, Vimanagar, Konark Nagar Gate Vimanagar, Pune Viman Nagar, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/rollfie-viman-nagar"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Rollfie&query_place_id=ChIJmbaAjQ7BwjsRQuoPaFV5tco"
+        },
+        {
+          "name": "The Chef Story",
+          "area": "Viman Nagar",
+          "hours": "6:30 pm to 4:45 am",
+          "address": "Devkar Plot, opposite Konark Nagar Gate",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/the-chef-story-cafe-restaurant-viman-nagar"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=The+Chef+Story+cafe+and+restuarant&query_place_id=ChIJK-tlmqfBwjsRXXZauL5h5O4"
+        },
+        {
+          "name": "It's Street Coffee",
+          "area": "Wagholi",
+          "hours": "Open until 3 am",
+          "address": "Bakori Road Phata, Wagholi, Pune",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/its-street-coffee-wagholi"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=IT%27S+STREET+COFFEE+WAGHOLI&query_place_id=ChIJ3VJO5GnFwjsRV8iC-5Tykmg"
+        },
+        {
+          "name": "Tea Tasty Cafe",
+          "area": "Wagholi",
+          "hours": "Open until 2 am",
+          "address": "Shop 3, Awhalwadi Road, Kalubai Nagar, Wagholi, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/tea-tasty-cafe-1-wagholi"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=TEA+TASTY+CAFE&query_place_id=ChIJtUhS_ivDwjsRpIZ480qgeyg"
+        },
+        {
+          "name": "Athavani Restaurant & Cafe",
+          "area": "Wakad",
+          "hours": "Open until 3:30 am",
+          "address": "Shop 6, Echoing Greens, Ward 25, Wakad, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/athavani-restaurant-cafe-wakad"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Athavani+Restaurant+%26+Cafe&query_place_id=ChIJBeOnk5a_wjsRl7U2F9mm9BY"
+        },
+        {
+          "name": "Bambir House",
+          "area": "Wakad",
+          "hours": "Open until 6 am",
+          "address": "Shop 6, Prudentia Tower, Shankar Kalate Nagar, Datta Mandir Road, Near Mauli Chowk, Wakad, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/bambir-house-wakad"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Bambir+House+%28Bamboo+Biryani%29&query_place_id=ChIJuX15_tG5wjsRWubV6uoc1jI"
+        },
+        {
+          "name": "Cafe Coffee Hutt",
+          "area": "Wakad",
+          "hours": "Open until 4 am",
+          "address": "Shop 1, Near Wakad Post Office, Vedanta Society, Wakad, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/cafe-coffee-hutt-wakad"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Cafe+Coffee+Hutt&query_place_id=ChIJxaCJN2m5wjsRdZFDJBrsIPc"
+        },
+        {
+          "name": "PK Chai Katta",
+          "area": "Wakad",
+          "hours": "Open until 4 am",
+          "address": "Ward 25, Datta Mandir Road, Wakad, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/pk-chai-katta-snacks-center-wakad"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=PK+Chai+Katta&query_place_id=ChIJ0xXA4qK5wjsRjMXGKbfNCmg"
+        },
+        {
+          "name": "Sigdi Kebab",
+          "area": "Wakad",
+          "hours": "Open until 3:45 am",
+          "address": "Shop 68, Survey 131, Western Avenue, Ward 25, Shivraj Nagar Road, Wakad, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/sigdi-kebab-wakad"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Sigdi+Kebab+-+Authentic+Kebabs+and+Biryani+in+wakad&query_place_id=ChIJx-D7EUS5wjsRO9eX5pZpBXw"
+        },
+        {
+          "name": "UFO Fries and Corn",
+          "area": "Wakad",
+          "hours": "Open until 2 am",
+          "address": "Kaspate Wasti, Shaikh Chowk, Wakad, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/ufo-fries-and-corn-wakad"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=UFO+Fries+and+Corn&query_place_id=ChIJLSlFTOi5wjsRXFAUins2ZZ8"
+        }
+      ]
+    },
+    {
+      "id": "bars",
+      "title": "Bars and pubs, till 1:30 am",
+      "blurb": "Pune police set 1:30 am as the closing time for pubs and bars. These list 1:30 am as their last hour.",
+      "spots": [
+        {
+          "name": "Flo Brew Pub",
+          "area": "Balewadi",
+          "hours": "12 noon to 1:30 am",
+          "address": "Elite Premio, Dasara Chowk, near Balewadi High Street",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/flo-brew-pub-balewadi"
+            ],
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/flo-brew-pub-balewadi"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=FLO+Brew+Pub+%28Baner%29&query_place_id=ChIJva5KIwq5wjsRZue4_ZxbLhQ"
+        },
+        {
+          "name": "Dorf Brewhouse",
+          "area": "Baner",
+          "hours": "12 noon to 1:30 am",
+          "address": "Capital Building, Pashan Link Road",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/dorf-brewhouse-baner"
+            ],
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/dorf-brewhouse-baner"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Dorf+Brewhouse&query_place_id=ChIJdZ-QQwC_wjsR11uDXVP7MtY"
+        },
+        {
+          "name": "Ek Quarter by Kukoo",
+          "area": "Kalyani Nagar",
+          "hours": "12 noon to 1:30 am",
+          "address": "Goodwill Enclave, East Avenue",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/ek-quarter-by-kukoo-kalyani-nagar"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Ek+Quarter+%E2%80%93+By+Kukoo&query_place_id=ChIJ_X1y1LnBwjsRyg97lIVAoWk"
+        },
+        {
+          "name": "Elephant & Co.",
+          "area": "Kalyani Nagar",
+          "hours": "12 noon to 1:30 am",
+          "address": "Metro Traders Compound, off Nagar Road",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/elephant-co-kalyani-nagar"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Elephant+and+Co.+Kalyani+Nagar&query_place_id=ChIJTT4TkhHBwjsRXbFWelNB6MY"
+        },
+        {
+          "name": "Oi Brewhouse",
+          "area": "Kalyani Nagar",
+          "hours": "Open until 1:30 am",
+          "address": "Ground Floor, Solitaire, Near Aga Khan Palace, Kalyani Nagar, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/oi-brewhouse-kalyani-nagar"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Oi+Brewhouse+%F0%9F%8D%BA&query_place_id=ChIJ9S6yn57BwjsR4rwqnWNF7Ug"
+        },
+        {
+          "name": "Kwality Family Resto Bar",
+          "area": "Kharadi",
+          "hours": "Open until 2 am",
+          "address": "Shop 12, Parmar Square, Kharadi, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/kwality-family-resto-bar-1-kharadi"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Kwality+Family+Resto+Bar&query_place_id=ChIJ9x6bcgfDwjsRCmUSZLx5msI"
+        },
+        {
+          "name": "Trillion Restaurant & Bar",
+          "area": "Kharadi",
+          "hours": "Open until 1:30 am",
+          "address": "Office 1, 2, 3, 4, Dynamic Grandstand II, Opposite To Forest County, Tulaja Bhawani Nagar, Haveli, Kharadi, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/trillion-restaurant-and-bar-kharadi"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Trillion+Restaurant+%26+Bar&query_place_id=ChIJR51tDgDDwjsRIxX2oyDTOBw"
+        },
+        {
+          "name": "Effingut",
+          "area": "Koregaon Park",
+          "hours": "12 noon to 1:30 am",
+          "address": "Plot 389, Lane 6",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/effingut-2-koregaon-park"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Effingut+Koregaon+Park+-+Pune%27s+most+loved+craft+brew+pub&query_place_id=ChIJ1-N4hQfBwjsRZXv27ie1i2M"
+        },
+        {
+          "name": "Velvet Kitchen and Club",
+          "area": "Koregaon Park",
+          "hours": "Open until 1:30 am",
+          "address": "Lane 7, 3rd Floor, Out of the World Building, Near ICICI Bank Koregaon Park, Pune",
+          "sources": [
+            [
+              "District",
+              "https://www.district.in/dining/pune/velvet-kitchen-and-club-koregaon-park"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Velvet+Kitchen+and+Club&query_place_id=ChIJSao3vS_BwjsRt0yq2iAYd60"
+        },
+        {
+          "name": "Koconut Tree",
+          "area": "Magarpatta",
+          "hours": "Open until 1:30 am",
+          "address": "5, Konark Icon, Kirtane Baugh, Near Seasons Mall, Magarpatta, Pune",
+          "sources": [
+            [
+              "Zomato",
+              "https://www.zomato.com/pune/koconut-tree-bar-kitchen-magarpatta"
+            ]
+          ],
+          "maps": "https://www.google.com/maps/search/?api=1&query=Koconut+Tree+-+Bar+%26+Seafood+Restaurant&query_place_id=ChIJFTd1RPLBwjsR7Fd6wes7L2Y"
+        }
+      ]
+    }
+  ],
+  "rule": {
+    "text": "Pune police order pubs, bars and permit rooms to close by 1:30 am. In November 2026 a Koregaon Park pub was shut for staying open past 2 am.",
+    "source": [
+      "The Times of India, 3 Nov 2026",
+      "https://timesofindia.indiatimes.com/city/pune/pune-police-order-koregaon-park-pub-to-shut-down-for-operating-beyond-permitted-hours/articleshow/135473284.cms"
+    ]
+  }
+}
