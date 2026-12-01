@@ -37,12 +37,12 @@ export const slugOf = (row) => row.id.replace(/^place-/, '');
 const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
 
 const NAV_GROUPS = [
-  ['Explore', [['/places/', 'Places', 'Places across Pune'], ['/koregaonpark/', 'Koregaon Park', 'Map guide to the KP area'], ['/eastpune/', 'East Pune', 'Guide to East Pune'], ['/interests/', 'Interests', 'Browse by what you like'], ['/markets/', 'Markets', 'Markets and famous shops'], ['/history/', 'History', 'Sourced history of Pune places'], ['/sky/', 'Sky', 'Moon, eclipses, planets and meteor showers'], ['/nightout/', 'NightOut', 'What is open late at night']]],
+  ['Explore', [['/guide/', 'Pune guide', 'Start here: every guide in one place'], ['/places/', 'Places', 'Places across Pune'], ['/koregaonpark/', 'Koregaon Park', 'Map guide to the KP area'], ['/eastpune/', 'East Pune', 'Guide to East Pune'], ['/interests/', 'Interests', 'Browse by what you like'], ['/markets/', 'Markets', 'Markets and famous shops'], ['/history/', 'History', 'Sourced history of Pune places'], ['/sky/', 'Sky', 'Moon, eclipses, planets and meteor showers'], ['/nightout/', 'NightOut', 'What is open late at night']]],
   ['Outdoors and travel', [['/outdoors/', 'Runs and treks', 'Running loops and treks near Pune'], ['/PuneMetroguide/', 'Metro guide', 'Lines, stations and places nearby']]],
   ['Community', [['/meetups/', 'Meetups', 'Groups that organise; we link to them'], ['/enduranceclubs/', 'Endurance clubs', 'Running and cycling clubs'], ['/watch-together/', 'Watch together', 'Pool up for the same film'], ['/about/', 'About Peak Pune', 'Where listings come from']]],
 ];
 const MENU_GROUPS = [
-  ['Start', [['/', 'Home'], ['/events/', 'Events']]],
+  ['Start', [['/', 'Home'], ['/guide/', 'Pune guide'], ['/events/', 'Events']]],
   ['Explore', [['/places/', 'Places'], ['/koregaonpark/', 'Koregaon Park'], ['/eastpune/', 'East Pune'], ['/interests/', 'Interests'], ['/markets/', 'Markets'], ['/history/', 'History'], ['/sky/', 'Sky'], ['/nightout/', 'NightOut']]],
   ['Outdoors and travel', [['/outdoors/', 'Runs and treks'], ['/PuneMetroguide/', 'Metro guide']]],
   ['Community', [['/meetups/', 'Meetups'], ['/enduranceclubs/', 'Endurance clubs'], ['/watch-together/', 'Watch together'], ['/about/', 'About Peak Pune']]],
@@ -63,7 +63,7 @@ const bareStrip = (bare, html) => (bare ? html.replace(/<header class="site-head
 // Meetups uses the short CTA without the review promise.
 const ctaShort = cta.replace(' A person reads every plan before it shows.', '');
 // One quotable sentence that says what the site is. Used in the Organization markup, the home page and /about/.
-export const ENTITY = 'Peak Pune is Pune\'s unofficial guide to doing interesting shit: a city radar with a short list of things worth leaving the house for, plus places, running loops, treks and meetups. We do not organise runs or treks; we point to the people who do.';
+export const ENTITY = 'Peak Pune is Pune\'s unofficial guide to doing interesting shit, and Pune\'s coolest ever club for people who would rather go out and do things: a city radar with a short list of things worth leaving the house for, plus places, running loops, treks and meetups. We do not organise runs or treks; we point to the people who do.';
 // A dated check older than this many days gets a visible warning (added in the browser by app.js).
 const STALE_DAYS = { venue: 30, event: 7 };
 export const staleNote = (date, kind) => (date ? `<p class="stale" data-checked="${esc(date)}" data-max-age="${STALE_DAYS[kind]}" hidden></p>` : '');
@@ -475,6 +475,7 @@ const STATIC = [
   { file: 'moments', path: '/moments/', fill: 'moments', noindex: true, title: 'Peak Pune Moments | Peak Pune', description: 'Genuine Pune moments will appear here after review. Reader submissions are not open yet.', crumbs: [['Moments', '/moments/']] },
   { file: 'links', path: '/links/', bare: true, title: 'Peak Pune links: Instagram, WhatsApp, events, places', description: 'Every Peak Pune link in one place: Instagram, the WhatsApp group and channel, what is on in Pune, places to visit, communities to join and the community list.' },
   { file: 'baddies', path: '/baddies/', faqHeading: 'Questions baddies ask', ctaShort: true, title: 'Pune baddies: girls night out and new friends | Peak Pune', description: 'Pune baddies from every area: Koregaon Park, Kothrud, Baner, Kharadi, Pimpri-Chinchwad and more. Girls night out, women circles, runs, workshops, trips and how to join.', crumbs: [['Baddies', '/baddies/']] },
+  { file: 'guide', path: '/guide/', ldType: 'CollectionPage', title: 'Pune city guide: places, treks, runs, metro, history, clubs | Peak Pune', description: 'Start here for Pune: places to visit, area guides, treks, running routes, the metro, history, markets and the communities to join.', crumbs: [['Pune guide', '/guide/']] },
   { file: 'offline', path: '/offline/', ctaShort: true, title: 'New to Pune? Find your people and get offline | Peak Pune', description: 'Moved to Pune and your circle is small? How newcomers find friends offline: pick one regular slot, go back, and say two lines on the first visit.', crumbs: [['Get offline', '/offline/']] },
   { file: 'women', path: '/women/', ctaShort: true, title: 'Women in Pune: find your people and get offline | Peak Pune', description: 'A page for women in Pune who want to find their people, try new things and get offline, at their own pace. How Peak Pune helps and what to look for.', crumbs: [['For women', '/women/']] },
   { file: 'volunteer', path: '/volunteer/', ctaShort: true, title: 'Volunteer and host in Pune: help make it happen | Peak Pune', description: 'Want to volunteer in Pune, host an event or meetup, or help a community grow? Where to plug in, how to host your first plan, and who to send it to.', crumbs: [['Volunteer and host', '/volunteer/']] },
@@ -498,8 +499,8 @@ export function build({ outDir = join(root, 'public'), log = () => {}, dryRun = 
   const outdoors = publishRows(JSON.parse(read('data/batch-2-outdoors/outdoors.json')));
   const out = (path, html) => { onPage(path, withBase(html)); if (dryRun) return; const f = join(outDir, path.replace(/^\//, ''), path.endsWith('/') ? 'index.html' : ''); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, withBase(html)); };
   const urls = []; // lastmod omitted on purpose: checked_at is a review date, not a content-change date
-  const website = { '@type': 'WebSite', '@id': `${SITE_URL}/#site`, url: `${SITE_URL}/`, name: 'Peak Pune', alternateName: 'PeakPune', inLanguage: 'en-IN', publisher: { '@id': `${SITE_URL}/#org` } };
-  out('/', page({ path: '/', title: 'Peak Pune | Pune\'s unofficial guide to doing interesting shit', description: 'City radar for the interesting side of Pune. A short list of picks, each linked to its source, plus sourced places, running loops, treks and the Pune Metro guide.', main: homeMain(rows, outdoors), ld: [website, faqLd(homeFaq(rows, outdoors.filter((r) => !isTrek(r)), outdoors.filter(isTrek)))], nowStrip: true }));
+  const website = { '@type': 'WebSite', '@id': `${SITE_URL}/#site`, url: `${SITE_URL}/`, name: 'Peak Pune', alternateName: ['PeakPune', 'Pune\'s coolest ever club'], inLanguage: 'en-IN', publisher: { '@id': `${SITE_URL}/#org` } };
+  out('/', page({ path: '/', title: 'Peak Pune: Pune\'s coolest ever club and city guide', description: 'Pune\'s coolest ever club and unofficial city guide. What is on, places, nightlife, running loops, treks and the Pune Metro guide, each linked to its source.', main: homeMain(rows, outdoors), ld: [website, faqLd(homeFaq(rows, outdoors.filter((r) => !isTrek(r)), outdoors.filter(isTrek)))], nowStrip: true }));
   urls.push(['/', null]);
   for (const p of STATIC) {
     let main = read(`site/pages/${p.file}.html`);
@@ -581,7 +582,7 @@ export function build({ outDir = join(root, 'public'), log = () => {}, dryRun = 
     { label: 'Event', rows: events, href: hrefOf },
     { label: 'Community', rows: meetupRows, href: hrefOf },
   ] });
-  out(INTERESTS_PATH, page({ path: INTERESTS_PATH, title: 'Things to do in Pune by interest: treks, running, books, history, food | Peak Pune', description: `Pune listings grouped by hobby: ${interests.shelves.map(([t]) => t.toLowerCase()).join(', ')}. Every card opens its own page.`, crumbs: [['Interests', INTERESTS_PATH]], main: interests.main, ld: [{ '@type': 'WebPage', '@id': SITE_URL + INTERESTS_PATH, url: SITE_URL + INTERESTS_PATH, name: 'Pune by interest', isPartOf: { '@id': `${SITE_URL}/#site` } }] }));
+  out(INTERESTS_PATH, page({ path: INTERESTS_PATH, title: 'Things to do in Pune by interest: treks, running, books | Peak Pune', description: `Pune listings grouped by hobby: ${interests.shelves.map(([t]) => t.toLowerCase()).join(', ')}. Every card opens its own page.`, crumbs: [['Interests', INTERESTS_PATH]], main: interests.main, ld: [{ '@type': 'WebPage', '@id': SITE_URL + INTERESTS_PATH, url: SITE_URL + INTERESTS_PATH, name: 'Pune by interest', isPartOf: { '@id': `${SITE_URL}/#site` } }] }));
   urls.push([INTERESTS_PATH, null]);
   // Pune Metro guide: an Astro route like the rest. Its hashed assets and service worker are written beside it
   // (and reach dist through Astro's publicDir); they are skipped in dryRun, which only enumerates routes.
