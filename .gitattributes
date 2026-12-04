@@ -50,3 +50,11 @@ metro/src/peakpune_metro/ids.gleam   linguist-generated=true
 # Lockfile
 package-lock.json                    linguist-generated=true
 
+
+# Exception: /riverfront/ is hand-written HTML (the build does not produce it), so its diff must stay visible.
+public/riverfront/index.html         linguist-generated=false
+# Share images made by scripts/og/generate.mjs
+public/og/*.png                      linguist-generated=true
+# Third-party library, minified: hidden from diffs and language stats
+public/map/maplibre-gl.js            linguist-vendored=true linguist-generated=true
+public/map/maplibre-gl.css           linguist-vendored=true linguist-generated=true

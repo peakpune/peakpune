@@ -17,7 +17,9 @@ export const SITE_URL = (process.env.SITE_URL || 'https://peakpune.com').replace
 // A project site (https://user.github.io/repo) is served under a sub-path: prefix root links with it.
 export const BASE = new URL(SITE_URL + '/').pathname.replace(/\/+$/, '');
 import { openExternalLinksInNewTab } from './links.mjs';
-export const withBase = (html) => openExternalLinksInNewTab(BASE ? html.replace(/(href|src)="\/(?!\/)/g, `$1="${BASE}/`) : html);
+// Font URLs in page HTML get their content hash, so /fonts/* can be cached for a year (see public/_headers).
+const versionFonts = (html) => html.replace(/(['"(])(\/fonts\/[a-z-]+\.woff2)(?=['")])/g, (_m, q, p) => q + assetUrl(p));
+export const withBase = (html) => openExternalLinksInNewTab(versionFonts(BASE ? html.replace(/(href|src)="\/(?!\/)/g, `$1="${BASE}/`) : html));
 // Search indexing is on: the owner turned it on for launch (2026-11-15).
 //   INDEXING=off npm run build   builds a noindex copy without the sitemap reference
 export const INDEXING = process.env.INDEXING !== 'off';
@@ -109,7 +111,7 @@ ${url === `${SITE_URL}/` ? '<meta name="google-site-verification" content="Dm6js
 <meta name="twitter:image" content="${SITE_URL}${ogImagePath(path)}">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${assetUrl('/fonts/fraunces.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assetUrl('/tokens.css')}">
 ${map ? `<link rel="stylesheet" href="${assetUrl('/map/maplibre-gl.css')}">\n` : ''}
 ${jsonLd({ '@context': 'https://schema.org', '@graph': graph })}
@@ -128,7 +130,7 @@ ${ctaText}
 <nav aria-label="Powered by"><h2>Powered by</h2><a href="https://punerunners.com/" target="_blank" rel="noopener">PuneRunners.com</a><a href="https://punetrekkers.org/" target="_blank" rel="noopener">PuneTrekkers.org</a><a href="https://karawaan.in/" target="_blank" rel="noopener">karawaan.in</a><a href="/powered-by/">About these links</a><a href="/partner/">Work with Peak Pune</a></nav>
 <p class="fine">Place and route details are sourced and dated. Event plans are platform listings, not organiser-confirmed. Map data © OpenStreetMap contributors.</p>
 </div></footer>
-<script type="module" src="${assetUrl('/app.js')}"></script>${plans ? `<script type="module" src="${assetUrl('/plans.js')}"></script>` : ''}${nowStrip ? `<script type="module" src="${assetUrl('/lib/pune-now.js')}"></script>` : ''}${map ? `<script defer src="${assetUrl('/map/maplibre-gl.js')}"></script><script type="module" src="${assetUrl(map === 'kp' ? '/koregaonpark/kp-map.js' : map === 'ep' ? '/eastpune/ep-map.js' : '/map/map.js')}"></script>` : ''}
+<script type="module" src="${assetUrl('/app.js')}"></script>${plans ? `<script type="module" src="${assetUrl('/plans.js')}"></script>` : ''}${nowStrip ? `<link rel="modulepreload" href="/lib/pune-now-model.js"><link rel="modulepreload" href="/lib/astro.js"><script type="module" src="${assetUrl('/lib/pune-now.js')}"></script>` : ''}${map ? `<script defer src="${assetUrl('/map/maplibre-gl.js')}"></script><script type="module" src="${assetUrl(map === 'kp' ? '/koregaonpark/kp-map.js' : map === 'ep' ? '/eastpune/ep-map.js' : '/map/map.js')}"></script>` : ''}
 <script data-goatcounter="https://peakpune.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -18,3 +18,13 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
+
+# Caching. HTML keeps Cloudflare's default (revalidate every visit) so new pages show at once.
+# Only URLs that change whenever their content changes may be cached for a year:
+#   /_astro/*  Astro bundles, content-hashed file names
+#   /fonts/*   every reference carries ?v=<content hash> (enforced by tests/assets.test.js)
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
