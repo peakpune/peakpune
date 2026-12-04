@@ -50,7 +50,7 @@ This is the question that decides how to review a pull request.
 | `scripts/` | Everything. The build, validators and the offline browser check. | none |
 | `tests/` | Everything. `node:test` suites. | none |
 | `metro/` | `src/*.gleam`, `test/`, `gleam.toml`, `entry.mjs`, README. | `dist/planner.js`, `src/peakpune_metro/data.gleam`, `ids.gleam` |
-| `public/` | `tokens.css`, `app.js`, `plans.js`, `filters.js`, `share.js`, `fonts/`, `og.png`, `data/plans.json` (reviewed snapshot) | all `*.html`, `_astro/`, `lib/`, `calendar/`, `PuneMetroguide/*.js`, `sitemap.xml`, `robots.txt`, `site.webmanifest`, `icon.svg` |
+| `public/` | `tokens.css`, `app.js`, `plans.js`, `filters.js`, `share.js`, `fonts/`, `og.png`, `data/plans.json` (reviewed snapshot), `riverfront/index.html`, `_headers`, `_redirects` | all other `*.html`, `_astro/`, `lib/`, `calendar/`, `PuneMetroguide/*.js`, `sitemap.xml`, `robots.txt`, `site.webmanifest`, `icon.svg` |
 | `peakpuneapp/`, `punepedia/` | Separate Android projects. Not part of the site build or deploy. | none |
 
 ## Data to page: the publication gate
@@ -97,3 +97,9 @@ gitGraph
 - Branch names: `feat/…`, `fix/…`, `docs/…`, `data/…`. One idea per pull request.
 
 See [`REVIEWING.md`](REVIEWING.md) for how to review one quickly, and [`STACK.md`](STACK.md) for why these tools.
+
+## Caching
+
+HTML is revalidated on every visit, so new pages show at once. `/_astro/*` (content-hashed file names) and `/fonts/*`
+(every reference carries `?v=<content hash>`, which the build adds) are cached for a year; see `public/_headers`.
+`tests/assets.test.js` fails if a font URL is missing its hash or carries a stale one.

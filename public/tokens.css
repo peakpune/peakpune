@@ -2,8 +2,10 @@
    Flat colour blocks, 4 px Ink outlines, pill navigation with a Brick current tab, Ink pill buttons.
    Light ground only: no dark mode, no blends, no glass effects.
    Spacing sits on a 4 px grid. Type scale follows the kit: 88/56/40/23/18/14/12. */
-@font-face{font-family:Fraunces;src:url('fonts/fraunces.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
-@font-face{font-family:Inter;src:url('fonts/inter.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+/* Font URLs carry a content hash (?v=) so they can be cached for a year; tests/assets.test.js fails if a font changes without it.
+   Fraunces has its unused SOFT and WONK axes pinned at their defaults; Inter keeps weights 400 to 900, the range the pages use. */
+@font-face{font-family:Fraunces;src:url('fonts/fraunces.woff2?v=1791145ed379') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url('fonts/inter.woff2?v=8f8c5a454c04') format('woff2');font-style:normal;font-weight:400 900;font-display:swap}
 
 :root{
   --ink:#1C1410;--paper:#F6EFE2;--brick:#B8381F;--haldi:#E8A317;--sage:#C9D6B5;--clay:#D9B99B;--white:#fff;
