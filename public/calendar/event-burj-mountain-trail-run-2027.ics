@@ -4,12 +4,16 @@ PRODID:-//Peak Pune//Events//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:BURJ Mountain Trail Run
+X-WR-TIMEZONE:Asia/Kolkata
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
 UID:event-burj-mountain-trail-run-2027@peakpune.com
 DTSTAMP:20261207T000000Z
 SUMMARY:BURJ Mountain Trail Run
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270125
+GEO:18.4036;73.8485
 LOCATION:New Katraj Tunnel\, Shindewadi\, Pune
 DESCRIPTION:A mountain trail race on the Sahyadri ridges near Pune\, from 1
  0K up to 100 miles. Start times differ by distance. Fri 22 to Sun 24 Jan 2

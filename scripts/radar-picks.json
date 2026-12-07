@@ -71,7 +71,8 @@
   "expires_at": "2026-12-13T23:59:00+05:30",
   "start_date": "2026-12-13",
   "address": "Pune",
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "price_kind": "unknown"
  },
  {
   "id": "ekal-run-pune-2027",
@@ -90,7 +91,12 @@
   "start": "2027-01-03T04:00:00+05:30",
   "end": "2027-01-03T10:30:00+05:30",
   "address": "Shree Shiv Chhatrapati Sports Complex, National Games Park, Mahalunge, Pune",
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "area": "Mahalunge",
+  "lat": 18.5737,
+  "lon": 73.7619,
+  "geo": "exact",
+  "price_kind": "unknown"
  },
  {
   "id": "burj-mountain-trail-run-2027",
@@ -109,6 +115,11 @@
   "end": "2027-01-24",
   "address": "New Katraj Tunnel, Shindewadi, Pune",
   "checked_at": "2026-12-07",
-  "ics_note": "Saved as a three-day, date-only entry. Start times differ by distance, so check the organiser page. Checked against the organiser page on 2026-12-07."
+  "ics_note": "Saved as a three-day, date-only entry. Start times differ by distance, so check the organiser page. Checked against the organiser page on 2026-12-07.",
+  "area": "Katraj",
+  "lat": 18.4036,
+  "lon": 73.8485,
+  "geo": "approx",
+  "price_kind": "unknown"
  }
 ]

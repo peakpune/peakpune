@@ -570,3 +570,17 @@ html{scroll-padding-top:88px}
 .cal-plan h4{margin:0}
 .cal-plan .rdate{display:block}
 .facts dd .pill{display:inline-block;margin-bottom:var(--s2)}
+/* Event map and browse views */
+.evmap{display:block;width:100%;max-width:520px;height:auto;margin:0 0 var(--s6)}
+.evmap .mf{fill:var(--white);stroke:var(--ink);stroke-width:2.5}
+.evmap .mp{fill:var(--haldi);stroke:var(--ink);stroke-width:2.5}
+.evmap .mp.approx{stroke-dasharray:4 3}
+.evmap .mt{font:700 13px var(--body);fill:var(--ink)}
+.evmap .ml{font:700 11px var(--body);fill:var(--ink-soft);letter-spacing:.06em}
+.evmap .ms{stroke:var(--ink);stroke-width:3}
+.evmap a{cursor:pointer}
+.evmap-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s4)}
+.evmap-list li{display:flex;gap:var(--s3);align-items:flex-start}
+.evmap-list .mn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--haldi);border:2px solid var(--ink);font:700 13px/24px var(--body);text-align:center}
+.cal-sub{display:flex;flex-wrap:wrap;gap:var(--s3);margin:var(--s4) 0}
+.evmap .mg{stroke:var(--rule);stroke-width:1}

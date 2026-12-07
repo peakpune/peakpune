@@ -24,8 +24,11 @@
 - [Meetups](https://peakpune.com/meetups/): groups that organise; Peak Pune links to them
 - [Events](https://peakpune.com/events/): what is on, with source links
 - [Run, ride, trek events](https://peakpune.com/events/fitness/): races, trail runs and treks near Pune, read from the organiser page
+- [Calendar](https://peakpune.com/calendar/): checked plans by week and month, with a subscribable calendar feed
+- [Today](https://peakpune.com/events/today/), [this weekend](https://peakpune.com/events/weekend/), [free](https://peakpune.com/events/free/), [by area](https://peakpune.com/events/area/) and [map](https://peakpune.com/events/map/): other ways into the same hand-picked plans
 - [Events feed, JSON](https://peakpune.com/calendar/events.json): the current hand-picked list, read-only, each row with its source link
 - [Events, plain text](https://peakpune.com/calendar/events.md): the same list as markdown
+- [Subscribe, checked plans only (.ics)](https://peakpune.com/calendar/peak-pune-checked-plans.ics)
 - [Calendar file, all dated picks](https://peakpune.com/calendar/peak-pune-events.ics)
 - [Watch together](https://peakpune.com/watch-together/): pool up for the same film
 - [About](https://peakpune.com/about/): where listings come from

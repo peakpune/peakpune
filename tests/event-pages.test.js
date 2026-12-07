@@ -29,3 +29,19 @@ test('fitness page and sitemap', () => {
   assert.match(sm, /<loc>https:\/\/peakpune\.com\/events\/fitness\/<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   assert.match(sm, /<loc>https:\/\/peakpune\.com\/calendar\/<\/loc>/);
 });
+test('browse views exist, the empty free view stays out of the sitemap, and the map holds no third party', () => {
+  for (const v of ['today', 'weekend', 'free', 'area', 'map']) assert.ok(existsSync(`public/events/${v}/index.html`), v);
+  const sm = read('public/sitemap.xml');
+  const hasFree = feed.events.some((e) => e.price_kind === 'free');
+  assert.equal(sm.includes('/events/free/'), hasFree);
+  if (!hasFree) assert.match(read('public/events/free/index.html'), /content="noindex/);
+  const map = read('public/events/map/index.html');
+  assert.ok(!/maplibre|tiles\./i.test(map));
+  for (const e of feed.events.filter((x) => x.lat != null)) assert.ok(map.includes(`/events/${e.id}/`), e.id);
+});
+test('subscribe feed holds only checked plans and carries a daily refresh hint', () => {
+  const ics = read('public/calendar/peak-pune-checked-plans.ics');
+  assert.match(ics, /REFRESH-INTERVAL/);
+  const n = ics.split('BEGIN:VEVENT').length - 1;
+  assert.equal(n, feed.events.filter((e) => e.status === 'listed-on-source').length);
+});
