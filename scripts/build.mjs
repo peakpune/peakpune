@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { publishAuditedRows } from '../public/lib/publication.js';
 import { googleUrl, ics, icsPath, when, ALL_ICS_PATH } from './calendar.mjs';
 import { buildMetroGuide, writeMetroAssets, GUIDE_PATH } from './metro-guide.mjs';
+import { FITNESS_PATH, EVENTS_JSON, EVENTS_MD, eventPath, eventMdPath, eventPage, eventMarkdown, eventsIndexMarkdown, eventsFeed, fitnessMain, calendarMain, CALENDAR_PATH, CHECKED_ICS } from './event-pages.mjs';
 import { buildStops, buildInterests, INTERESTS_PATH } from './discover-pages.mjs';
 
 // Astro bundles this module; cwd remains the project root in both build paths.
@@ -336,9 +337,10 @@ const RADAR_PICKS = JSON.parse(read('scripts/radar-picks.json'));
 const STATUS = { checked: ['LISTED ON SOURCE', 'ok'], registration: ['CHECK REGISTRATION', 'warn'], pending: ['DATE UNCONFIRMED', 'warn'] };
 const FREQS = [['Crazy nights', '/events/', 'Underground gigs, techno, DJ sets, house parties, live music, comedy nights.'], ['Adventures', '/outdoors/#treks', 'Night treks, camping, waterfalls, road trips, offbeat trails, sunrise rides.'], ['Food chaos', '/interests/', 'Pop-ups, hidden food spots, midnight food scenes, food festivals, unusual experiences.'], ['Subcultures', '/interests/', 'Skateboarding, street art, photography walks, underground communities, creative gatherings.'], ['Weird + wonderful', '/events/', 'Experimental workshops, unusual popups, immersive experiences, quirky competitions.'], ['Spontaneous plans', '/meetups/', 'Pickup football, badminton groups, spontaneous meetups, open mics, community hangouts.']];
 export const radarEvents = (now = Date.now()) => RADAR_PICKS.filter((p) => Date.parse(p.expires_at) >= now).map((p) => ({ id: `event-${p.id}`, name: p.name, summary: `${p.desc} ${p.date}, ${p.venue}.`, start_date: p.start_date, start: p.start, end: p.end, address: p.address, url_deep: p.url, checked_at: p.checked_at, status: p.status === 'checked' ? 'verified' : 'partial', note: p.ics_note || 'Picked by hand and checked against the linked listing on ' + p.checked_at + '. Dates, times and registration can change: confirm on the listing before you go.' }));
+function radarCard(p) { const [label, tone] = STATUS[p.status]; return `<article class="radar-card" data-expires="${esc(p.expires_at)}"><p class="rmeta">${esc(p.territory)}<span class="rdate">${esc(p.date)}</span></p><h3><a href="${eventPath(p)}">${esc(p.name)}</a></h3><p class="venue">${esc(p.venue)} · ${esc(p.price)}</p><p class="desc">${esc(p.desc)}</p>${p.caveat ? `<p class="caveat">${esc(p.caveat)}</p>` : ''}<p class="rcal"><a href="${icsPath({ id: `event-${p.id}` })}" download>Add to calendar (.ics)</a></p><div class="foot"><span class="pill ${tone}">${label}</span><a href="${esc(p.url)}" rel="noopener">${esc(p.link)} ↗</a></div></article>`; }
 export function radarBoard(now = Date.now(), more = true) {
   const live = RADAR_PICKS.filter((p) => Date.parse(p.expires_at) >= now);
-  const cards = live.map((p) => { const [label, tone] = STATUS[p.status]; return `<article class="radar-card" data-expires="${esc(p.expires_at)}"><p class="rmeta">${esc(p.territory)}<span class="rdate">${esc(p.date)}</span></p><h3>${esc(p.name)}</h3><p class="venue">${esc(p.venue)} · ${esc(p.price)}</p><p class="desc">${esc(p.desc)}</p>${p.caveat ? `<p class="caveat">${esc(p.caveat)}</p>` : ''}<p class="rcal"><a href="${icsPath({ id: `event-${p.id}` })}" download>Add to calendar (.ics)</a></p><div class="foot"><span class="pill ${tone}">${label}</span><a href="${esc(p.url)}" rel="noopener">${esc(p.link)} ↗</a></div></article>`; }).join('');
+  const cards = live.map(radarCard).join('');
   return `<section class="section" id="radar" aria-label="What is on the radar"><div class="section-head"><h2>What is on the radar</h2><p>A short list for the next two weeks. Check dates and prices before you go.</p>${more ? '<a class="more" href="/events/">Events page</a>' : ''}</div>${live.length ? staleNote(live[0].checked_at, 'event') : ''}<div class="radar-cards">${cards}</div><p class="note radar-empty"${live.length ? ' hidden' : ''}>Nothing has passed the test yet this week. The scan continues.</p><p class="note">This is not an automatic feed, so the list can be short and can change.${live.length ? ` <a href="${ALL_ICS_PATH}" download>Add every pick to your calendar (.ics)</a>` : ''}</p></section>`;
 }
 function homeMain(places, outdoors) {
@@ -576,6 +578,32 @@ export function build({ outDir = join(root, 'public'), log = () => {}, dryRun = 
     const dated = events.filter((e) => when(e));
     for (const e of dated) writeFileSync(join(outDir, icsPath(e)), ics([e], safeUrl, e.name));
     writeFileSync(join(outDir, ALL_ICS_PATH), ics(dated, safeUrl));
+  }
+  {
+    // Per-event pages, plain-text copies, a read-only JSON feed and the fitness page. Hand-picked rows only.
+    const live = RADAR_PICKS.filter((p) => Date.parse(p.expires_at) >= buildNow);
+    const lastChecked = RADAR_PICKS.map((p) => p.checked_at).sort().at(-1); // a data date, so the sitemap does not change with the clock
+    for (const p of live) {
+      const ep = eventPage({ p, SITE_URL, esc, safeUrl, icsPath, STATUS, staleNote });
+      out(ep.path, page({ path: ep.path, current: '/events/', title: ep.title, description: ep.description, main: ep.main, crumbs: ep.crumbs, ld: ep.ld, ogType: 'article', ctaText: ctaShort }));
+    }
+    const calCards = [['Running', 'Pune race calendar', 'Marathons, half marathons and 10Ks in and around Pune, kept by PuneRunners Club.', 'https://punerunners.com/races/', 'punerunners.com'], ['Trekking', 'Upcoming treks', 'Weekend treks and camps posted by Pune Trekkers, a free volunteer-run group.', 'https://punetrekkers.org/treks', 'punetrekkers.org'], ['Trips', 'Upcoming trips', 'Paid treks, camping and group trips from Pune, run by Karawaan.', 'https://karawaan.in/events', 'karawaan.in']].map(([k, t, d, h, g]) => `<a class="card link-card" href="${h}" rel="noopener"><div class="inner"><span class="eyebrow">${k}</span><h3>${t}</h3><p>${d}</p><span class="go">${g}</span></div></a>`).join('');
+    const fdesc = 'Races, trail runs and treks in and near Pune, read from the organiser or registration page. Short, hand-picked, with source links and calendar files.';
+    out(FITNESS_PATH, page({ path: FITNESS_PATH, current: '/events/', title: 'Running, trek and cycling events in Pune | Peak Pune', description: fdesc, crumbs: [['Events', '/events/'], ['Run, ride, trek', FITNESS_PATH]], main: fitnessMain({ live, esc, cardOf: radarCard, calendarCards: calCards }), ld: [{ '@type': 'CollectionPage', '@id': SITE_URL + FITNESS_PATH, url: SITE_URL + FITNESS_PATH, name: 'Running, trek and cycling events in Pune', description: fdesc, isPartOf: { '@id': `${SITE_URL}/#site` } }], ctaText: ctaShort }));
+    {
+      const checked = live.filter((p) => p.status === 'checked');
+      const cdesc = 'Checked Pune plans by week and month, each with its source link and a calendar file. Hand-picked, not an automatic feed.';
+      out(CALENDAR_PATH, page({ path: CALENDAR_PATH, current: '/events/', title: 'Pune events calendar: checked plans by week and month | Peak Pune', description: cdesc, crumbs: [['Calendar', CALENDAR_PATH]], main: calendarMain({ plans: checked, now: buildNow, esc, safeUrl, icsPath }), ld: [{ '@type': 'CollectionPage', '@id': SITE_URL + CALENDAR_PATH, url: SITE_URL + CALENDAR_PATH, name: 'Pune plans calendar', description: cdesc, isPartOf: { '@id': `${SITE_URL}/#site` } }], ctaText: ctaShort }));
+      urls.push([CALENDAR_PATH, lastChecked]);
+      if (!dryRun) writeFileSync(join(outDir, CHECKED_ICS), ics(events.filter((e) => e.status === 'verified' && when(e)), safeUrl));
+    }
+    urls.push([FITNESS_PATH, lastChecked]);
+    const evUrl = urls.find(([p]) => p === '/events/'); if (evUrl) evUrl[1] = lastChecked;
+    if (!dryRun) {
+      writeFileSync(join(outDir, EVENTS_JSON), JSON.stringify(eventsFeed(live, RADAR_PICKS, SITE_URL, safeUrl), null, 2) + '\n');
+      writeFileSync(join(outDir, EVENTS_MD), eventsIndexMarkdown(live, SITE_URL));
+      for (const p of live) writeFileSync(join(outDir, eventMdPath(p)), eventMarkdown(p, SITE_URL));
+    }
   }
   for (const [area, rs] of areasOf(rows)) {
     const path = `/places/in/${AREA_SLUG(area)}/`;

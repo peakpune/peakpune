@@ -14,7 +14,8 @@
   "start_date": "2026-11-20",
   "start": "2026-11-20T20:00:00+05:30",
   "address": "Shisha Jazz Cafe, Bund Garden Road, Pune",
-  "checked_at": "2026-11-17"
+  "checked_at": "2026-11-17",
+  "category": "general"
  },
  {
   "id": "gourmet-coffee-festival-s3",
@@ -32,7 +33,8 @@
   "end": "2026-11-22",
   "address": "KOPA Mall, Koregaon Park, Pune",
   "checked_at": "2026-11-17",
-  "ics_note": "Saved as a two-day, date-only entry. The source says the festival begins at 4 pm and does not state hours for Sunday. Picked by hand and checked against the linked listing on 2026-11-17. Dates and times can change: confirm on the listing before you go."
+  "ics_note": "Saved as a two-day, date-only entry. The source says the festival begins at 4 pm and does not state hours for Sunday. Picked by hand and checked against the linked listing on 2026-11-17. Dates and times can change: confirm on the listing before you go.",
+  "category": "general"
  },
  {
   "id": "big-aaaaart-walk-bazaars",
@@ -50,6 +52,63 @@
   "start_date": "2026-11-22",
   "start": "2026-11-22T16:00:00+05:30",
   "address": "Bohri Ali and Juna Bazaar, Raviwar Peth, Pune",
-  "checked_at": "2026-11-17"
+  "checked_at": "2026-11-17",
+  "category": "general"
+ },
+ {
+  "id": "bajaj-pune-marathon-2026",
+  "territory": "Run, ride, trek",
+  "category": "fitness",
+  "date": "Sun 13 Dec",
+  "name": "Bajaj Pune Marathon, 7th edition",
+  "venue": "Pune, start venue not confirmed here",
+  "price": "see the registration page",
+  "desc": "Pune's big December road race, with 5K, 10K, half and full distances listed.",
+  "status": "registration",
+  "caveat": "Start time, route and venue were not confirmed on the page we checked. Confirm on the registration page.",
+  "url": "https://www.indiarunning.com/events/bajajpunemarathon2026-48091",
+  "link": "Registration page",
+  "expires_at": "2026-12-13T23:59:00+05:30",
+  "start_date": "2026-12-13",
+  "address": "Pune",
+  "checked_at": "2026-12-07"
+ },
+ {
+  "id": "ekal-run-pune-2027",
+  "territory": "Run, ride, trek",
+  "category": "fitness",
+  "date": "Sun 3 Jan 2027, 4 am to 10:30 am",
+  "name": "Ekal Run Pune Marathon, edition 4",
+  "venue": "Shree Shiv Chhatrapati Sports Complex, Mahalunge",
+  "price": "see the registration page",
+  "desc": "Marathon, half, 10K, 5K and 3K categories are listed. Funds go to education for children in rural and tribal areas.",
+  "status": "checked",
+  "url": "https://konfhub.com/ekal-run-pune-marathon-powered-by-mig-supported-by-mpf-edition-4",
+  "link": "Registration page",
+  "expires_at": "2027-01-03T23:59:00+05:30",
+  "start_date": "2027-01-03",
+  "start": "2027-01-03T04:00:00+05:30",
+  "end": "2027-01-03T10:30:00+05:30",
+  "address": "Shree Shiv Chhatrapati Sports Complex, National Games Park, Mahalunge, Pune",
+  "checked_at": "2026-12-07"
+ },
+ {
+  "id": "burj-mountain-trail-run-2027",
+  "territory": "Run, ride, trek",
+  "category": "fitness",
+  "date": "Fri 22 to Sun 24 Jan 2027",
+  "name": "BURJ Mountain Trail Run",
+  "venue": "New Katraj Tunnel, Shindewadi",
+  "price": "see the organiser page",
+  "desc": "A mountain trail race on the Sahyadri ridges near Pune, from 10K up to 100 miles. Start times differ by distance.",
+  "status": "checked",
+  "url": "https://thejumpinggorilla.com/burj-mountain-trail-run/",
+  "link": "Organiser page",
+  "expires_at": "2027-01-24T23:59:00+05:30",
+  "start_date": "2027-01-22",
+  "end": "2027-01-24",
+  "address": "New Katraj Tunnel, Shindewadi, Pune",
+  "checked_at": "2026-12-07",
+  "ics_note": "Saved as a three-day, date-only entry. Start times differ by distance, so check the organiser page. Checked against the organiser page on 2026-12-07."
  }
 ]

@@ -52,7 +52,7 @@ test('the build writes one .ics per dated card plus the combined file, and the p
   // Zero cards is valid: every listed event can have ended, and the daily refresh then empties the page.
   for (const c of cards) assert.ok(existsSync('public' + c), c);
   if (cards.length) assert.ok(html.includes('/calendar/peak-pune-events.ics'));
-  const files = readdirSync('public/calendar');
+  const files = readdirSync('public/calendar').filter((f) => /^event-.*\.ics$|^peak-pune-events\.ics$/.test(f));
   assert.equal(files.length, cards.length + 1, 'no stale or withheld events in the calendar folder');
   const all = readFileSync('public/calendar/peak-pune-events.ics', 'utf8');
   assert.equal(all.split('BEGIN:VEVENT').length - 1, cards.length);
