@@ -69,6 +69,7 @@ function vevent(e, safeUrl, stamp) {
   } else {
     lines.push(`DTSTART;VALUE=DATE:${w.start}`, `DTEND;VALUE=DATE:${w.end}`);
   }
+  if (typeof e.lat === 'number' && typeof e.lon === 'number') lines.push(`GEO:${e.lat};${e.lon}`);
   lines.push(`LOCATION:${esc(place(e))}`, `DESCRIPTION:${esc(describe(e, url))}`);
   if (url) lines.push(`URL:${url}`);
   lines.push(`STATUS:${e.status === 'verified' ? 'CONFIRMED' : 'TENTATIVE'}`, 'END:VEVENT');
@@ -79,7 +80,7 @@ function vevent(e, safeUrl, stamp) {
 export function ics(events, safeUrl, name = 'Peak Pune events') {
   const dated = events.filter((e) => when(e));
   const stamp = `${compact(dated[0]?.checked_at ?? '1970-01-01')}T000000Z`;
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Peak Pune//Events//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${esc(name)}`, ...dated.flatMap((e) => vevent(e, safeUrl, stamp)), 'END:VCALENDAR'];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Peak Pune//Events//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${esc(name)}`, 'X-WR-TIMEZONE:Asia/Kolkata', 'REFRESH-INTERVAL;VALUE=DURATION:P1D', 'X-PUBLISHED-TTL:P1D', ...dated.flatMap((e) => vevent(e, safeUrl, stamp)), 'END:VCALENDAR'];
   return lines.map(fold).join('\r\n') + '\r\n';
 }
 

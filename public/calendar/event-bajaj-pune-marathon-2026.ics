@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Peak Pune//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Bajaj Pune Marathon\, 7th edition
+X-WR-TIMEZONE:Asia/Kolkata
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:event-bajaj-pune-marathon-2026@peakpune.com
+DTSTAMP:20261207T000000Z
+SUMMARY:Bajaj Pune Marathon\, 7th edition
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+LOCATION:Pune
+DESCRIPTION:Pune's big December road race\, with 5K\, 10K\, half and full d
+ istances listed. Sun 13 Dec\, Pune\, start venue not confirmed here.\n\nDe
+ tails: https://www.indiarunning.com/events/bajajpunemarathon2026-48091\n\n
+ Picked by hand and checked against the linked listing on 2026-12-07. Dates
+ \, times and registration can change: confirm on the listing before you go
+ .
+URL:https://www.indiarunning.com/events/bajajpunemarathon2026-48091
+STATUS:TENTATIVE
+END:VEVENT
+END:VCALENDAR

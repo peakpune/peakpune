@@ -4,4 +4,60 @@ PRODID:-//Peak Pune//Events//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Peak Pune events
+X-WR-TIMEZONE:Asia/Kolkata
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:event-bajaj-pune-marathon-2026@peakpune.com
+DTSTAMP:20261207T000000Z
+SUMMARY:Bajaj Pune Marathon\, 7th edition
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+LOCATION:Pune
+DESCRIPTION:Pune's big December road race\, with 5K\, 10K\, half and full d
+ istances listed. Sun 13 Dec\, Pune\, start venue not confirmed here.\n\nDe
+ tails: https://www.indiarunning.com/events/bajajpunemarathon2026-48091\n\n
+ Picked by hand and checked against the linked listing on 2026-12-07. Dates
+ \, times and registration can change: confirm on the listing before you go
+ .
+URL:https://www.indiarunning.com/events/bajajpunemarathon2026-48091
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:event-ekal-run-pune-2027@peakpune.com
+DTSTAMP:20261207T000000Z
+SUMMARY:Ekal Run Pune Marathon\, edition 4
+DTSTART:20270102T223000Z
+DTEND:20270103T050000Z
+GEO:18.5737;73.7619
+LOCATION:Shree Shiv Chhatrapati Sports Complex\, National Games Park\, Maha
+ lunge\, Pune
+DESCRIPTION:Marathon\, half\, 10K\, 5K and 3K categories are listed. Funds 
+ go to education for children in rural and tribal areas. Sun 3 Jan 2027\, 4
+  am to 10:30 am\, Shree Shiv Chhatrapati Sports Complex\, Mahalunge.\n\nDe
+ tails: https://konfhub.com/ekal-run-pune-marathon-powered-by-mig-supported
+ -by-mpf-edition-4\n\nPicked by hand and checked against the linked listing
+  on 2026-12-07. Dates\, times and registration can change: confirm on the 
+ listing before you go.
+URL:https://konfhub.com/ekal-run-pune-marathon-powered-by-mig-supported-by-
+ mpf-edition-4
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:event-burj-mountain-trail-run-2027@peakpune.com
+DTSTAMP:20261207T000000Z
+SUMMARY:BURJ Mountain Trail Run
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270125
+GEO:18.4036;73.8485
+LOCATION:New Katraj Tunnel\, Shindewadi\, Pune
+DESCRIPTION:A mountain trail race on the Sahyadri ridges near Pune\, from 1
+ 0K up to 100 miles. Start times differ by distance. Fri 22 to Sun 24 Jan 2
+ 027\, New Katraj Tunnel\, Shindewadi.\n\nDetails: https://thejumpinggorill
+ a.com/burj-mountain-trail-run/\n\nSaved as a three-day\, date-only entry. 
+ Start times differ by distance\, so check the organiser page. Checked agai
+ nst the organiser page on 2026-12-07.
+URL:https://thejumpinggorilla.com/burj-mountain-trail-run/
+STATUS:CONFIRMED
+END:VEVENT
 END:VCALENDAR

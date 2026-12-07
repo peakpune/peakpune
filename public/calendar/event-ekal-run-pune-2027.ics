@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Peak Pune//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Ekal Run Pune Marathon\, edition 4
+X-WR-TIMEZONE:Asia/Kolkata
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:event-ekal-run-pune-2027@peakpune.com
+DTSTAMP:20261207T000000Z
+SUMMARY:Ekal Run Pune Marathon\, edition 4
+DTSTART:20270102T223000Z
+DTEND:20270103T050000Z
+GEO:18.5737;73.7619
+LOCATION:Shree Shiv Chhatrapati Sports Complex\, National Games Park\, Maha
+ lunge\, Pune
+DESCRIPTION:Marathon\, half\, 10K\, 5K and 3K categories are listed. Funds 
+ go to education for children in rural and tribal areas. Sun 3 Jan 2027\, 4
+  am to 10:30 am\, Shree Shiv Chhatrapati Sports Complex\, Mahalunge.\n\nDe
+ tails: https://konfhub.com/ekal-run-pune-marathon-powered-by-mig-supported
+ -by-mpf-edition-4\n\nPicked by hand and checked against the linked listing
+  on 2026-12-07. Dates\, times and registration can change: confirm on the 
+ listing before you go.
+URL:https://konfhub.com/ekal-run-pune-marathon-powered-by-mig-supported-by-
+ mpf-edition-4
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

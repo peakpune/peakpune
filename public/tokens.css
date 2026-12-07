@@ -555,3 +555,32 @@ html{scroll-padding-top:88px}
 .meet-event-poster{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:var(--r-card);margin-bottom:var(--s3)}
 .meet-event-card p{margin:0;line-height:1.5}
 .meet-event-card .meet-event-cta{margin-top:var(--s2);font-weight:800}
+
+/* Calendar page */
+.cal-months{display:grid;gap:var(--s8);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.cal-month table{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--white);border:2.5px solid var(--ink)}
+.cal-month th{font:700 11px/14px var(--body);letter-spacing:.08em;padding:var(--s2) 0;border-bottom:2px solid var(--ink)}
+.cal-month td{height:44px;text-align:center;border:1px solid var(--rule);font-size:14px}
+.cal-day.today{outline:3px solid var(--brick);outline-offset:-3px}
+.cal-day.has{background:var(--haldi);font-weight:700}
+.cal-day a{display:block;line-height:44px;color:var(--ink);text-decoration:none}
+.cal-week{margin:0 0 var(--s8)}
+.cal-week h3 small{display:block;font:500 14px/20px var(--body);color:var(--ink-soft)}
+.cal-plan{background:var(--white);border:2.5px solid var(--ink);border-radius:var(--r-card);box-shadow:var(--lift);padding:var(--s5);margin:var(--s4) 0;display:flex;flex-direction:column;gap:var(--s2)}
+.cal-plan h4{margin:0}
+.cal-plan .rdate{display:block}
+.facts dd .pill{display:inline-block;margin-bottom:var(--s2)}
+/* Event map and browse views */
+.evmap{display:block;width:100%;max-width:520px;height:auto;margin:0 0 var(--s6)}
+.evmap .mf{fill:var(--white);stroke:var(--ink);stroke-width:2.5}
+.evmap .mp{fill:var(--haldi);stroke:var(--ink);stroke-width:2.5}
+.evmap .mp.approx{stroke-dasharray:4 3}
+.evmap .mt{font:700 13px var(--body);fill:var(--ink)}
+.evmap .ml{font:700 11px var(--body);fill:var(--ink-soft);letter-spacing:.06em}
+.evmap .ms{stroke:var(--ink);stroke-width:3}
+.evmap a{cursor:pointer}
+.evmap-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s4)}
+.evmap-list li{display:flex;gap:var(--s3);align-items:flex-start}
+.evmap-list .mn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--haldi);border:2px solid var(--ink);font:700 13px/24px var(--body);text-align:center}
+.cal-sub{display:flex;flex-wrap:wrap;gap:var(--s3);margin:var(--s4) 0}
+.evmap .mg{stroke:var(--rule);stroke-width:1}
