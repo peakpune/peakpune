@@ -584,3 +584,5 @@ html{scroll-padding-top:88px}
 .evmap-list .mn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--haldi);border:2px solid var(--ink);font:700 13px/24px var(--body);text-align:center}
 .cal-sub{display:flex;flex-wrap:wrap;gap:var(--s3);margin:var(--s4) 0}
 .evmap .mg{stroke:var(--rule);stroke-width:1}
+.site-header .join>div{max-width:calc(100vw - 2 * var(--gutter))}
+.site-header .join>div a{white-space:normal}
