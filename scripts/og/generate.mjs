@@ -59,6 +59,7 @@ const HAND = {
   'watch-together': ['Watch together', 'Pool up for the same film', 'See the headcount for each show, then book your own tickets.', 'film'],
   partner: ['Partner', 'Work with Peak Pune', 'Cafes, venues, organisers and communities: send a short note.', 'envelope'],
   about: ['About', 'About Peak Pune', 'Who it is for, and what the radar does.', 'compass'],
+  team: ['Team', 'The people behind Peak Pune', 'Aakash Kamdi, founder. Pratik Bhusari, co-founder.', 'people'],
   moments: ['Moments', 'Pune moments', 'Genuine moments from around the city, coming soon.', 'polaroid'],
   'powered-by': ['Powered by', 'Powered by the community', 'PuneRunners, Pune Trekkers and Karawaan.', 'people'],
   birthdays: ['Birthdays', 'Pune birthdays', 'Upcoming birthdays in the community, and how each would like to celebrate.', 'cake'],
