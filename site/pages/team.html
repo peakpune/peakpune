@@ -1,0 +1,21 @@
+<style>
+.team{display:grid;grid-template-columns:1fr;gap:var(--s5);margin-top:var(--s6)}
+@media(min-width:760px){.team{grid-template-columns:1fr 1fr;gap:var(--s6)}}
+.tm{display:flex;flex-direction:column;background:var(--white);border:3px solid var(--rim);border-radius:var(--r-card);box-shadow:4px 4px 0 var(--ink);padding:var(--s6) var(--s5)}
+.tm .ini{width:72px;height:72px;border-radius:50%;border:3px solid var(--rim);display:flex;align-items:center;justify-content:center;font:800 26px/1 var(--display);color:var(--ink);background:var(--haldi)}
+.tm.b .ini{background:var(--sage)}
+.tm .ini{overflow:hidden;flex:none}
+.tm .ini img{width:100%;height:100%;object-fit:cover;display:block}
+.tm .links{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:auto;padding-top:var(--s5)}
+.tm .links .chip{min-height:44px;padding:0 var(--s4)}
+.tm h2{margin:var(--s4) 0 0;font:800 26px/32px var(--display)}
+.tm .role{margin:var(--s1) 0 0;font:800 12px/18px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--brick)}
+.tm .also{margin:var(--s1) 0 0;font:500 14px/20px var(--body);color:var(--ink-soft)}
+.tm p.bio{margin:var(--s4) 0 0;font:500 16px/25px var(--body);color:var(--ink)}
+</style>
+<div class="hero hero-single"><div><div class="eyebrow">Team</div><h1>The two people<br>behind Peak Pune.</h1><p class="lede">One founder, one co-founder. Both from Pune, both into getting people out of the house and into the city.</p></div></div>
+<section class="section"><div class="team">
+<article class="tm a"><div class="ini" aria-hidden="true">AK</div><h2>Aakash Kamdi</h2><p class="role">Founder, Peak Pune</p><p class="also">Founder, PuneRunners</p><p class="bio">Aakash is a community builder in Pune. He started Peak Pune to make the city easier to explore, and he builds the site himself. He also founded PuneRunners, a free community for people who want to find their crowd. He likes bringing people together offline.</p><div class="links"><a class="chip" href="https://www.instagram.com/dotslashaakash/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="chip" href="https://punerunners.com/" target="_blank" rel="noopener noreferrer">PuneRunners</a></div></article>
+<article class="tm b"><div class="ini" aria-hidden="true">PB</div><h2>Pratik Bhusari</h2><p class="role">Co-founder, Peak Pune</p><p class="also">Co-founder, Karawaan &middot; Travel creator</p><p class="bio">Pratik is an entrepreneur, travel creator and community builder in Pune. He wants people to find Pune beyond the usual picks. He also co-founded Karawaan, a travel and outdoor community for offbeat trips, treks and responsible exploration, including for solo travellers. He has a background in IT and likes storytelling.</p><div class="links"><a class="chip" href="https://www.instagram.com/offbeatpratik/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="chip" href="https://karawaan.in/" target="_blank" rel="noopener noreferrer">Karawaan</a></div></article>
+</div></section>
+<nav class="lk-chips" style="margin:var(--s8) 0 var(--s6)" aria-label="More on Peak Pune"><a class="chip" href="https://www.instagram.com/thepeakpune/" target="_blank" rel="noopener noreferrer">@thepeakpune</a><a class="chip" href="/about/">About Peak Pune</a><a class="chip" href="/powered-by/">Powered by</a><a class="chip" href="/">Peak Pune home</a></nav>
