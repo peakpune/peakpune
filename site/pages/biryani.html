@@ -1,0 +1,131 @@
+<style>
+.bp-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--s4);margin:var(--s6) 0 0}
+.bp-count{background:var(--white);border:4px solid var(--rim);border-radius:var(--r-card);padding:var(--s4) var(--s5);box-shadow:var(--lift)}
+.bp-count .eyebrow{display:block}
+.bp-count strong{display:block;margin-top:var(--s2);font-family:var(--display);font-weight:800;font-size:clamp(40px,6vw,56px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bp-count.cost strong{font-size:clamp(28px,4.2vw,38px);letter-spacing:-.01em}
+.bp-count.brick{background:var(--brick);color:#fff}
+.bp-count.brick .eyebrow{color:#fff}
+.bp-count.haldi{background:var(--haldi)}
+.bp-who{margin-top:var(--s10)}
+.bp-list{list-style:none;margin:var(--s4) 0 0;padding:0}
+.bp-list li{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s4);padding:var(--s3) 0;border-bottom:2px solid var(--rule);font-weight:700}
+.bp-list .plates{color:var(--ink-soft);font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.bp-list li.empty{display:block;color:var(--ink-soft);font-weight:500}
+.bp-list li.mine .who::after{content:" (you)";color:var(--ink-soft);font-weight:500}
+.bp-form-wrap{margin-top:var(--s8)}
+.bp-form input[type=number]{max-width:160px}
+.bp-remove{margin-top:var(--s4)}
+.bp-price{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s4);margin-top:var(--s6);max-width:640px}
+.bp-price div{border:4px solid var(--rim);border-radius:var(--r-card);padding:var(--s4) var(--s5);background:var(--white)}
+.bp-price span{display:block;font:800 12px/16px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--brick)}
+.bp-price b{display:block;margin-top:var(--s2);font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,44px);line-height:1}
+</style>
+<div class="hero hero-single"><div><div class="eyebrow">Official Peak Pune event</div><h1>Biryani at Sujay's.<br><em>Saturday, 6 pm onwards.</em></h1><p class="lede">Veg biryani ₹101 a plate, non veg ₹151. Making cost only, so nobody is making money on this. Say how many plates you are bringing and the count below goes up, which is how Sujay knows how much to cook.</p><p class="actions"><a class="primary" href="#rsvp">Add my plates</a><a class="chip" href="https://wa.me/918792299229?text=Hi%20Sujay%2C%20about%20the%20biryani%20on%20Saturday%2012%20December" target="_blank" rel="noopener noreferrer">WhatsApp Sujay</a></p></div></div>
+<section class="section"><div class="section-head"><h2>The details</h2><p>Saturday 12 December 2026, from 6 pm, in Kothrud.</p></div>
+<div class="steps"><div><span class="eyebrow">The cook</span><h3>Sujay is making it</h3><p>Veg biryani is the specialty. That is the one to get, and the non veg pot is on the same day.</p></div><div><span class="eyebrow">The place</span><h3>Sujay's cafe, Kothrud</h3><p>Near the Karve Road and Paud Road junction in Kothrud. The party starts at 6 and runs all evening.</p></div><div><span class="eyebrow">The money</span><h3>Making cost only</h3><p>₹101 for a veg plate and ₹151 for non veg. That is what the food costs to make, nothing on top. Settle it at the venue.</p></div></div>
+<div class="bp-price"><div><span>Veg biryani</span><b>₹101</b></div><div><span>Non veg biryani</span><b>₹151</b></div></div>
+<p class="note" style="margin-top:var(--s6)">A plate is a plate, so a family of four is four plates. Prices are per plate.</p>
+</section>
+<section class="section" id="rsvp"><div class="section-head"><h2>How many plates are you bringing?</h2><p>One entry per person or family. Veg and non veg are counted separately.</p></div>
+<div class="bp-counts" id="bp-counts" aria-live="polite">
+<div class="bp-count"><span class="eyebrow">Veg plates</span><strong id="bp-veg">–</strong></div>
+<div class="bp-count brick"><span class="eyebrow">Non veg plates</span><strong id="bp-nonveg">–</strong></div>
+<div class="bp-count cost haldi"><span class="eyebrow">Making cost so far</span><strong id="bp-cost">–</strong></div>
+</div>
+<p class="note" id="bp-people" style="margin-top:var(--s4)" aria-live="polite"></p>
+<div class="bp-form-wrap">
+<form class="plan-form bp-form" id="bp-form" novalidate>
+<label><span>Your name</span><input name="name" maxlength="40" required autocomplete="name" placeholder="First name is fine"></label>
+<label><span>Veg plates</span><input name="veg" type="number" inputmode="numeric" min="0" max="40" step="1" value="0" required></label>
+<label><span>Non veg plates</span><input name="nonveg" type="number" inputmode="numeric" min="0" max="40" step="1" value="0" required></label>
+<input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<p class="note">Your name and plate count show on this page so the group can see the total. No phone number, no email.</p>
+<button class="primary" type="submit" id="bp-submit">Add my plates</button>
+<p class="note" id="bp-status" role="status"></p>
+</form>
+<p class="actions bp-remove" id="bp-mine" hidden><button class="chip" type="button" id="bp-remove">Remove my entry</button></p>
+</div>
+<div class="bp-who"><h3>Who is coming</h3><ul class="bp-list" id="bp-list"><li class="empty">Loading the list…</li></ul></div>
+</section>
+<section class="section"><div class="section-head"><h2>Questions</h2><p>About the food, the timings or the way there.</p></div><p class="actions"><a class="chip" href="https://wa.me/918792299229?text=Hi%20Sujay%2C%20about%20the%20biryani%20on%20Saturday%2012%20December" target="_blank" rel="noopener noreferrer">WhatsApp Sujay</a><a class="chip" href="tel:+918792299229">Call Sujay</a><a class="chip" href="/peakpune-events/">Peak Pune events</a></p><p class="note" style="margin-top:var(--s6)">The counts on this page are what the group has added so far. If a number looks wrong, message Sujay and he will fix it.</p></section>
+<script>
+(function () {
+  var API = '/api/biryani';
+  var KEY = 'ppBiryaniEntry';
+  var vegEl = document.getElementById('bp-veg'), nvEl = document.getElementById('bp-nonveg'), costEl = document.getElementById('bp-cost');
+  var peopleEl = document.getElementById('bp-people'), listEl = document.getElementById('bp-list'), statusEl = document.getElementById('bp-status');
+  var form = document.getElementById('bp-form'), mineWrap = document.getElementById('bp-mine'), removeBtn = document.getElementById('bp-remove');
+  var submitBtn = document.getElementById('bp-submit');
+  var money = function (n) { return '₹' + Number(n).toLocaleString('en-IN'); };
+  function mine() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function setMine(v) { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch (e) {} }
+  function render(d) {
+    vegEl.textContent = d.veg; nvEl.textContent = d.nonveg; costEl.textContent = money(d.cost);
+    peopleEl.textContent = d.people ? d.plates + (d.plates === 1 ? ' plate' : ' plates') + ' from ' + d.people + (d.people === 1 ? ' entry' : ' entries') : '';
+    var own = mine();
+    listEl.textContent = '';
+    if (!d.entries.length) {
+      var li = document.createElement('li'); li.className = 'empty'; li.textContent = 'Nobody yet. Put the first plates down.'; listEl.appendChild(li);
+    } else {
+      d.entries.forEach(function (e) {
+        var row = document.createElement('li');
+        if (own && own.id === e.id) row.className = 'mine';
+        var who = document.createElement('span'); who.className = 'who'; who.textContent = e.name;
+        var p = document.createElement('span'); p.className = 'plates';
+        p.textContent = [e.veg ? e.veg + ' veg' : '', e.nonveg ? e.nonveg + ' non veg' : ''].filter(Boolean).join(' · ');
+        row.appendChild(who); row.appendChild(p); listEl.appendChild(row);
+      });
+    }
+    mineWrap.hidden = !own;
+  }
+  function fail(msg) { statusEl.textContent = msg; }
+  function load() {
+    fetch(API, { headers: { accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(render)
+      .catch(function () {
+        vegEl.textContent = '–'; nvEl.textContent = '–'; costEl.textContent = '–';
+        listEl.textContent = '';
+        var li = document.createElement('li'); li.className = 'empty'; li.textContent = 'The count is not loading right now. The form still works.'; listEl.appendChild(li);
+      });
+  }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var data = new FormData(form);
+    var name = String(data.get('name') || '').trim();
+    var veg = Number(data.get('veg') || 0), nonveg = Number(data.get('nonveg') || 0);
+    if (!name) { fail('Add your name.'); return; }
+    if (!(veg + nonveg)) { fail('Put at least one plate.'); return; }
+    submitBtn.disabled = true;
+    fail('Saving…');
+    fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ name: name, veg: veg, nonveg: nonveg, website: String(data.get('website') || '') }) })
+      .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, body: b }; }); })
+      .then(function (res) {
+        submitBtn.disabled = false;
+        if (!res.ok) { fail(res.body.error || 'That did not save. Try again.'); return; }
+        if (res.body.id && res.body.secret) setMine({ id: res.body.id, secret: res.body.secret });
+        render(res.body);
+        form.reset();
+        document.querySelectorAll('.bp-form input[type=number]').forEach(function (i) { i.value = '0'; });
+        fail('Added. ' + (veg ? veg + ' veg' : '') + (veg && nonveg ? ', ' : '') + (nonveg ? nonveg + ' non veg' : '') + ' on the list.');
+      })
+      .catch(function () { submitBtn.disabled = false; fail('Could not reach the count. Try again, or message Sujay on WhatsApp.'); });
+  });
+  removeBtn.addEventListener('click', function () {
+    var own = mine();
+    if (!own) return;
+    removeBtn.disabled = true;
+    fetch(API + '?id=' + encodeURIComponent(own.id) + '&secret=' + encodeURIComponent(own.secret), { method: 'DELETE' })
+      .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, body: b }; }); })
+      .then(function (res) {
+        removeBtn.disabled = false;
+        if (!res.ok) { fail('Could not remove that. Message Sujay on WhatsApp.'); return; }
+        setMine(null); render(res.body); fail('Removed. The count is updated.');
+      })
+      .catch(function () { removeBtn.disabled = false; fail('Could not reach the count. Try again.'); });
+  });
+  load();
+})();
+</script>
