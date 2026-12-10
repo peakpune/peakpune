@@ -256,6 +256,19 @@ a.category:nth-child(4n+1){color:#fff}a.category:hover{outline:4px solid var(--r
 .plan-form input[type=file]{width:100%;box-sizing:border-box}
 #community-plans{margin-top:1.5rem}
 
+/* Member events: posted by the organiser, never imported from another group */
+.member-events .member-note{display:flex;gap:10px;align-items:flex-start;background:var(--haldi);border:2px solid var(--rim);border-radius:var(--r-input);padding:var(--s3) var(--s4);font-size:15px;line-height:22px;margin:0 0 var(--s6)}
+.member-events .member-note svg{flex:none;margin-top:3px}
+.member-events .radar-cards{margin-top:var(--s6)}
+.member-events>#member-events-status{margin-top:var(--s4)}
+.member-card .stamp{margin:0}
+.member-card .place{margin:0;display:flex;gap:6px;align-items:center;font-size:14px;line-height:20px;color:var(--ink-soft)}
+.member-card .acts{display:grid;gap:8px;margin-top:var(--s2)}
+.member-card .acts .primary,.member-card .acts .chip{width:100%;white-space:normal;text-align:center}
+.plan-form label.check{display:flex;align-items:flex-start;gap:10px;font-weight:500;font-size:15px;line-height:22px;grid-column:1/-1}
+.plan-form label.check input{min-height:0;width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--brick)}
+.plan-form textarea{width:100%;box-sizing:border-box;min-height:120px;padding:var(--s3) var(--s4);border:2px solid var(--rim);border-radius:var(--r-input);background:var(--white);font:500 16px/22px var(--body)}
+
 /* Freshness warning, quick answers, about page */
 .stale{background:var(--haldi);border-radius:var(--r-input);outline:2px solid var(--rim);outline-offset:-2px;padding:var(--s3) var(--s4);font-weight:700;font-size:15px;line-height:22px;margin:0 0 var(--s4)}
 .faq-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--s6) var(--s8)}

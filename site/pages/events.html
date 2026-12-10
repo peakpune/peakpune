@@ -1,26 +1,31 @@
 <div class="hero"><div><div class="eyebrow">What is on</div><h1>Events and parties</h1><p class="lede">A short list of Pune plans worth leaving the house for. Every listing links to the source it came from.</p></div><div class="sign">Real plans.<br>Not invented<br>ones.<small>NO DEMO TICKETS · NO MADE-UP DATES</small></div></div>
-<nav class="chips jump" aria-label="On this page"><a class="chip" href="#radar">On the radar</a><a class="chip" href="/calendar/">Calendar</a><a class="chip" href="/events/today/">Today</a><a class="chip" href="/events/weekend/">This weekend</a><a class="chip" href="/events/free/">Free</a><a class="chip" href="/events/area/">By area</a><a class="chip" href="/events/map/">Map</a><a class="chip" href="/events/fitness/">Run, ride, trek</a><a class="chip" href="#post-a-plan">Post a plan</a><a class="chip" href="#source-calendars">Source calendars</a></nav>
+<nav class="chips jump" aria-label="On this page"><a class="chip" href="#radar">On the radar</a><a class="chip" href="/calendar/">Calendar</a><a class="chip" href="/events/today/">Today</a><a class="chip" href="/events/weekend/">This weekend</a><a class="chip" href="/events/free/">Free</a><a class="chip" href="/events/area/">By area</a><a class="chip" href="/events/map/">Map</a><a class="chip" href="/events/fitness/">Run, ride, trek</a><a class="chip" href="#member-events">Member events</a><a class="chip" href="#post-a-plan">Post an event</a><a class="chip" href="#source-calendars">Source calendars</a></nav>
 <!--RADAR-->
-<section class="section post-plan" id="post-a-plan"><div class="section-head"><h2>Post a plan</h2><p>Know something happening in Pune? Send it in. Every plan is read by a person before it shows here. Never add a phone number or email.</p></div>
+<section class="section member-events" id="member-events" aria-label="Events planned by members">
+<div class="section-head"><div><div class="eyebrow">Member events</div><h2>Heading out? Find company.</h2></div><p>Members share their own plans too. Join one, or post yours.</p></div>
+<div class="member-note"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg><div>These events are planned by members, not by Peak Pune. Meet in a public place and tell someone where you are going.</div></div>
+<div class="radar-cards" id="member-events-list" aria-live="polite"></div>
+<p class="note" id="member-events-status" role="status"></p>
+</section>
+<section class="section post-plan" id="post-a-plan"><div class="section-head"><h2>Share your event plan.</h2><p>Tell us where and when. Once an admin approves it, people can message you to join.</p></div>
 <form class="plan-form" id="plan-form" method="post" action="#post-a-plan" novalidate>
-<label><span>Plan title</span><input name="title" maxlength="80" required></label>
+<p class="note"><strong>Your number is never shown on the site.</strong> People who want to join tap a button that opens a WhatsApp chat with you.</p>
+<label><span>Your first name</span><input name="name" maxlength="40" required autocomplete="given-name" placeholder="e.g. Amit"></label>
+<label><span>Your WhatsApp number</span><input name="whatsapp" type="tel" required autocomplete="tel" placeholder="+91 98765 43210"></label>
+<label><span>Where is it?</span><input name="where" maxlength="80" required placeholder="e.g. Koregaon Park"></label>
+<label><span>Meeting point <small>(optional)</small></span><input name="meetingPoint" maxlength="140" placeholder="e.g. Swargate bus stand"></label>
 <label><span>Date</span><input name="date" type="date" required></label>
-<label><span>Time <small>(optional)</small></span><input name="time" type="time"></label>
-<label><span>Area</span><input name="area" maxlength="40" required placeholder="Baner, Koregaon Park..."></label>
-<label><span>Venue <small>(optional)</small></span><input name="venue" maxlength="80"></label>
-<label><span>Link <small>(optional, https only)</small></span><input name="link" type="url" maxlength="300" placeholder="https://"></label>
-<label class="full"><span>Image <small>(optional, JPG/PNG/WebP, up to 1 MB)</small></span><input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
-<p class="note">Only add an image you have the right to use. Avoid showing faces, number plates or phone numbers. Images are checked by a person before they appear.</p>
+<label><span>Start time <small>(optional)</small></span><input name="startTime" type="time"></label>
+<label><span>Max people <small>(optional)</small></span><input name="maxPeople" type="number" inputmode="numeric" min="1" max="30" placeholder="Optional"></label>
+<label class="full"><span>About your plan</span><textarea name="summary" required maxlength="400" placeholder="What it is, the plan, what to bring, anything people should know"></textarea></label>
 <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-<p class="note">Only the fields above are saved and shown. Approved plans are marked "Community-posted, not organiser-confirmed". To limit spam and to limit repeat "going" taps and reports, the site stores a salted hash of your IP address, not the address itself. It is not published.</p>
+<p class="note">To limit spam and to limit repeat taps and reports, the site stores a salted hash of your IP address, not the address itself. It is not published.</p>
+<label class="check"><input type="checkbox" name="consent" required><span>This is my own event, not an official Peak Pune event, and I'm responsible for it.</span></label>
 <button class="primary" type="submit">Send for review</button>
 <p class="note" id="plan-form-status" role="status"></p>
 </form>
-<div class="grid" id="community-plans" aria-live="polite"></div>
-<p class="note" id="community-status" role="status"></p>
-<script type="module" src="/community.js?v=share-whatsapp-1"></script>
+<script type="module" src="/community.js?v=member-events-1"></script>
 </section>
-<!--ORGANISER-EVENTS-->
 <section class="section" id="source-calendars"><div class="section-head"><h2>Source calendars</h2><p>Check the linked calendar and the event organiser before making plans.</p></div>
 <div class="grid">
 <a class="card link-card" href="https://punerunners.com/races/" rel="noopener"><div class="inner"><span class="eyebrow">Running</span><h3>Pune race calendar</h3><p>Marathons, half marathons and 10Ks in and around Pune, kept by PuneRunners Club.</p><span class="go">punerunners.com</span></div></a>

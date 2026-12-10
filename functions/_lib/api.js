@@ -81,6 +81,26 @@ async function readBody(request) {
   return { error: json({ error: 'bad request' }, 400) };
 }
 
+// Member-event details live in their own table so the plans row, the approval queue and the report
+// queue stay exactly as they were. Created on first use, the same way the biryani table is, so the
+// section works whether or not the migration has been run.
+const CREATE_DETAILS = `CREATE TABLE IF NOT EXISTS plan_details (
+  plan_id TEXT PRIMARY KEY,
+  organiser TEXT NOT NULL DEFAULT '',
+  summary TEXT NOT NULL DEFAULT '',
+  max_people INTEGER NOT NULL DEFAULT 0
+)`;
+// One create per database, remembered per binding so a retry after a failure runs again.
+const detailsSchemas = new WeakMap();
+function ensureDetails(env) {
+  let ready = detailsSchemas.get(env.DB);
+  if (!ready) {
+    ready = env.DB.prepare(CREATE_DETAILS).run().catch((e) => { detailsSchemas.delete(env.DB); throw e; });
+    detailsSchemas.set(env.DB, ready);
+  }
+  return ready;
+}
+
 export async function submitPlan(request, env, now = new Date()) {
   if (!env.DB || !(env.HASH_SALT || env.ADMIN_PASSPHRASE)) return json({ error: 'unavailable' }, 503);
   if (!sameOrigin(request)) return json({ error: 'forbidden' }, 403);
@@ -108,16 +128,21 @@ export async function submitPlan(request, env, now = new Date()) {
     if (!clean.ok) return json({ error: 'image rejected: ' + clean.reason }, 400);
     image = clean;
   }
+  await ensureDetails(env);
   await env.DB.prepare('INSERT INTO plans (id, title, date, time, area, venue, link, image_key, status, created_at, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(id, p.title, p.date, p.time, p.area, p.venue, p.link, image ? image.type : '', 'pending', now.getTime(), hash).run();
+  await env.DB.prepare('INSERT INTO plan_details (plan_id, organiser, summary, max_people) VALUES (?, ?, ?, ?)')
+    .bind(id, p.organiser, p.summary, p.maxPeople).run();
   if (image) await env.DB.prepare('INSERT INTO images (plan_id, type, bytes) VALUES (?, ?, ?)').bind(id, image.type, image.bytes).run();
   return json({ ok: true, pending: true });
 }
 
 export async function listPlans(request, env, now = new Date()) {
   if (!env.DB) return json({ plans: [] });
-  const rows = (await env.DB.prepare("SELECT p.id, p.title, p.date, p.time, p.area, p.venue, p.link, p.image_key, (SELECT COUNT(*) FROM going g WHERE g.plan_id = p.id) AS g FROM plans p WHERE p.status = 'approved' AND p.date >= ? ORDER BY p.date, p.time LIMIT 100").bind(todayIST(now)).all()).results;
-  return json({ plans: rows.map((x) => ({ id: x.id, title: x.title, date: x.date, time: x.time, area: x.area, venue: x.venue, link: x.link, image: x.image_key ? `/api/image/${x.id}` : '', going: goingLabel(x.g), note: 'Community-posted, not organiser-confirmed' })) }, 200, { 'cache-control': 'public, max-age=60' });
+  await ensureDetails(env);
+  const rows = (await env.DB.prepare("SELECT p.id, p.title, p.date, p.time, p.area, p.venue, p.link, p.image_key, d.organiser, d.summary, d.max_people, (SELECT COUNT(*) FROM going g WHERE g.plan_id = p.id) AS g FROM plans p LEFT JOIN plan_details d ON d.plan_id = p.id WHERE p.status = 'approved' AND p.date >= ? ORDER BY p.date, p.time LIMIT 100").bind(todayIST(now)).all()).results;
+  // The chat link is the only place the number appears, and the page prints it as a button, never as text.
+  return json({ plans: rows.map((x) => ({ id: x.id, name: x.organiser || '', where: x.area, meetingPoint: x.venue, date: x.date, time: x.time, summary: x.summary || x.title, maxPeople: x.max_people || 0, wa: x.link, image: x.image_key ? `/api/image/${x.id}` : '', going: goingLabel(x.g) })) }, 200, { 'cache-control': 'public, max-age=60' });
 }
 
 async function approvedPlan(env, id) { return env.DB.prepare("SELECT id FROM plans WHERE id = ? AND status = 'approved'").bind(String(id ?? '')).first(); }
@@ -186,8 +211,10 @@ export async function adminLogin(request, env, now = new Date()) {
 
 export async function adminList(request, env, now) {
   if (!(await isAdmin(request, env, now))) return json({ error: 'forbidden' }, 403);
-  const rows = (await env.DB.prepare("SELECT p.id, p.title, p.date, p.time, p.area, p.venue, p.link, p.image_key, p.status, (SELECT COUNT(*) FROM reports r WHERE r.plan_id = p.id) AS reports FROM plans p WHERE p.status = 'pending' OR (p.status = 'approved' AND (SELECT COUNT(*) FROM reports r WHERE r.plan_id = p.id) > 0) ORDER BY p.created_at DESC LIMIT 100").all()).results;
-  return json({ plans: rows.map((x) => ({ ...x, image: x.image_key ? `/api/admin/image?id=${x.id}` : '' })) });
+  await ensureDetails(env);
+  const rows = (await env.DB.prepare("SELECT p.id, p.title, p.date, p.time, p.area, p.venue, p.link, p.image_key, p.status, d.organiser, d.summary, d.max_people, (SELECT COUNT(*) FROM reports r WHERE r.plan_id = p.id) AS reports FROM plans p LEFT JOIN plan_details d ON d.plan_id = p.id WHERE p.status = 'pending' OR (p.status = 'approved' AND (SELECT COUNT(*) FROM reports r WHERE r.plan_id = p.id) > 0) ORDER BY p.created_at DESC LIMIT 100").all()).results;
+  // The owner sees the chat link here so he can check the number before approving. It is never shown publicly as text.
+  return json({ plans: rows.map((x) => ({ ...x, organiser: x.organiser || '', summary: x.summary || x.title, max_people: x.max_people || 0, image: x.image_key ? `/api/admin/image?id=${x.id}` : '' })) });
 }
 export async function adminDecide(request, env, now) {
   if (!(await isAdmin(request, env, now))) return json({ error: 'forbidden' }, 403);
