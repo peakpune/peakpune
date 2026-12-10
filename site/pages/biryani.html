@@ -20,10 +20,17 @@
 .bp-price div{border:4px solid var(--rim);border-radius:var(--r-card);padding:var(--s4) var(--s5);background:var(--white)}
 .bp-price span{display:block;font:800 12px/16px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--brick)}
 .bp-price b{display:block;margin-top:var(--s2);font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,44px);line-height:1}
+.bp-pay{display:flex;flex-wrap:wrap;gap:var(--s6);align-items:flex-start;margin-top:var(--s6)}
+.bp-pay-qr{flex:0 1 340px}
+.bp-pay-side{flex:1 1 260px;min-width:0}
+.bp-pay-qr img{display:block;width:100%;max-width:340px;height:auto;border:4px solid var(--rim);border-radius:var(--r-card);background:#fff}
+.bp-upi{margin:var(--s2) 0 0;font:800 clamp(20px,3.4vw,26px)/1.2 var(--body);word-break:break-all}
+.bp-own{background:var(--haldi);border:4px solid var(--rim);border-radius:var(--r-card);padding:var(--s4) var(--s5);margin:var(--s4) 0 0;font-weight:700}
+.bp-own b{font-family:var(--display);font-weight:800;font-size:1.3em}
 </style>
-<div class="hero hero-single"><div><div class="eyebrow">Official Peak Pune event</div><h1>Biryani at Sujay's.<br><em>Saturday, 6 pm onwards.</em></h1><p class="lede">Veg biryani ₹101 a plate, non veg ₹151. Making cost only, so nobody is making money on this. Say how many plates you are bringing and the count below goes up, which is how Sujay knows how much to cook.</p><p class="actions"><a class="primary" href="#rsvp">Add my plates</a><a class="chip" href="https://wa.me/918792299229?text=Hi%20Sujay%2C%20about%20the%20biryani%20on%20Saturday%2012%20December" target="_blank" rel="noopener noreferrer">WhatsApp Sujay</a></p></div></div>
+<div class="hero hero-single"><div><div class="eyebrow">Official Peak Pune event</div><h1>Biryani at Sujay's.<br><em>Saturday, 6 pm onwards.</em></h1><p class="lede">Veg biryani ₹101 a plate, non veg ₹151. Making cost only. Pay Sujay in advance to lock your plate. Say how many plates you are bringing and the count below goes up, which is how Sujay knows how much to cook.</p><p class="actions"><a class="primary" href="#rsvp">Add my plates</a><a class="chip" href="#pay">Pay Sujay</a><a class="chip" href="https://wa.me/918792299229?text=Hi%20Sujay%2C%20about%20the%20biryani%20on%20Saturday%2012%20December" target="_blank" rel="noopener noreferrer">WhatsApp Sujay</a></p></div></div>
 <section class="section"><div class="section-head"><h2>The details</h2><p>Saturday 12 December 2026, from 6 pm, in Kothrud.</p></div>
-<div class="steps"><div><span class="eyebrow">The cook</span><h3>Sujay is making it</h3><p>Veg biryani is the specialty. That is the one to get.</p></div><div><span class="eyebrow">The place</span><h3>Sujay's cafe, Kothrud</h3><p>Near the Karve Road and Paud Road junction in Kothrud. From 6 pm onwards.</p></div><div><span class="eyebrow">The money</span><h3>Making cost only</h3><p>₹101 for a veg plate and ₹151 for non veg. That is what the food costs to make, nothing on top. Settle it at the venue.</p></div></div>
+<div class="steps"><div><span class="eyebrow">The cook</span><h3>Sujay is making it</h3><p>Veg biryani is the specialty. That is the one to get.</p></div><div><span class="eyebrow">The place</span><h3>Gamers Den, Kothrud</h3><p>Near the Karve Road and Paud Road junction in Kothrud. From 6 pm onwards. <a href="/gaming-cafe/">More about the cafe</a>.</p></div><div><span class="eyebrow">The money</span><h3>Making cost only</h3><p>₹101 for a veg plate and ₹151 for non veg. That is what the food costs to make, nothing on top. Pay Sujay in advance to lock your plate.</p></div></div>
 <div class="bp-price"><div><span>Veg biryani</span><b>₹101</b></div><div><span>Non veg biryani</span><b>₹151</b></div></div>
 <p class="note" style="margin-top:var(--s6)">A plate is a plate, so a family of four is four plates. Prices are per plate.</p>
 </section>
@@ -48,6 +55,18 @@
 </div>
 <div class="bp-who"><h3>Who is coming</h3><ul class="bp-list" id="bp-list"><li class="empty">Loading the list…</li></ul></div>
 </section>
+<section class="section" id="pay"><div class="section-head"><h2>Pay Sujay</h2><p>Payment is to Sujay, at making cost only: ₹101 a veg plate, ₹151 for non veg. Pay in advance to lock your plate.</p></div>
+<div class="bp-pay">
+<div class="bp-pay-qr"><img src="/biryani/upi-qr.png" width="620" height="620" alt="Google Pay QR code for the UPI ID 8792299229@okbizaxis"></div>
+<div class="bp-pay-side"><span class="eyebrow">UPI ID</span>
+<p class="bp-upi">8792299229@okbizaxis</p>
+<p class="actions"><button class="chip" type="button" id="bp-copy">Copy UPI ID</button></p>
+<p class="note" id="bp-copy-note" role="status"></p>
+<p class="bp-own" id="bp-own" aria-live="polite" hidden></p>
+<p class="note">Scan the code with any UPI app. If the scan does not work, copy the ID and pay from your UPI app. The money goes to Sujay at making cost only, nothing on top.</p>
+</div>
+</div>
+</section>
 <section class="section"><div class="section-head"><h2>Questions</h2><p>About the food, the timings or the way there.</p></div><p class="actions"><a class="chip" href="https://wa.me/918792299229?text=Hi%20Sujay%2C%20about%20the%20biryani%20on%20Saturday%2012%20December" target="_blank" rel="noopener noreferrer">WhatsApp Sujay</a><a class="chip" href="tel:+918792299229">Call Sujay</a><a class="chip" href="/peakpune-events/">Peak Pune events</a></p><p class="note" style="margin-top:var(--s6)">The counts on this page are what the group has added so far. If a number looks wrong, message Sujay and he will fix it.</p></section>
 <script>
 (function () {
@@ -55,9 +74,13 @@
   var KEY = 'ppBiryaniEntry';
   var vegEl = document.getElementById('bp-veg'), nvEl = document.getElementById('bp-nonveg'), costEl = document.getElementById('bp-cost');
   var peopleEl = document.getElementById('bp-people'), listEl = document.getElementById('bp-list'), statusEl = document.getElementById('bp-status');
+  var ownEl = document.getElementById('bp-own'), copyBtn = document.getElementById('bp-copy'), copyNote = document.getElementById('bp-copy-note');
   var form = document.getElementById('bp-form'), mineWrap = document.getElementById('bp-mine'), removeBtn = document.getElementById('bp-remove');
   var submitBtn = document.getElementById('bp-submit');
   var money = function (n) { return '₹' + Number(n).toLocaleString('en-IN'); };
+  var VEG = 101, NONVEG = 151;
+  var platesText = function (e) { return [e.veg ? e.veg + ' veg' : '', e.nonveg ? e.nonveg + ' non veg' : ''].filter(Boolean).join(' and '); };
+  var owe = function (e) { return money(e.veg * VEG + e.nonveg * NONVEG); };
   function mine() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   function setMine(v) { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch (e) {} }
   function render(d) {
@@ -76,6 +99,15 @@
         p.textContent = [e.veg ? e.veg + ' veg' : '', e.nonveg ? e.nonveg + ' non veg' : ''].filter(Boolean).join(' · ');
         row.appendChild(who); row.appendChild(p); listEl.appendChild(row);
       });
+    }
+    var ownEntry = null;
+    if (own) d.entries.forEach(function (e) { if (e.id === own.id) ownEntry = e; });
+    ownEl.hidden = !ownEntry;
+    ownEl.textContent = '';
+    if (ownEntry) {
+      ownEl.appendChild(document.createTextNode('Your ' + platesText(ownEntry) + ': pay '));
+      var amt = document.createElement('b'); amt.textContent = owe(ownEntry); ownEl.appendChild(amt);
+      ownEl.appendChild(document.createTextNode(' to Sujay on UPI below.'));
     }
     mineWrap.hidden = !own;
   }
@@ -109,7 +141,7 @@
         render(res.body);
         form.reset();
         document.querySelectorAll('.bp-form input[type=number]').forEach(function (i) { i.value = '0'; });
-        fail('Added. ' + (veg ? veg + ' veg' : '') + (veg && nonveg ? ', ' : '') + (nonveg ? nonveg + ' non veg' : '') + ' on the list.');
+        fail('Added. ' + platesText({ veg: veg, nonveg: nonveg }) + ' on the list. Pay ' + owe({ veg: veg, nonveg: nonveg }) + ' to Sujay on UPI below.');
       })
       .catch(function () { submitBtn.disabled = false; fail('Could not reach the count. Try again, or message Sujay on WhatsApp.'); });
   });
@@ -125,6 +157,12 @@
         setMine(null); render(res.body); fail('Removed. The count is updated.');
       })
       .catch(function () { removeBtn.disabled = false; fail('Could not reach the count. Try again.'); });
+  });
+  copyBtn.addEventListener('click', function () {
+    var id = '8792299229@okbizaxis';
+    var done = function () { copyNote.textContent = 'Copied. Paste it in your UPI app.'; };
+    var bad = function () { copyNote.textContent = 'Select the ID above and copy it.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(id).then(done, bad); } else { bad(); }
   });
   load();
 })();
