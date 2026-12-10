@@ -22,7 +22,7 @@ const PASS = 'correct horse battery staple';
 const mkEnv = (extra = {}) => ({ DB: makeDB(), ADMIN_PASSPHRASE: PASS, ...extra });
 const login = (env, passphrase = PASS, o = {}) => api.adminLogin(post('/api/admin/login', { passphrase }, o), env, NOW);
 async function cookie(env) { const r = await login(env); assert.equal(r.status, 200); return r.headers.get('set-cookie').split(';')[0]; }
-const PLAN = { title: 'Sunday run at Baner hill', date: '2026-11-16', time: '06:30', area: 'Baner', venue: 'Gate 2', link: 'https://example.com/run' };
+const PLAN = { name: 'Asha', whatsapp: '+91 98765 43210', where: 'Baner', meetingPoint: 'Gate 2', date: '2026-11-16', startTime: '06:30', maxPeople: '8', summary: 'Sunday run at Baner hill', consent: 'on' };
 const post = (url, body, { ip = '1.1.1.1', headers = {} } = {}) => new Request('https://peakpune.test' + url, { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip, ...headers }, body: JSON.stringify(body) });
 const get = (url, headers = {}) => new Request('https://peakpune.test' + url, { headers });
 const submit = (env, body = PLAN, o) => api.submitPlan(post('/api/plans', body, o), env, NOW);
@@ -36,15 +36,16 @@ test('submission is stored pending and is NOT public until approved', async () =
   const env = mkEnv();
   const r = await submit(env); assert.equal(r.status, 200);
   assert.deepEqual(await list(env), []);
-  const [p] = await pending(env); assert.equal(p.title, PLAN.title);
+  const [p] = await pending(env); assert.equal(p.organiser, PLAN.name); assert.equal(p.summary, PLAN.summary);
 });
 test('full path: submit, approve, public, reject hides again', async () => {
   const env = mkEnv(); await submit(env);
   const [p] = await pending(env);
   assert.equal((await decide(env, p.id, 'approve')).status, 200);
   const pub = await list(env); assert.equal(pub.length, 1);
-  assert.match(pub[0].note, /not organiser-confirmed/);
-  assert.deepEqual(Object.keys(pub[0]).sort(), ['area', 'date', 'going', 'id', 'image', 'link', 'note', 'time', 'title', 'venue']);
+  assert.equal(pub[0].name, 'Asha'); assert.equal(pub[0].where, 'Baner'); assert.equal(pub[0].meetingPoint, 'Gate 2');
+  assert.equal(pub[0].wa, 'https://wa.me/919876543210'); assert.equal(pub[0].maxPeople, 8);
+  assert.deepEqual(Object.keys(pub[0]).sort(), ['date', 'going', 'id', 'image', 'maxPeople', 'meetingPoint', 'name', 'summary', 'time', 'wa', 'where']);
   await decide(env, p.id, 'reject'); assert.deepEqual(await list(env), []);
 });
 test('public listing never exposes ip hash, status internals or contact', async () => {
@@ -73,14 +74,14 @@ test('rate limit: 6th submission in an hour from one IP is refused; another IP i
 });
 test('contact details and bad input are rejected with 400', async () => {
   const env = mkEnv();
-  for (const bad of [{ ...PLAN, title: 'call 98765 43210' }, { ...PLAN, area: 'me@x.com' }, { ...PLAN, link: 'http://x.com' }, { ...PLAN, link: 'javascript:alert(1)' }, { ...PLAN, date: '2026-11-01' }, {}])
+  for (const bad of [{ ...PLAN, summary: 'call 98765 43210' }, { ...PLAN, where: 'me@x.com' }, { ...PLAN, whatsapp: '12345' }, { ...PLAN, consent: '' }, { ...PLAN, date: '2026-11-01' }, {}])
     assert.equal((await submit(env, bad, { ip: '8.8.' + Math.random() })).status, 400);
   assert.equal((await pending(env)).length, 0);
 });
 test('stored script text is data, returned as JSON strings (client renders with textContent)', async () => {
-  const env = mkEnv(); await submit(env, { ...PLAN, title: '<img src=x onerror=alert(1)>' });
+  const env = mkEnv(); await submit(env, { ...PLAN, summary: '<img src=x onerror=alert(1)>' });
   const [p] = await pending(env); await decide(env, p.id, 'approve');
-  assert.equal((await list(env))[0].title, '<img src=x onerror=alert(1)>');
+  assert.equal((await list(env))[0].summary, '<img src=x onerror=alert(1)>');
 });
 test('cross-origin POST is refused', async () => {
   const env = mkEnv(); const r = await api.submitPlan(post('/api/plans', PLAN, { headers: { origin: 'https://evil.test' } }), env, NOW);
