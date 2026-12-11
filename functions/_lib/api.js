@@ -82,8 +82,8 @@ async function readBody(request) {
 }
 
 // Member-event details live in their own table so the plans row, the approval queue and the report
-// queue stay exactly as they were. Created on first use, the same way the biryani table is, so the
-// section works whether or not the migration has been run.
+// queue stay exactly as they were. Created on first use, so the section works whether or not the
+// migration has been run.
 const CREATE_DETAILS = `CREATE TABLE IF NOT EXISTS plan_details (
   plan_id TEXT PRIMARY KEY,
   organiser TEXT NOT NULL DEFAULT '',
