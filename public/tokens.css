@@ -599,3 +599,5 @@ html{scroll-padding-top:88px}
 .evmap .mg{stroke:var(--rule);stroke-width:1}
 .site-header .join>div{max-width:calc(100vw - 2 * var(--gutter))}
 .site-header .join>div a{white-space:normal}
+/* A chip with a long label wraps inside its row instead of pushing the page wider than the screen */
+.chips .chip{max-width:100%;white-space:normal;text-align:center;line-height:20px;padding-block:var(--s2)}

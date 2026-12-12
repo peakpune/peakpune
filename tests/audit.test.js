@@ -108,3 +108,39 @@ test('places and outdoors hubs: question headings, and every FAQ answer is visib
   assert.match(out, /id="runs"/); assert.match(out, /id="treks"/);
   assert.match(out, /Peak Pune does not organise runs, treks or trips/);
 });
+
+test('every indexable page is in the sitemap, except the events-by-area views left out on purpose', async () => {
+  const { readdirSync, statSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : n === 'index.html' ? [p] : []; });
+  const missing = [];
+  for (const f of walk('public')) {
+    const url = 'https://peakpune.com/' + f.slice('public/'.length).replace(/index\.html$/, '');
+    if (/<meta name="robots" content="noindex/.test(read(f)) || url.includes('/events/area/')) continue;
+    if (!locs.includes(url)) missing.push(url);
+  }
+  assert.deepEqual(missing, []);
+});
+
+test('/riverfront/ works under the site security policy and can be found', () => {
+  const html = read('public/riverfront/index.html');
+  assert.ok(!/(src|href)="https?:\/\/[^"]*\.(js|css)"/.test(html), 'no third-party script or stylesheet: the policy would block it');
+  assert.ok(existsSync('public/riverfront/leaflet.js') && existsSync('public/riverfront/leaflet.css'));
+  assert.match(html, /<link rel="canonical" href="https:\/\/peakpune\.com\/riverfront\/">/);
+  assert.match(html, /<meta name="description" content="[^"]{70,165}">/);
+  JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  const headers = read('public/_headers');
+  const rule = headers.match(/^\/riverfront\/\*\n((?:[ \t]+.*\n?)+)/m)[1];
+  assert.match(rule, /! Content-Security-Policy/);
+  assert.match(rule, /img-src[^;]*https:\/\/tile\.openstreetmap\.org/);
+  assert.ok(!/script-src[^;]*unpkg/.test(rule), 'scripts stay same-origin');
+  const sitewide = headers.match(/^\/\*\n((?:[ \t]+.*\n?)+)/m)[1];
+  assert.ok(!sitewide.includes('tile.openstreetmap.org'), 'the extra image host is for this page only');
+});
+
+test('the women pages are reachable from every page', () => {
+  for (const f of ['public/index.html', 'public/places/index.html', 'public/about/index.html']) {
+    const html = read(f);
+    assert.ok(html.includes('href="/women/"'), f); assert.ok(html.includes('href="/baddies/"'), f);
+  }
+});
