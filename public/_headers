@@ -35,3 +35,9 @@
 /calendar/events.json
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
+
+# /riverfront/ draws its map with Leaflet (served from that folder) on OpenStreetMap raster tiles.
+# Only this page may load images from tile.openstreetmap.org: the site-wide policy is detached and re-attached with that one addition.
+/riverfront/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.openfreemap.org https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://api.open-meteo.com https://air-quality-api.open-meteo.com https://peakpune.goatcounter.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests

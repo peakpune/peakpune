@@ -2,7 +2,7 @@
 // Audited content renderer used by Astro. Run: npm run build. Set SITE_URL to the production origin.
 import { KP_PATH, KP_TITLE, KP_DESCRIPTION, kpMain, kpLd } from './koregaonpark.mjs';
 import { EP_PATH, EP_TITLE, EP_DESCRIPTION, epMain, epLd } from './eastpune.mjs';
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, cpSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -43,13 +43,13 @@ const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/,
 const NAV_GROUPS = [
   ['Explore', [['/guide/', 'Pune guide', 'Start here: every guide in one place'], ['/places/', 'Places', 'Places across Pune'], ['/koregaonpark/', 'Koregaon Park', 'Map guide to the KP area'], ['/eastpune/', 'East Pune', 'Guide to East Pune'], ['/interests/', 'Interests', 'Browse by what you like'], ['/markets/', 'Markets', 'Markets and famous shops'], ['/history/', 'History', 'Sourced history of Pune places'], ['/sky/', 'Sky', 'Moon, eclipses, planets and meteor showers'], ['/nightout/', 'NightOut', 'What is open late at night']]],
   ['Outdoors and travel', [['/outdoors/', 'Runs and treks', 'Running loops and treks near Pune'], ['/PuneMetroguide/', 'Metro guide', 'Lines, stations and places nearby']]],
-  ['Community', [['/meetups/', 'Meetups', 'Groups that organise; we link to them'], ['/enduranceclubs/', 'Endurance clubs', 'Running and cycling clubs'], ['/watch-together/', 'Watch together', 'Pool up for the same film'], ['/about/', 'About Peak Pune', 'Where listings come from']]],
+  ['Community', [['/meetups/', 'Meetups', 'Groups that organise; we link to them'], ['/enduranceclubs/', 'Endurance clubs', 'Running and cycling clubs'], ['/watch-together/', 'Watch together', 'Pool up for the same film'], ['/women/', 'Women in Pune', 'Find your people, at your pace'], ['/about/', 'About Peak Pune', 'Where listings come from']]],
 ];
 const MENU_GROUPS = [
   ['Start', [['/', 'Home'], ['/guide/', 'Pune guide'], ['/events/', 'Events']]],
   ['Explore', [['/places/', 'Places'], ['/koregaonpark/', 'Koregaon Park'], ['/eastpune/', 'East Pune'], ['/interests/', 'Interests'], ['/markets/', 'Markets'], ['/history/', 'History'], ['/sky/', 'Sky'], ['/nightout/', 'NightOut']]],
   ['Outdoors and travel', [['/outdoors/', 'Runs and treks'], ['/PuneMetroguide/', 'Metro guide']]],
-  ['Community', [['/meetups/', 'Meetups'], ['/enduranceclubs/', 'Endurance clubs'], ['/watch-together/', 'Watch together'], ['/about/', 'About Peak Pune']]],
+  ['Community', [['/meetups/', 'Meetups'], ['/enduranceclubs/', 'Endurance clubs'], ['/watch-together/', 'Watch together'], ['/women/', 'Women in Pune'], ['/about/', 'About Peak Pune']]],
 ];
 const TYPE_LABEL = { museum: 'Museums', heritage: 'Heritage and history', temple: 'Temples', bookstore: 'Bookstores', gallery: 'Galleries', 'cultural-centre': 'Cultural centres', archive: 'Archives', cafe: 'Cafes', restaurant: 'Restaurants', bar: 'Bars and brewpubs', sweets: 'Sweets and snacks', park: 'Parks and gardens', zoo: 'Zoo' };
 const TYPE_SINGULAR = { museum: 'Museum', heritage: 'Heritage site', temple: 'Temple', bookstore: 'Bookstore', gallery: 'Art gallery', 'cultural-centre': 'Cultural centre', archive: 'Archive', cafe: 'Cafe', restaurant: 'Restaurant', bar: 'Bar and brewpub', sweets: 'Sweet shop', park: 'Park', zoo: 'Zoo' };
@@ -127,7 +127,7 @@ ${ctaText}
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="foot-brand"><a class="wordmark" href="/">${mark}<span class="sr-only">Peak Pune</span></a><p>Pune's unofficial guide to doing interesting shit. Less scrolling. More living.</p><p class="hash">#PeakPune · #OnlyInPune</p></div>
-<nav aria-label="Sections"><h2>Explore</h2><a href="/guide/">Pune guide</a><a href="/places/">Places</a><a href="/map/">City map</a><a href="/koregaonpark/">Koregaon Park</a><a href="/eastpune/">East Pune</a><a href="/history/">History</a><a href="/markets/">Markets</a><a href="/nightout/">NightOut</a><a href="/sky/">Sky</a><a href="/outdoors/">Runs and treks</a><a href="/interests/">Interests</a><a href="/events/">Events</a><a href="/meetups/">Meetups</a><a href="/watch-together/">Watch together</a><a href="/PuneMetroguide/">Pune Metro guide</a><a href="/about/">About Peak Pune</a></nav>
+<nav aria-label="Sections"><h2>Explore</h2><a href="/guide/">Pune guide</a><a href="/places/">Places</a><a href="/map/">City map</a><a href="/koregaonpark/">Koregaon Park</a><a href="/eastpune/">East Pune</a><a href="/history/">History</a><a href="/markets/">Markets</a><a href="/nightout/">NightOut</a><a href="/sky/">Sky</a><a href="/outdoors/">Runs and treks</a><a href="/interests/">Interests</a><a href="/events/">Events</a><a href="/meetups/">Meetups</a><a href="/women/">Women in Pune</a><a href="/baddies/">Pune baddies</a><a href="/watch-together/">Watch together</a><a href="/PuneMetroguide/">Pune Metro guide</a><a href="/about/">About Peak Pune</a></nav>
 <nav aria-label="Community"><h2>Join</h2><a href="https://whatsapp.com/channel/0029VbE00gNEVccC06aRUK2e" target="_blank" rel="noopener noreferrer">Channel for updates</a><a href="https://chat.whatsapp.com/BVTlwmhkqGU4WKzCsZFG95?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener noreferrer">Join WhatsApp</a><a href="https://www.reddit.com/r/OurPune/" target="_blank" rel="noopener noreferrer">r/OurPune</a><a class="ig-link" href="https://www.instagram.com/thepeakpune/" target="_blank" rel="noopener noreferrer" aria-label="IG - PeakPune (Peak Pune on Instagram)"><svg class="ig-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span>IG - PeakPune</span></a></nav>
 <nav aria-label="Powered by"><h2>Powered by</h2><a href="https://punerunners.com/" target="_blank" rel="noopener">PuneRunners.com</a><a href="https://punetrekkers.org/" target="_blank" rel="noopener">PuneTrekkers.org</a><a href="https://karawaan.in/" target="_blank" rel="noopener">karawaan.in</a><a href="/powered-by/">About these links</a><a href="/partner/">Work with Peak Pune</a></nav>
 <p class="fine">Place and route details are sourced and dated. Event plans are platform listings, not organiser-confirmed. Map data © OpenStreetMap contributors.</p>
@@ -550,7 +550,8 @@ export function build({ outDir = join(root, 'public'), log = () => {}, dryRun = 
     for (const [slug, label, areas] of NIGHT_AREAS) {
       const path = `/nightout/${slug}/`;
       const { main, n, groups } = nightAreaMain(nd, label, areas, slug);
-      const title = `Open late in ${label}, Pune: food and bars after midnight | Peak Pune`;
+      const head = `Open late in ${label}, Pune: food and bars`;
+      const title = head.length <= 53 ? `${head} | Peak Pune` : head; // keep the words that matter inside what search results show
       const description = `${n} place${n === 1 ? '' : 's'} in ${label}, Pune listed as open after midnight, with closing times, a Google Maps link and a source for each.`;
       const list = { '@type': 'ItemList', name: `Open late in ${label}, Pune`, itemListElement: groups.flatMap((g) => g.spots).map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: x.maps })) };
       out(path, page({ path, title, description, main, current: '/nightout/', crumbs: [['NightOut', '/nightout/'], [label, path]], ctaText: ctaShort, ld: [{ '@type': 'CollectionPage', '@id': SITE_URL + path, url: SITE_URL + path, name: title, description, isPartOf: { '@id': `${SITE_URL}/#site` } }, list] }));
@@ -588,6 +589,7 @@ export function build({ outDir = join(root, 'public'), log = () => {}, dryRun = 
     for (const p of live) {
       const ep = eventPage({ p, SITE_URL, esc, safeUrl, icsPath, STATUS, staleNote });
       out(ep.path, page({ path: ep.path, current: '/events/', title: ep.title, description: ep.description, main: ep.main, crumbs: ep.crumbs, ld: ep.ld, ogType: 'article', ctaText: ctaShort }));
+      urls.push([ep.path, p.checked_at]); // each live event page is indexable, so it belongs in the sitemap
     }
     const calCards = [['Running', 'Pune race calendar', 'Marathons, half marathons and 10Ks in and around Pune, kept by PuneRunners Club.', 'https://punerunners.com/races/', 'punerunners.com'], ['Trekking', 'Upcoming treks', 'Weekend treks and camps posted by Pune Trekkers, a free volunteer-run group.', 'https://punetrekkers.org/treks', 'punetrekkers.org'], ['Trips', 'Upcoming trips', 'Paid treks, camping and group trips from Pune, run by Karawaan.', 'https://karawaan.in/events', 'karawaan.in']].map(([k, t, d, h, g]) => `<a class="card link-card" href="${h}" rel="noopener"><div class="inner"><span class="eyebrow">${k}</span><h3>${t}</h3><p>${d}</p><span class="go">${g}</span></div></a>`).join('');
     const fdesc = 'Races, trail runs and treks in and near Pune, read from the organiser or registration page. Short, hand-picked, with source links and calendar files.';
@@ -683,6 +685,10 @@ export function build({ outDir = join(root, 'public'), log = () => {}, dryRun = 
   urls.push([GUIDE_PATH, null]);
   out('/404.html', page({ path: '/404.html', title: 'Page not found | Peak Pune', description: 'This page is closed 1 to 4, or possibly forever.', main: '<div class="hero hero-single"><div><div class="eyebrow">404</div><h1>Closed. Not just 1 to 4.</h1><p>This page does not exist. The rest of Pune does.</p><p class="actions"><a class="primary" href="/">Back to Explore</a> <a class="chip" href="/places/">Browse places</a></p></div></div>' }).replace(`content="${ROBOTS}"`, 'content="noindex"'));
   if (!dryRun) {
+  // Hand-written pages the build does not render but that are meant to be found.
+  urls.push(['/riverfront/', null]);
+  // It lives in public/ already; a build into any other folder gets a copy so that every sitemap URL has its page.
+  if (!dryRun && !existsSync(join(outDir, 'riverfront/index.html'))) cpSync(join(root, 'public/riverfront'), join(outDir, 'riverfront'), { recursive: true });
   writeFileSync(join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, d]) => `<url><loc>${esc(SITE_URL + p)}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
   writeFileSync(join(outDir, 'robots.txt'), robotsTxt());
 

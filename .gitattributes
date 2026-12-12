@@ -58,3 +58,7 @@ public/og/*.png                      linguist-generated=true
 # Third-party library, minified: hidden from diffs and language stats
 public/map/maplibre-gl.js            linguist-vendored=true linguist-generated=true
 public/map/maplibre-gl.css           linguist-vendored=true linguist-generated=true
+
+# Third-party library used by /riverfront/, minified
+public/riverfront/leaflet.js           linguist-vendored=true linguist-generated=true
+public/riverfront/leaflet.css          linguist-vendored=true linguist-generated=true
