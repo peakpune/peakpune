@@ -37,6 +37,8 @@ details.yr>summary{cursor:pointer;font:600 1.05rem var(--body);padding:var(--s2)
 .rows small{display:block;color:var(--ink-soft)}
 .safety{border:2px solid var(--ink);background:var(--haldi);border-radius:var(--r-card);padding:var(--s6);box-shadow:var(--lift)}
 .safety h2{margin-top:0}
+/* Links on the Haldi and Clay blocks use ink: brick red on those backgrounds is below the 4.5:1 contrast minimum. */
+.safety a,.provenance .note a{color:var(--ink)}
 .limits li{margin:8px 0}
 @media (max-width:560px){.rows li{grid-template-columns:1fr;gap:2px}}
 </style>'''
