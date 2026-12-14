@@ -98,6 +98,21 @@ gitGraph
 
 See [`REVIEWING.md`](REVIEWING.md) for how to review one quickly, and [`STACK.md`](STACK.md) for why these tools.
 
+## The build date (why events do not break CI)
+
+Which events are still to come decides what is on the event pages, the calendar files, the home page radar and the
+sitemap. If the build read the clock, the same commit would build different pages the morning after an event ends,
+and the drift check would fail for every pull request until someone rebuilt.
+
+So the build never reads the clock. It builds "as of" the instant in [`data/build-date.json`](../data/build-date.json):
+
+- `npm run build` is reproducible: the same commit gives the same `public/` on any day. CI compares all of `public/`.
+- `npm run events:refresh` moves the date to now and rebuilds. The daily **Refresh events** workflow runs it and
+  opens (or updates) one pull request from the rolling branch `data/events-refresh`, then starts the Tests check on it.
+- Until that pull request is merged, pages keep the older date. Cards for events that have ended are still hidden in
+  the visitor's browser (`data-expires`), but their pages and calendar files stay until the merge.
+- `tests/build-date.test.js` runs the build with the clock moved 45 days ahead and fails if a single byte changes.
+
 ## Caching
 
 HTML is revalidated on every visit, so new pages show at once. `/_astro/*` (content-hashed file names) and `/fonts/*`

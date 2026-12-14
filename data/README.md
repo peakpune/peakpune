@@ -13,6 +13,7 @@ is approved in `publication-audit.json`** (default deny).
 | `batch-6-history/` | Sourced history entries (English and Marathi). | `/history/` |
 | `batch-7-shopping/` | Market areas and shops. | `/markets/` |
 | `metro/` | Pune Metro lines, fares, timetables, areas and a dated verification log. See its [README](metro/README.md). | `/PuneMetroguide/` and the Gleam planner |
+| `build-date.json` | The instant the site is built "as of". Decides which events count as still to come. Moved forward only by `npm run events:refresh` (the daily workflow). | event pages, calendar files, home radar, sitemap |
 | `publication-audit.json` | Which row ids are approved to appear publicly, and decisions and overrides. | all pages |
 
 ## Rules for every row

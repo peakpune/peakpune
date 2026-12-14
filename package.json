@@ -11,6 +11,7 @@
     "pretest": "node scripts/prepare-checks.mjs",
     "check": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro check && svelte-check --tsconfig ./tsconfig.json",
     "posttest": "node scripts/verify-ci.mjs",
+    "events:refresh": "node scripts/build-date.mjs --now && npm run build",
     "metro:check": "node scripts/validate-metro.mjs",
     "metro:data": "node scripts/metro-gleam-data.mjs",
     "metro:build": "node scripts/metro-build.mjs",
