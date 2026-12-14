@@ -25,3 +25,15 @@ The current pinned official Svelte integration pulls `deepmerge@4.3.1`, for whic
 Advisory: https://github.com/advisories/GHSA-gcqx-w48m-w2h4
 Official integration: https://docs.astro.build/en/guides/integrations-guide/svelte/
 Svelte TypeScript: https://svelte.dev/docs/svelte/typescript
+
+## `css-what` override (Dependabot alert, December 2026)
+
+`package.json` has an npm `overrides` entry that pins `css-what` to `^8.1.0`. Astro pulls in `svgo@4.1.0`, which
+asks for `css-what@^7`, and every 7.x release is covered by a medium-severity advisory (raw CSS delimiters
+re-emitted from selectors). The fix exists only in 8.1.0, a major bump, so Dependabot could not apply it and its
+check failed on `main`. It is a build-only package (it never ships to visitors, and the build only parses our own
+SVG and CSS), but the override clears the alert.
+
+Checked before pinning: an svgo run that exercises its selector code (style inlining, `:not()`, attribute and
+`nth-child` selectors, hidden-element removal) gives byte-identical output with 7.0.0 and 8.1.0, and
+`npm audit` reports 0 vulnerabilities. Remove the override once svgo itself depends on `css-what@^8`.
