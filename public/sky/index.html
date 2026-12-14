@@ -27,7 +27,7 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/fraunces.woff2?v=1791145ed379" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/tokens.css?v=01e8a31ad48b">
+<link rel="stylesheet" href="/tokens.css?v=6aff5598d876">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://peakpune.com/#org","name":"Peak Pune","url":"https://peakpune.com/","logo":"https://peakpune.com/icon.svg","description":"Peak Pune is Pune's unofficial guide to doing interesting shit, and Pune's coolest ever club for people who would rather go out and do things: a city radar with a short list of things worth leaving the house for, plus places, running loops, treks and meetups. We do not organise runs or treks; we point to the people who do.","areaServed":{"@type":"City","name":"Pune","containedInPlace":{"@type":"State","name":"Maharashtra"}},"sameAs":["https://github.com/peakpune/peakpune","https://www.instagram.com/thepeakpune/"]},{"@type":"WebPage","@id":"https://peakpune.com/sky/","url":"https://peakpune.com/sky/","name":"Pune sky calendar: moon, eclipses, meteors | Peak Pune","description":"What to look up for in Pune over the next 3 months: moon phases, eclipses, planets, meteor showers and bright stars, calculated for Pune with times in IST.","isPartOf":{"@id":"https://peakpune.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Peak Pune","item":"https://peakpune.com/"},{"@type":"ListItem","position":2,"name":"Sky","item":"https://peakpune.com/sky/"}]}]}</script>
 </head>
@@ -53,6 +53,8 @@ details.yr>summary{cursor:pointer;font:600 1.05rem var(--body);padding:var(--s2)
 .rows small{display:block;color:var(--ink-soft)}
 .safety{border:2px solid var(--ink);background:var(--haldi);border-radius:var(--r-card);padding:var(--s6);box-shadow:var(--lift)}
 .safety h2{margin-top:0}
+/* Links on the Haldi and Clay blocks use ink: brick red on those backgrounds is below the 4.5:1 contrast minimum. */
+.safety a,.provenance .note a{color:var(--ink)}
 .limits li{margin:8px 0}
 @media (max-width:560px){.rows li{grid-template-columns:1fr;gap:2px}}
 </style><div class="hero hero-single"><div><div class="eyebrow">Pune sky calendar</div><h1>Look up, Pune.<br><em>Moon, eclipses, planets and meteor showers.</em></h1><p class="lede">Astronomy only. Dates are calculated for Pune city and shown in IST. Read the limits at the bottom before planning a night around one.</p>

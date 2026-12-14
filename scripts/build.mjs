@@ -427,7 +427,7 @@ function meetupsBlock(allRows) {
 .card-id .inner{background:#FBF4E6}
 .id-row{display:flex;align-items:center;gap:16px}
 .id-logo{width:64px;height:64px;border-radius:50%;border:2px solid var(--rim);flex:none}
-.card-id .id-eyebrow{color:#F28C28}
+.card-id .id-eyebrow{color:#A85608}
 .card-id .id-name{font-family:'Anton',var(--display);font-weight:400;color:#7A1F2B;letter-spacing:.01em}
 .card-id .id-join{background:#7A1F2B;color:#FBF4E6}
 </style>`;
@@ -446,7 +446,7 @@ function momentsBlock(rows) {
 }
 
 const ERA_LABELS = { ancient: ['Ancient Pune', 'प्राचीन काळ'], bhosale: ['The Bhosale era', 'भोसल्यांचा काळ'], peshwa: ['The Peshwa era', 'पेशवेकाळ'], british: ['British Pune', 'ब्रिटिश काळ'], modern: ['Modern Pune', 'आधुनिक काळ'] };
-const srcChips = (sources) => `<nav class="chips" aria-label="Sources">${sources.map((s) => { const u = safeUrl(s.url); return u ? `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>` : ''; }).join('')}</nav>`;
+const srcChips = (sources) => `<div class="chips" role="group" aria-label="Sources">${sources.map((s) => { const u = safeUrl(s.url); return u ? `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>` : ''; }).join('')}</div>`;
 function historyBlock(rows) {
   if (!rows.length) return '<p class="note">No history entries are published yet.</p>';
   return Object.keys(ERA_LABELS).map((era) => {
@@ -634,7 +634,7 @@ export function build({ outDir = join(root, 'public'), log = () => {}, dryRun = 
   }
   for (const [area, rs] of areasOf(rows)) {
     const path = `/places/in/${AREA_SLUG(area)}/`;
-    out(path, page({ path, current: '/places/', title: `Places to visit in ${area}, Pune: ${rs.length} spots | Peak Pune`, description: clip(`${rs.length} places in ${area}, Pune with addresses and timings from their own pages: ${rs.map((r) => r.name).join(', ')}.`, 158), crumbs: [['Places', '/places/'], [area, path]], main: `<div class="hero hero-single"><div><div class="eyebrow">Places by area</div><h1>${esc(area)}</h1><p class="lede">${rs.length} places in ${esc(area)}, Pune, each with details copied from its own page and the date they were read.</p></div></div><section class="section"><div class="grid">${rs.map(placeCard).join('')}</div></section><section class="section"><div class="section-head"><h2>Other areas</h2></div><nav class="chips" aria-label="Areas">${areasOf(rows).filter(([a]) => a !== area).map(([a, x]) => `<a class="chip" href="/places/in/${AREA_SLUG(a)}/">${esc(a)} (${x.length})</a>`).join('')}</nav></section>`, ld: [{ '@type': 'ItemList', name: `Places in ${area}, Pune`, numberOfItems: rs.length, itemListElement: rs.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: `${SITE_URL}/places/${slugOf(r)}/` })) }] }));
+    out(path, page({ path, current: '/places/', title: `Places to visit in ${area}, Pune: ${rs.length} spots | Peak Pune`, description: clip(`${rs.length} places in ${area}, Pune with addresses and timings from their own pages: ${rs.map((r) => r.name).join(', ')}.`, 158), crumbs: [['Places', '/places/'], [area, path]], main: `<div class="hero hero-single"><div><div class="eyebrow">Places by area</div><h1>${esc(area)}</h1><p class="lede">${rs.length} places in ${esc(area)}, Pune, each with details copied from its own page and the date they were read.</p></div></div><section class="section"><h2 class="sr-only">Places in ${esc(area)}</h2><div class="grid">${rs.map(placeCard).join('')}</div></section><section class="section"><div class="section-head"><h2>Other areas</h2></div><nav class="chips" aria-label="Areas">${areasOf(rows).filter(([a]) => a !== area).map(([a, x]) => `<a class="chip" href="/places/in/${AREA_SLUG(a)}/">${esc(a)} (${x.length})</a>`).join('')}</nav></section>`, ld: [{ '@type': 'ItemList', name: `Places in ${area}, Pune`, numberOfItems: rs.length, itemListElement: rs.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: `${SITE_URL}/places/${slugOf(r)}/` })) }] }));
     urls.push([path, null]);
   }
   // City map: every published place with OpenStreetMap coordinates pinned; the page's plain list carries all of them.
@@ -660,7 +660,7 @@ export function build({ outDir = join(root, 'public'), log = () => {}, dryRun = 
   for (const c of COLLECTIONS) {
     const rs = outdoors.filter(c.test).sort(c.sort || byDrive); if (rs.length < 2) continue;
     const path = `/outdoors/${c.slug}/`;
-    out(path, page({ path, current: '/outdoors/', title: c.title, description: clip(`${rs.length} ${c.h1.toLowerCase()}: ${rs.map((r) => r.name).join(', ')}. ${c.blurb}`, 158), crumbs: [['Outdoors', '/outdoors/'], [c.h1, path]], main: `<div class="hero hero-single"><div><div class="eyebrow">Outdoors · ${rs.length} listed</div><h1>${esc(c.h1)}</h1><p class="lede">${esc(c.blurb)}</p></div></div><section class="section"><div class="grid">${rs.map(outdoorCard).join('')}</div></section><section class="section"><div class="section-head"><h2>More ways to get out</h2></div><nav class="chips" aria-label="Collections">${COLLECTIONS.filter((x) => x !== c && outdoors.filter(x.test).length >= 2).map((x) => `<a class="chip" href="/outdoors/${x.slug}/">${esc(x.h1)}</a>`).join('')}</nav></section>`, ld: [{ '@type': 'ItemList', name: c.h1, numberOfItems: rs.length, itemListElement: rs.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: `${SITE_URL}/outdoors/${slugOut(r)}/` })) }] }));
+    out(path, page({ path, current: '/outdoors/', title: c.title, description: clip(`${rs.length} ${c.h1.toLowerCase()}: ${rs.map((r) => r.name).join(', ')}. ${c.blurb}`, 158), crumbs: [['Outdoors', '/outdoors/'], [c.h1, path]], main: `<div class="hero hero-single"><div><div class="eyebrow">Outdoors · ${rs.length} listed</div><h1>${esc(c.h1)}</h1><p class="lede">${esc(c.blurb)}</p></div></div><section class="section"><h2 class="sr-only">${esc(c.h1)}: the list</h2><div class="grid">${rs.map(outdoorCard).join('')}</div></section><section class="section"><div class="section-head"><h2>More ways to get out</h2></div><nav class="chips" aria-label="Collections">${COLLECTIONS.filter((x) => x !== c && outdoors.filter(x.test).length >= 2).map((x) => `<a class="chip" href="/outdoors/${x.slug}/">${esc(x.h1)}</a>`).join('')}</nav></section>`, ld: [{ '@type': 'ItemList', name: c.h1, numberOfItems: rs.length, itemListElement: rs.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: `${SITE_URL}/outdoors/${slugOut(r)}/` })) }] }));
     urls.push([path, null]);
   }
   // Discovery by Metro stop and by interest. Both read only audited rows; see scripts/discover-pages.mjs.

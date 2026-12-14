@@ -9,7 +9,7 @@
 
 :root{
   --ink:#1C1410;--paper:#F6EFE2;--brick:#B8381F;--haldi:#E8A317;--sage:#C9D6B5;--clay:#D9B99B;--white:#fff;
-  --ink-soft:#50453E;--rule:#1c141026;--brick-dark:#98290F;
+  --ink-soft:#50453E;--rule:#1c141026;--brick-dark:#7A200B;
   --display:'Fraunces',Georgia,serif;--body:'Inter',system-ui,Arial,sans-serif;
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;--s16:64px;--s24:96px;
   --r-input:10px;--r-card:14px;--r-pill:999px;
@@ -158,7 +158,7 @@ a.category:nth-child(4n+1){color:#fff}a.category:hover{outline:4px solid var(--r
 .provenance h2{font-size:23px;line-height:29px;font-weight:600;letter-spacing:0}
 .provenance p,.sources{font-size:15px;line-height:23px}
 .provenance .sources a{color:var(--ink)}
-.sources{padding-left:var(--s5);margin:0}.sources a{overflow-wrap:anywhere}
+.sources{padding-left:var(--s5);margin:0}.sources a{overflow-wrap:anywhere;display:inline-block;padding-block:3px}
 
 /* Powered by */
 .partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--s6);align-items:start;padding-top:var(--s8)}
@@ -601,3 +601,7 @@ html{scroll-padding-top:88px}
 .site-header .join>div a{white-space:normal}
 /* A chip with a long label wraps inside its row instead of pushing the page wider than the screen */
 .chips .chip{max-width:100%;white-space:normal;text-align:center;line-height:20px;padding-block:var(--s2)}
+
+/* Accessibility. --brick-dark is the red used for small text on Haldi and Clay blocks: #7A200B reads at 4.7:1 and 5.5:1 there.
+   Map pins keep their size, but an invisible ring makes the tappable area 28px so a thumb can hit one. */
+.map-pin::after{content:"";position:absolute;inset:-5px;border-radius:50%}
