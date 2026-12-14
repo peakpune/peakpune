@@ -9,6 +9,7 @@ Build and check tooling. No script here runs on a schedule or in the background.
 | `build.mjs` | The content renderer: reads `data/` and `site/`, writes page HTML, sitemap, robots, manifest, `.ics` files and the metro guide. Used by Astro. |
 | `prepare-astro.mjs` | Runs `build.mjs` into `.generated/` and hands the assets to Astro. |
 | `publish-static.mjs` | Copies Astro's output into the committed `public/` and stabilises island ids. |
+| `build-date.mjs` | Gives the build its date from `data/build-date.json` instead of the clock; `npm run events:refresh` moves it to now. See [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md#the-build-date-why-events-do-not-break-ci). |
 | `prepare-checks.mjs`, `verify-ci.mjs` | Wrap `npm test`: install, compile types, then type-check, rebuild and fail on `public/` drift. |
 | `update-plans.mjs` | Manual, credential-free export of the reviewed plans snapshot. See [docs/PLANS.md](../docs/PLANS.md). |
 

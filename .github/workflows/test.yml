@@ -3,6 +3,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Started by the refresh workflows for the branches they push (see refresh-events.yml).
+  workflow_dispatch:
 concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}

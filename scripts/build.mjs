@@ -19,6 +19,7 @@ export const SITE_URL = (process.env.SITE_URL || 'https://peakpune.com').replace
 // A project site (https://user.github.io/repo) is served under a sub-path: prefix root links with it.
 export const BASE = new URL(SITE_URL + '/').pathname.replace(/\/+$/, '');
 import { openExternalLinksInNewTab } from './links.mjs';
+import { buildNow } from './build-date.mjs';
 // Font URLs in page HTML get their content hash, so /fonts/* can be cached for a year (see public/_headers).
 const versionFonts = (html) => html.replace(/(['"(])(\/fonts\/[a-z-]+\.woff2)(?=['")])/g, (_m, q, p) => q + assetUrl(p));
 export const withBase = (html) => openExternalLinksInNewTab(versionFonts(BASE ? html.replace(/(href|src)="\/(?!\/)/g, `$1="${BASE}/`) : html));
@@ -337,9 +338,9 @@ export const faqLd = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]
 const RADAR_PICKS = JSON.parse(read('scripts/radar-picks.json'));
 const STATUS = { checked: ['LISTED ON SOURCE', 'ok'], registration: ['CHECK REGISTRATION', 'warn'], pending: ['DATE UNCONFIRMED', 'warn'] };
 const FREQS = [['Crazy nights', '/events/', 'Underground gigs, techno, DJ sets, house parties, live music, comedy nights.'], ['Adventures', '/outdoors/#treks', 'Night treks, camping, waterfalls, road trips, offbeat trails, sunrise rides.'], ['Food chaos', '/interests/', 'Pop-ups, hidden food spots, midnight food scenes, food festivals, unusual experiences.'], ['Subcultures', '/interests/', 'Skateboarding, street art, photography walks, underground communities, creative gatherings.'], ['Weird + wonderful', '/events/', 'Experimental workshops, unusual popups, immersive experiences, quirky competitions.'], ['Spontaneous plans', '/meetups/', 'Pickup football, badminton groups, spontaneous meetups, open mics, community hangouts.']];
-export const radarEvents = (now = Date.now()) => RADAR_PICKS.filter((p) => Date.parse(p.expires_at) >= now).map((p) => ({ id: `event-${p.id}`, name: p.name, summary: `${p.desc} ${p.date}, ${p.venue}.`, start_date: p.start_date, start: p.start, end: p.end, address: p.address, lat: p.lat, lon: p.lon, url_deep: p.url, checked_at: p.checked_at, status: p.status === 'checked' ? 'verified' : 'partial', note: p.ics_note || 'Picked by hand and checked against the linked listing on ' + p.checked_at + '. Dates, times and registration can change: confirm on the listing before you go.' }));
+export const radarEvents = (now = buildNow()) => RADAR_PICKS.filter((p) => Date.parse(p.expires_at) >= now).map((p) => ({ id: `event-${p.id}`, name: p.name, summary: `${p.desc} ${p.date}, ${p.venue}.`, start_date: p.start_date, start: p.start, end: p.end, address: p.address, lat: p.lat, lon: p.lon, url_deep: p.url, checked_at: p.checked_at, status: p.status === 'checked' ? 'verified' : 'partial', note: p.ics_note || 'Picked by hand and checked against the linked listing on ' + p.checked_at + '. Dates, times and registration can change: confirm on the listing before you go.' }));
 function radarCard(p) { const [label, tone] = STATUS[p.status]; return `<article class="radar-card" data-expires="${esc(p.expires_at)}"><p class="rmeta">${esc(p.territory)}<span class="rdate">${esc(p.date)}</span></p><h3><a href="${eventPath(p)}">${esc(p.name)}</a></h3><p class="venue">${esc(p.venue)} · ${esc(p.price)}</p><p class="desc">${esc(p.desc)}</p>${p.caveat ? `<p class="caveat">${esc(p.caveat)}</p>` : ''}<p class="rcal"><a href="${icsPath({ id: `event-${p.id}` })}" download>Add to calendar (.ics)</a></p><div class="foot"><span class="pill ${tone}">${label}</span><a href="${esc(p.url)}" rel="noopener">${esc(p.link)} ↗</a></div></article>`; }
-export function radarBoard(now = Date.now(), more = true) {
+export function radarBoard(now = buildNow(), more = true) {
   const live = RADAR_PICKS.filter((p) => Date.parse(p.expires_at) >= now);
   const cards = live.map(radarCard).join('');
   return `<section class="section" id="radar" aria-label="What is on the radar"><div class="section-head"><h2>What is on the radar</h2><p>A short list for the next two weeks. Check dates and prices before you go.</p>${more ? '<a class="more" href="/events/">Events page</a>' : ''}</div>${live.length ? staleNote(live[0].checked_at, 'event') : ''}<div class="radar-cards">${cards}</div><p class="note radar-empty"${live.length ? ' hidden' : ''}>Nothing has passed the test yet this week. The scan continues.</p><p class="note">This is not an automatic feed, so the list can be short and can change.${live.length ? ` <a href="${ALL_ICS_PATH}" download>Add every pick to your calendar (.ics)</a>` : ''}</p></section>`;
@@ -567,10 +568,10 @@ export function build({ outDir = join(root, 'public'), log = () => {}, dryRun = 
     out(path, page({ path, current: '/places/', title: placeTitle(r), description: placeDescription(r), main: placeMain(r, rows), crumbs: [['Places', '/places/'], [r.name, path]], ld: [placeLd(r)], ogType: 'article' }));
     urls.push([path, null]);
   }
-  const buildNow = Date.now();
-  const events = radarEvents(buildNow);
+  const buildAt = buildNow(); // from data/build-date.json, never the clock: see scripts/build-date.mjs
+  const events = radarEvents(buildAt);
   const officialMeetCard = `<section class="section" id="peak-pune-meets" aria-label="Official Peak Pune meets"><div class="section-head"><h2>From Peak Pune</h2><p>Official meetups.</p></div><a class="meet-event-card" href="https://whatsapp.com/channel/0029VbE00gNEVccC06aRUK2e" target="_blank" rel="noopener noreferrer"><span class="eyebrow">Official Peak Pune meets</span><h3>For next meetup follow WhatsApp channel</h3><p>Meet Nº 1 happened on 28 November 2026. The next official meetup is announced on the Peak Pune WhatsApp channel first.</p><span class="meet-event-cta">Follow the channel ↗</span></a></section>`;
-  out('/events/', page({ path: '/events/', title: 'What is on in Pune: events, gigs and plans | Peak Pune', description: 'Things worth leaving the house for in Pune. Every listing links to its source and shows whether the date or registration is confirmed.', crumbs: [['Events', '/events/']], main: read('site/pages/events.html').replace('<!--RADAR-->', officialMeetCard + radarBoard(buildNow, false)).replace('<!--ORGANISER-EVENTS-->', ''), ld: [{ '@type': 'CollectionPage', '@id': `${SITE_URL}/events/`, url: `${SITE_URL}/events/`, name: 'Events in Pune', isPartOf: { '@id': `${SITE_URL}/#site` } }] }));
+  out('/events/', page({ path: '/events/', title: 'What is on in Pune: events, gigs and plans | Peak Pune', description: 'Things worth leaving the house for in Pune. Every listing links to its source and shows whether the date or registration is confirmed.', crumbs: [['Events', '/events/']], main: read('site/pages/events.html').replace('<!--RADAR-->', officialMeetCard + radarBoard(buildAt, false)).replace('<!--ORGANISER-EVENTS-->', ''), ld: [{ '@type': 'CollectionPage', '@id': `${SITE_URL}/events/`, url: `${SITE_URL}/events/`, name: 'Events in Pune', isPartOf: { '@id': `${SITE_URL}/#site` } }] }));
   urls.push(['/events/', null]);
   out('/birthdays/', page({ path: '/birthdays/', title: 'Birthdays in the Peak Pune community | Peak Pune', description: 'See who in the Peak Pune community has a birthday coming up and what they would enjoy. Celebrations are member plans, made and hosted by members, not organised by Peak Pune.', crumbs: [['Birthdays', '/birthdays/']], main: read('site/pages/birthdays.html'), ld: [{ '@type': 'CollectionPage', '@id': `${SITE_URL}/birthdays/`, url: `${SITE_URL}/birthdays/`, name: 'Birthdays in the Peak Pune community', isPartOf: { '@id': `${SITE_URL}/#site` } }] }));
   urls.push(['/birthdays/', null]);
@@ -584,7 +585,7 @@ export function build({ outDir = join(root, 'public'), log = () => {}, dryRun = 
   }
   {
     // Per-event pages, plain-text copies, a read-only JSON feed and the fitness page. Hand-picked rows only.
-    const live = RADAR_PICKS.filter((p) => Date.parse(p.expires_at) >= buildNow);
+    const live = RADAR_PICKS.filter((p) => Date.parse(p.expires_at) >= buildAt);
     const lastChecked = RADAR_PICKS.map((p) => p.checked_at).sort().at(-1); // a data date, so the sitemap does not change with the clock
     for (const p of live) {
       const ep = eventPage({ p, SITE_URL, esc, safeUrl, icsPath, STATUS, staleNote });
@@ -597,13 +598,13 @@ export function build({ outDir = join(root, 'public'), log = () => {}, dryRun = 
     {
       const checked = live.filter((p) => p.status === 'checked');
       const cdesc = 'Checked Pune plans by week and month, each with its source link and a calendar file. Hand-picked, not an automatic feed.';
-      out(CALENDAR_PATH, page({ path: CALENDAR_PATH, current: '/events/', title: 'Pune events calendar: checked plans by week and month | Peak Pune', description: cdesc, crumbs: [['Calendar', CALENDAR_PATH]], main: calendarMain({ plans: checked, now: buildNow, esc, safeUrl, icsPath }), ld: [{ '@type': 'CollectionPage', '@id': SITE_URL + CALENDAR_PATH, url: SITE_URL + CALENDAR_PATH, name: 'Pune plans calendar', description: cdesc, isPartOf: { '@id': `${SITE_URL}/#site` } }], ctaText: ctaShort }));
+      out(CALENDAR_PATH, page({ path: CALENDAR_PATH, current: '/events/', title: 'Pune events calendar: checked plans by week and month | Peak Pune', description: cdesc, crumbs: [['Calendar', CALENDAR_PATH]], main: calendarMain({ plans: checked, now: buildAt, esc, safeUrl, icsPath }), ld: [{ '@type': 'CollectionPage', '@id': SITE_URL + CALENDAR_PATH, url: SITE_URL + CALENDAR_PATH, name: 'Pune plans calendar', description: cdesc, isPartOf: { '@id': `${SITE_URL}/#site` } }], ctaText: ctaShort }));
       urls.push([CALENDAR_PATH, lastChecked]);
       if (!dryRun) writeFileSync(join(outDir, CHECKED_ICS), ics(events.filter((e) => e.status === 'verified' && when(e)), safeUrl));
     }
     {
       // Browse views: today, this weekend, free, by area, map. Hand-picked rows only; refreshed with the daily rebuild.
-      const today = istToday(buildNow), [sat, sun] = weekendOf(today);
+      const today = istToday(buildAt), [sat, sun] = weekendOf(today);
       const nav = (cur) => viewNav(cur, esc);
       const dayCard = (p) => radarCard(p).replace('<article class="radar-card"', `<article class="radar-card" data-start="${p.start_date}" data-end="${(p.end || p.start_date).slice(0, 10)}"`);
       const script = `<script src="${assetUrl('/events-day.js')}" defer></script>`;
