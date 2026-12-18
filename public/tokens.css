@@ -605,3 +605,27 @@ html{scroll-padding-top:88px}
 /* Accessibility. --brick-dark is the red used for small text on Haldi and Clay blocks: #7A200B reads at 4.7:1 and 5.5:1 there.
    Map pins keep their size, but an invisible ring makes the tappable area 28px so a thumb can hit one. */
 .map-pin::after{content:"";position:absolute;inset:-5px;border-radius:50%}
+/* Meetups (/cal/) */
+.cal-cover{display:block;width:100%;max-width:880px;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:var(--r-card);outline:4px solid var(--rim);outline-offset:-4px;margin-top:var(--s6)}
+.cal-facts dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--s4);margin:0 0 var(--s6)}
+.cal-facts dt{font:800 12px/16px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--brick)}
+.cal-facts dd{margin:var(--s1) 0 0;font-weight:600}
+.cal-facts dd .chip{margin-top:var(--s2)}
+.cal-text{max-width:68ch}.cal-text p{white-space:normal}
+.cal-updates{list-style:none;padding:0;margin:0;display:grid;gap:var(--s3);max-width:68ch}
+.cal-updates li{background:var(--white);border-radius:var(--r-input);outline:2px solid var(--rim);outline-offset:-2px;padding:var(--s3) var(--s4)}
+.cal-updates time{font-size:13px;color:var(--ink-soft)}.cal-updates p{margin:var(--s1) 0 0}
+.cal-counts{font:800 20px/28px var(--display)}
+.cal-group h3{margin:var(--s4) 0 var(--s2);font-size:18px}.cal-group ul{margin:0;padding-left:var(--s5);display:grid;gap:var(--s2)}
+.cal-group li .chip{min-height:32px;padding:0 var(--s3);font-size:14px}
+.cal-answers{border:0;padding:0;margin:0;display:grid;gap:var(--s2)}
+.cal-answers legend{font-weight:700;font-size:15px;margin-bottom:var(--s2)}
+.cal-answers label{display:flex;align-items:center;gap:var(--s3);min-height:48px;padding:0 var(--s4);border:2px solid var(--rim);border-radius:var(--r-input);background:var(--white);font-weight:600}
+.cal-answers label:has(input:checked){background:var(--haldi)}
+.cal-answers input{width:20px;height:20px;margin:0;accent-color:var(--brick)}
+.cal-host{border-top:4px solid var(--rim);margin-top:var(--section)}
+.cal-host code{overflow-wrap:anywhere;font-size:14px}
+.cal-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+.cal-host details{margin-top:var(--s6)}.cal-host summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.cal-text p{margin:0 0 var(--s3)}.cal-facts h2{margin:var(--s6) 0 var(--s2)}
+.cal-host>*+*{margin-top:var(--s4)}.cal-host h3{margin-top:var(--s8)}
