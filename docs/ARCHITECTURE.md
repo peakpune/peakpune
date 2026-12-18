@@ -75,6 +75,7 @@ None of these needs a server. The page works without JavaScript; each feature on
 | **Plans** (events snapshot, weekend filter, share) | `src/components/`, `src/client/snapshot.ts`, `public/data/plans.json` | Reviewed snapshot that expires in 24 h and hides itself. Visitors' browsers never call event providers. |
 | **Pune right now** (AQI, next-hour temperature, sun and moon) | `src/client/pune-now*.ts`, `src/client/astro.ts` | The visitor's browser asks Open-Meteo directly. Moon times are computed on the device. Hidden if the services fail. |
 | **Pune Metro guide** (`/PuneMetroguide/`) | `scripts/metro-guide.mjs`, `metro/` (Gleam + Lustre), `src/client/metro-guide.ts`, service worker | Journey planner works offline after one visit. The worker is scoped to the guide only. |
+| **Meetups** (`/cal/`) | `functions/_lib/cal-api.js`, `src/cal-submission.js`, `public/cal.js`, `site/pages/cal.html` | Hosts make a meetup page and share one link; people answer yes, maybe or no with a name. `/cal/<id>` is the built `/cal/` page filled in by a Pages Function (so WhatsApp previews work). Stored in D1; see SECURITY.md. |
 
 Add-to-calendar needs no script at all: `scripts/calendar.mjs` writes the Google Calendar links and `.ics`
 files at build time.

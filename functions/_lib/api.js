@@ -53,7 +53,7 @@ export async function readJsonCapped(request, max) {
   return JSON.parse(new TextDecoder().decode(buf));
 }
 
-async function readBody(request) {
+export async function readBody(request) {
   // Cheap first filter when the header is present and honest; the real guards below
   // enforce the limit against the bytes that actually arrive.
   const len = Number(request.headers.get('content-length') || 0);

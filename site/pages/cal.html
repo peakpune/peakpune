@@ -1,0 +1,32 @@
+<div id="cal-new">
+<div class="hero hero-single"><div><div class="eyebrow">Plan a meetup</div><h1>One link.<br>See who is coming.</h1><p class="lede">Coffee, a trek, a run, a book club, a college or office outing. Make a page for it, share the link on WhatsApp, and people answer yes, maybe or no with just their name. No app, no sign-in, no poll to scroll back to.</p></div></div>
+<section class="section"><div class="section-head"><h2>How it works</h2></div>
+<div class="grid">
+<article class="card"><div class="inner"><span class="eyebrow">Step 1</span><h3>Make the page</h3><p>What, when, where, a Google Maps link and anything people should know. Set a limit if places are few: extra yeses go on a waitlist that moves up by itself.</p></div></article>
+<article class="card"><div class="inner"><span class="eyebrow">Step 2</span><h3>Share the link</h3><p>Anyone with it sees the details and answers with their name. Each person gets a private link to change their answer later.</p></div></article>
+<article class="card"><div class="inner"><span class="eyebrow">Step 3</span><h3>Run it from your host link</h3><p>See every answer, edit the details, post updates, remove someone, or cancel. Keep your host link to yourself: it is the only key.</p></div></article>
+</div></section>
+<section class="section post-plan" id="new-meetup"><div class="section-head"><h2>Make a meetup</h2><p>It works as soon as you make it. Do not put phone numbers or emails anywhere: names are shown on the page.</p></div>
+<form class="plan-form" id="cal-form" method="post" action="#new-meetup" enctype="multipart/form-data" novalidate>
+<label class="full"><span>Name of the meetup</span><input name="title" maxlength="80" required placeholder="Sunday coffee at Kalyani Nagar"></label>
+<label><span>Type</span><select name="kind" required><option value="" selected disabled>Choose</option><option>Coffee</option><option>Trek</option><option>Run</option><option>Cycling</option><option>Book club</option><option>College</option><option>Office outing</option><option>Food</option><option>Games</option><option>Other</option></select></label>
+<label><span>Your name (shown as host)</span><input name="host" maxlength="40" required autocomplete="given-name"></label>
+<label><span>Date</span><input name="date" type="date" required></label>
+<label><span>Time</span><input name="time" type="time" required></label>
+<label class="full"><span>Place</span><input name="place" maxlength="120" required placeholder="Cafe, trailhead or meeting point"></label>
+<label class="full"><span>Google Maps link <small>(optional)</small></span><input name="maps" type="url" maxlength="300" placeholder="https://maps.app.goo.gl/..."></label>
+<label class="full"><span>Description <small>(optional)</small></span><textarea name="description" maxlength="1500" rows="5" placeholder="What the plan is and who it is for"></textarea></label>
+<label class="full"><span>Good to know <small>(optional)</small></span><textarea name="info" maxlength="800" rows="3" placeholder="What to bring, dress code, how you split the bill, where to park"></textarea></label>
+<label><span>Limit <small>(optional; leave empty for no limit)</small></span><input name="max" type="number" min="2" max="500" placeholder="No limit"></label>
+<label><span>Who can see the names of people coming</span><select name="list"><option value="everyone" selected>Anyone with the link</option><option value="participants">Only people who have answered</option><option value="host">Only me (the host)</option></select></label>
+<label><span>Who can find it</span><select name="access"><option value="unlisted" selected>Unlisted: anyone with the link</option><option value="invite">Invite only: a link you can change any time</option><option value="public">Public: may show in search after Peak Pune checks it</option></select></label>
+<label><span>Cover image <small>(optional; JPEG, PNG or WebP, up to 1 MB)</small></span><input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<p class="note">Peak Pune hosts the page; it does not organise or check meetups, so meet in public places and use your judgement. Anyone can report a meetup. To limit spam, the site stores a salted hash of your IP address, never the address itself.</p>
+<button class="primary" type="submit">Make the meetup</button>
+<p class="note" id="cal-form-status" role="status"></p>
+</form>
+</section>
+</div>
+<div id="cal-view" hidden></div>
+<script type="module" src="/cal.js?v=1"></script>
