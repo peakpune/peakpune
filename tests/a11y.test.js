@@ -73,3 +73,20 @@ test('/riverfront/: stretches can be opened from the keyboard, and the page link
 test('map pins have a tap area larger than the visible dot', () => {
   assert.match(tokens, /\.map-pin::after\{content:"";position:absolute;inset:-5px/);
 });
+
+test('motion: only for people who have not asked for less, and never fighting the hover lift', () => {
+  const css = tokens;
+  const block = css.slice(css.indexOf('@media (prefers-reduced-motion:no-preference){'));
+  assert.ok(block.length > 100, 'the motion block exists');
+  // Every animation and page transition lives inside the no-preference block.
+  const outside = css.slice(0, css.indexOf('@media (prefers-reduced-motion:no-preference){'));
+  assert.doesNotMatch(outside, /@keyframes|animation:(?!none)|@view-transition\{navigation:auto/);
+  // "Reduce motion" switches off animations and page transitions as well as transitions.
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)\{\*,::before,::after\{transition:none!important;animation:none!important;[^}]*\}@view-transition\{navigation:none\}\}/);
+  // The scroll reveal moves `translate`, so the hover lift (`transform`) keeps working on revealed cards.
+  const rise = block.match(/@keyframes pp-rise\{[^}]*\}[^}]*\}/)[0];
+  assert.match(rise, /translate:/); assert.doesNotMatch(rise, /transform/);
+  // Content without scroll-driven animation support is simply shown, and the main heading is never animated.
+  assert.match(block, /@supports \(animation-timeline:view\(\)\)\{[^}]*animation-timeline:view\(\)/);
+  assert.doesNotMatch(block, /(^|[,{\s])h1[\s,{]/);
+});
