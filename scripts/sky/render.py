@@ -40,6 +40,12 @@ details.yr>summary{cursor:pointer;font:600 1.05rem var(--body);padding:var(--s2)
 /* Links on the Haldi and Clay blocks use ink: brick red on those backgrounds is below the 4.5:1 contrast minimum. */
 .safety a,.provenance .note a{color:var(--ink)}
 .limits li{margin:8px 0}
+.moon3d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s8);align-items:center}
+#moon-stage{aspect-ratio:1;max-height:480px;width:100%;background:var(--ink);border-radius:var(--r-card);overflow:hidden;touch-action:pan-y;cursor:grab}
+#moon-stage canvas{display:block}
+.moon3d label{display:block;margin-top:var(--s4);font-weight:700}.moon3d label[hidden]{display:none}
+.moon3d input{display:block;width:100%;min-height:44px;accent-color:var(--brick)}
+@media (max-width:760px){.moon3d{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.rows li{grid-template-columns:1fr;gap:2px}}
 </style>'''
 CSSBLOCK=css
@@ -152,7 +158,12 @@ pool=json.dumps([[a,dd(a),b_,c] for a,b_,c,_ in ev]).replace('</','<\\/')
 nxscript="<script>(function(){var P="+pool+";var n=new Date(Date.now()+19800000).toISOString().slice(0,16).replace('T',' ');var g=document.getElementById('nextgrid');if(!g)return;var o=P.filter(function(r){return r[0]>=n}).slice(0,8);if(!o.length)return;g.innerHTML='';o.forEach(function(r){var c=document.createElement('div');c.className='sky-card';var a=document.createElement('p');a.className='when';a.textContent=r[1];var h=document.createElement('h3');h.textContent=r[2];var t=document.createElement('p');t.textContent=r[3];c.appendChild(a);c.appendChild(h);c.appendChild(t);g.appendChild(c)})})();</script>"
 WINJS="<script>(function(){var d=new Date(Date.now()+19800000),pad=function(n){return(n<10?'0':'')+n},t=d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());var e=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+3,d.getUTCDate()));if(e.getUTCMonth()!=(d.getUTCMonth()+3)%12)e=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+4,0));var w=e.getUTCFullYear()+'-'+pad(e.getUTCMonth()+1)+'-'+pad(e.getUTCDate());document.querySelectorAll('[data-d]').forEach(function(x){x.hidden=!(x.dataset.d>=t&&x.dataset.d<=w)});document.querySelectorAll('details.yr').forEach(function(y){y.hidden=!y.querySelector('[data-d]:not([hidden])')&&!!y.querySelector('[data-d]')});document.querySelectorAll('p.empty').forEach(function(p){var g=p.previousElementSibling;p.hidden=!!g.querySelector('[data-d]:not([hidden])')})})();</script>"
 page=CSSBLOCK+'''<div class="hero hero-single"><div><div class="eyebrow">Pune sky calendar</div><h1>Look up, Pune.<br><em>Moon, eclipses, planets and meteor showers.</em></h1><p class="lede">Astronomy only. Dates are calculated for Pune city and shown in IST. Read the limits at the bottom before planning a night around one.</p>
-<div class="chips sky-chips"><a class="chip" href="#next">Next up</a><a class="chip" href="#eclipses">Eclipses</a><a class="chip" href="#planets">Planets</a><a class="chip" href="#stars">Stars</a><a class="chip" href="#meteors">Meteor showers</a><a class="chip" href="#moon">Moon phases</a><a class="chip" href="#limits">How it is calculated</a></div></div></div>
+<div class="chips sky-chips"><a class="chip" href="#tonight">The Moon tonight</a><a class="chip" href="#next">Next up</a><a class="chip" href="#eclipses">Eclipses</a><a class="chip" href="#planets">Planets</a><a class="chip" href="#stars">Stars</a><a class="chip" href="#meteors">Meteor showers</a><a class="chip" href="#moon">Moon phases</a><a class="chip" href="#limits">How it is calculated</a></div></div></div>
+<section class="section" id="tonight"><div class="section-head"><h2>The Moon tonight</h2><p>Slide to see the next 30 days. Drag the Moon to look round to its far side.</p></div>
+<div class="moon3d"><div id="moon-stage"></div><div><p class="lede" id="moon-text">Turn on JavaScript to see the Moon here. Every phase is listed under Moon phases below.</p>
+<label><span>Days from now</span><input id="moon-day" type="range" min="0" max="30" value="0"></label>
+<label><span>Turn the Moon</span><input id="moon-turn" type="range" min="-180" max="180" value="0"></label>
+<p class="note">Shown with north at the top; in Pune's sky it looks tilted. Times are approximate. Surface maps: NASA's Scientific Visualization Studio.</p></div></div></section><script type="module" src="/moon/moon.js"></script>
 <section class="section" id="next"><div class="section-head"><h2>Next up</h2></div><p class="note">The next eight sky events in date order: new and full Moons, eclipses, planet events and meteor showers (quarter Moons are in the Moon phases list below). Every section below shows the next 3 months from today; the list rolls forward as dates pass.</p><div class="sky-grid" id="nextgrid">'''+nxh+'''</div></section>'''+nxscript+WINJS+'''
 <section class="section" id="eclipses"><div class="section-head"><h2>Eclipses visible from Pune</h2></div>
 <p class="note">Only eclipses with some part above Pune horizon are listed. 'Lunar' times are the dark-shadow (umbral) phase; penumbral eclipses use the faint outer shadow.</p>
