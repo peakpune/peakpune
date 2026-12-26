@@ -1,6 +1,7 @@
 // Static site build: turns site/ fragments and data/ rows into crawlable pages in public/.
 // Audited content renderer used by Astro. Run: npm run build. Set SITE_URL to the production origin.
 import { KP_PATH, KP_TITLE, KP_DESCRIPTION, kpMain, kpLd } from './koregaonpark.mjs';
+import { KH_PATH, KH_TITLE, KH_DESCRIPTION, khMain, khLd } from './kharadi.mjs';
 import { EP_PATH, EP_TITLE, EP_DESCRIPTION, epMain, epLd } from './eastpune.mjs';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, cpSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -648,6 +649,9 @@ export function build({ outDir = join(root, 'public'), log = () => {}, dryRun = 
   const ep = epMain();
   out(EP_PATH, page({ path: EP_PATH, map: 'ep', title: EP_TITLE, description: EP_DESCRIPTION, crumbs: [['East Pune', EP_PATH]], main: ep.main, ld: epLd(SITE_URL, ep.pins) }));
   urls.push([EP_PATH, null]);
+  const kh = khMain();
+  out(KH_PATH, page({ path: KH_PATH, map: 'ep', title: KH_TITLE, description: KH_DESCRIPTION, crumbs: [['East Pune', EP_PATH], ['Kharadi', KH_PATH]], main: `${kh.main}<script type="module" src="${assetUrl('/kharadi.js')}"></script>`, ld: khLd(SITE_URL, kh.pins) }));
+  urls.push([KH_PATH, null]);
   const outDir2 = join(outDir, 'outdoors');
   if (!dryRun && existsSync(outDir2)) rmSync(outDir2, { recursive: true });
   out('/outdoors/', page({ path: '/outdoors/', title: 'Running routes in Pune and treks near Pune, with distances | Peak Pune', description: `${outdoors.filter((r) => !isTrek(r)).length} running loops inside Pune and ${outdoors.filter(isTrek).length} treks and day trips nearby, with distance from Pune, drive time and difficulty from PuneRunners and Pune Trekkers.`, main: outdoorsIndex(outdoors), crumbs: [['Outdoors', '/outdoors/']], ld: [faqLd(outdoorsFaq(outdoors.filter((r) => !isTrek(r)), outdoors.filter(isTrek))), { '@type': 'ItemList', name: 'Runs and treks in and near Pune', numberOfItems: outdoors.length, itemListElement: outdoors.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: `${SITE_URL}/outdoors/${slugOut(r)}/` })) }] }));

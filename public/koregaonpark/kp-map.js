@@ -21,7 +21,7 @@ const popupFor = (p) => {
   link.className = 'chip';
   link.href = p.href;
   link.textContent = 'View on OpenStreetMap';
-  link.rel = 'noopener nofollow';
+  link.target = '_blank'; link.rel = 'noopener noreferrer nofollow';
   node.append(eyebrow, name, summary);
   if (p.guide) {
     const more = document.createElement('a');

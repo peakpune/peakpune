@@ -21,7 +21,7 @@ const popupFor = (p) => {
   link.className = 'chip';
   link.href = p.href;
   link.textContent = 'View on OpenStreetMap';
-  link.rel = 'noopener nofollow';
+  link.target = '_blank'; link.rel = 'noopener noreferrer nofollow';
   node.append(eyebrow, name, summary);
   if (p.guide) {
     const more = document.createElement('a');
@@ -47,8 +47,8 @@ const boot = () => {
   const map = new maplibregl.Map({
     container: 'ep-map',
     style: '/map/style.json',
-    center: [73.9225, 18.5495],
-    zoom: 12.6,
+    center: document.getElementById('ep-map').dataset.center?.split(',').map(Number) ?? [73.9225, 18.5495], // Kharadi reuses this map
+    zoom: Number(document.getElementById('ep-map').dataset.zoom) || 12.6,
     minZoom: 12,
     maxBounds: [[73.87, 18.49], [73.98, 18.60]],
     attributionControl: { compact: false },
