@@ -627,6 +627,8 @@ html{scroll-padding-top:88px}
 .cal-host{border-top:4px solid var(--rim);margin-top:var(--section)}
 .cal-host code{overflow-wrap:anywhere;font-size:14px}
 .cal-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+/* Hierarchy on /pmc/: nested lists with a line joining each level */
+.org,.org ul{list-style:none;margin:0;padding:0}.org ul{margin-left:var(--s2);border-left:2px solid var(--ink)}.org li{padding-top:var(--s3);font-size:16px;line-height:24px}.org ul>li{position:relative;padding-left:var(--s4)}.org ul>li::before{content:"";position:absolute;left:0;top:24px;width:var(--s3);border-top:2px solid var(--ink)}
 .cal-host details{margin-top:var(--s6)}.cal-host summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
 .cal-text p{margin:0 0 var(--s3)}.cal-facts h2{margin:var(--s6) 0 var(--s2)}
 .cal-host>*+*{margin-top:var(--s4)}.cal-host h3{margin-top:var(--s8)}

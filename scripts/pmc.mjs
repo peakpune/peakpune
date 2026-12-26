@@ -15,14 +15,29 @@ export function pmcMain(d = pmcData()) {
   const office = Object.fromEntries(d.offices.map((o) => [o.id, o]));
   const s = d.sources;
   const leaders = d.leaders.map((l) => `<article class="card"><div class="inner"><span class="eyebrow">${esc(l.post)}</span><h3>${esc(l.name)}</h3><p>${esc(l.detail)}</p><p>${esc(l.does)}</p><p class="note">Source: ${link(l.source[1], l.source[0])}</p></div></article>`).join('');
+  const who = Object.fromEntries(d.leaders.map((l) => [l.post, l.name]));
+  const node = (post, name, kids = '') => `<li><strong>${esc(post)}</strong>${name ? `<br>${name}` : ''}${kids && `<ul>${kids}</ul>`}</li>`;
+  const elected = node('Voters of Pune', `${d.wards.length} wards`, node('General body', `<a href="#find">${seats.length} elected corporators</a> and ${d.nominated.flatMap(([, n]) => n).length} nominated`,
+    node('Mayor', esc(who.Mayor), node('Deputy Mayor', esc(who['Deputy Mayor'])))
+    + node('Leader of the House', esc(who['Leader of the House'])) + node('Leader of the Opposition', esc(who['Leader of the Opposition']))
+    + d.committees.map((c) => node(c.name, `Chair: ${esc(c.chair)}`)).join('')
+    + node(`${d.offices.length} ward committees`, '<a href="#offices">Chairs are listed by ward office</a>')));
+  const zones = [...new Set(d.offices.map((o) => o.zone))].sort();
+  const administration = node('Government of Maharashtra', 'Appoints the commissioner', node('Municipal Commissioner', esc(who['Municipal Commissioner']),
+    d.additional_commissioners.map(([n, r]) => node(`Additional Commissioner (${r})`, esc(n))).join('')
+    + zones.map((z) => node(`Zone ${z}`, 'Deputy commissioner', d.offices.filter((o) => o.zone === z).map((o) => `<li><a href="#office-${o.id}">${esc(o.name)}</a><br>${esc(o.officer)}</li>`).join(''))).join('')));
   const wards = d.wards.map((w) => `<article class="card" id="ward-${w.no}"><div class="inner"><span class="eyebrow">Ward ${w.no}</span><h3>${esc(w.name)}</h3><ul>${w.corporators.map((c) => `<li><strong>${esc(c.name)}</strong> · ${esc(c.party)}<br><span class="note">Seat ${c.seat}, ${esc(c.reserved)}</span></li>`).join('')}</ul><p>Ward office: <a href="#office-${w.office}">${esc(office[w.office].name)}</a></p><details><summary>Areas in this ward</summary><p class="ward-areas">${w.areas.map((a) => `<span>${esc(a)}</span>`).join(', ')}</p><p class="note">Population ${w.population.toLocaleString('en-IN')}, from the 2011 census.</p></details></div></article>`).join('\n');
   const offices = d.offices.map((o) => `<article class="card" id="office-${o.id}"><div class="inner"><span class="eyebrow">Zone ${o.zone}</span><h3>${esc(o.name)}</h3><p>${esc(o.address)}</p><p><a href="tel:+91${o.phone.replace(/\D/g, '').slice(1)}">${o.phone}</a><br><a href="mailto:${o.email}">${o.email}</a></p><p>Officer: ${esc(o.officer)}<br>Ward committee chair: ${esc(o.chair)}</p><p>Wards: ${o.wards.map((n) => `<a href="#ward-${n}">${n}</a>`).join(', ')}</p></div></article>`).join('\n');
   const committees = d.committees.map((c) => `<article class="card"><div class="inner"><h3>${esc(c.name)}</h3><p>Chair: <strong>${esc(c.chair)}</strong>${c.deputy ? `<br>Deputy: <strong>${esc(c.deputy)}</strong>` : ''}</p><details><summary>All ${c.members.length} members</summary><p>${c.members.map(esc).join(', ')}</p></details></div></article>`).join('');
   return `<section class="hero"><h1>Who runs Pune</h1><p class="lede">Find your ward, the corporators you can call on, and the office that fixes things. All ${seats.length} elected corporators across ${d.wards.length} wards of the Pune Municipal Corporation (PMC).</p></section>
+<nav class="chips" aria-label="On this page">${[['find', 'Find your ward'], ['hierarchy', 'Hierarchy'], ['leaders', 'Who is in charge'], ['offices', 'Ward offices'], ['parties', 'Parties'], ['committees', 'Committees']].map(([id, t]) => `<a class="chip" href="#${id}">${t}</a>`).join('')}</nav>
 <section class="section" id="find"><div class="section-head"><h2>Find your ward</h2><p>Large areas are split between wards, and PMC's list names only some localities. To be sure, check ${link(s.maps, "PMC's ward maps")}.</p></div>
 <form class="plan-form" id="ward-form" role="search"><label class="full"><span>Your area, corporator or ward number</span><input type="search" name="q" placeholder="For example Kharadi" autocomplete="off"></label></form>
 <p class="note" id="ward-status" role="status">Showing all ${d.wards.length} wards.</p>
 <div class="grid" id="ward-list">${wards}</div></section>
+<section class="section" id="hierarchy"><div class="section-head"><h2>PMC hierarchy</h2><p>PMC has two sides. Elected members set policy and approve the budget. The commissioner's administration carries it out.</p></div>
+<div class="grid"><article class="card"><div class="inner"><h3>Elected side</h3><ul class="org">${elected}</ul></div></article><article class="card"><div class="inner"><h3>Administration</h3><ul class="org">${administration}</ul></div></article></div>
+<p class="note">Zones and ward offices are from ${link(s.offices, 'PMC')}. Zone deputy commissioners are not named because PMC's directory is incomplete for them.</p></section>
 <section class="section" id="leaders"><div class="section-head"><h2>Who is in charge</h2></div><div class="grid">${leaders}</div>
 <p>Additional commissioners: ${d.additional_commissioners.map(([n, r]) => `${esc(n)} (${esc(r)})`).join('; ')}. Source: ${link(s.officers, 'PMC officers')}.</p></section>
 <section class="section" id="offices"><div class="section-head"><h2>Ward offices</h2><p>For roads, water, drains, waste and street lights, start here. PMC's city-wide helpline is <a href="tel:18001030222">1800 103 0222</a> (toll free). You can also complain online at ${link('https://www.pmccare.in/', 'PMC Care')}.</p></div>
