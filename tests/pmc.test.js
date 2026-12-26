@@ -24,6 +24,11 @@ test('the page lists every corporator without JavaScript and no personal contact
   for (const [e] of raw.matchAll(/[\w.]+@[\w.]+/g)) assert.match(e, /@punecorporation\.org$/);
 });
 
+test('the hierarchy shows both sides, every committee and every ward office', () => {
+  const org = html.slice(html.indexOf('id="hierarchy"'), html.indexOf('id="leaders"'));
+  for (const n of [...d.leaders.filter((l) => l.post !== 'Standing Committee chair').map((l) => l.name), ...d.committees.map((c) => c.chair), ...d.offices.map((o) => o.officer)]) assert.ok(org.includes(n), n);
+});
+
 test('ward finder: areas, spellings, people and ward numbers', () => {
   const wards = d.wards.map((w) => ({ no: w.no, terms: [w.name, ...w.areas, ...w.corporators.map((c) => c.name)] }));
   const find = (q) => findWards(wards, q).map((w) => w.no);
