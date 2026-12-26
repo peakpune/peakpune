@@ -277,3 +277,19 @@ test('abuse limits: honeypot fakes success and stores nothing; hourly limits; cr
   const r = await cal.createMeetup(req('POST', '/api/cal', { body: MEET, headers: { origin: 'https://evil.example' } }), env, NOW);
   assert.equal(r.status, 403);
 });
+
+test('add to calendar: Google link and .ics carry the plan in Pune time; invite-only stays gated, cancelled drops out', async () => {
+  const env = mkEnv(), m = await create(env);
+  const ics = async (id, q = '') => { const r = await cal.meetupIcs(req('GET', `/api/cal/${id}/ics${q}`), env, id); return { status: r.status, type: r.headers.get('content-type'), text: await r.text() }; };
+  const { html } = await page(env, m.id);
+  assert.match(html, /calendar\.google\.com[^"]*20261220T040000Z/);
+  const f = await ics(m.id);
+  assert.equal(f.status, 200); assert.match(f.type, /text\/calendar/);
+  assert.match(f.text, /DTSTART[^\r\n]*20261220T040000Z/); assert.match(f.text, /SUMMARY:Sunday coffee/);
+  const p = await create(env, { access: 'invite' }, '3.3.3.3');
+  assert.equal((await ics(p.id)).status, 404);
+  assert.equal((await ics(p.id, `?i=${p.invite}`)).status, 200);
+  await hostDo(env, m.id, m.host, { action: 'cancel' });
+  assert.equal((await ics(m.id)).status, 404);
+  assert.doesNotMatch((await page(env, m.id)).html, /Add to Google Calendar/);
+});

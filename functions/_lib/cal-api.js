@@ -3,6 +3,7 @@
 // No accounts: the host and each attendee get a random secret; only its SHA-256 hash is stored.
 // Secrets travel in the x-cal-token header (or the RSVP body), never in a URL the server sees.
 import { json, hex, ipHash, sameOrigin, rateLimit, readBody, isAdmin, IMAGE_MAX_BYTES } from './api.js';
+import { googleUrl, ics } from '../../scripts/calendar.mjs';
 import { sanitizeImage } from '../../src/image-sanitize.js';
 import { isHoneypotTripped, RATE_LIMIT_PER_HOUR } from '../../src/abuse-guard.js';
 import { validateMeetup, validateRsvp, validateUpdate, standing, istDate, MIN_FILL_MS } from '../../src/cal-submission.js';
@@ -275,6 +276,16 @@ const GATES = {
   review: ['Under review', 'This meetup is being checked', 'People reported it, so Peak Pune is taking a look. It shows again once it has been checked.'],
 };
 
+// The shape scripts/calendar.mjs expects. No end time is stored, so none is claimed.
+const calEvent = (m) => ({ id: `meetup-${m.id}`, name: m.title, summary: m.description, start_date: m.date, start: `${m.date}T${m.time}:00+05:30`, address: m.place, status: 'verified', checked_at: new Date(m.updated_at).toISOString().slice(0, 10), url_deep: `https://peakpune.com/cal/${m.id}${m.access === 'invite' ? `?i=${m.invite}` : ''}`, note: `Hosted by ${m.host}. Plans can change: check the meetup page before you go.` });
+export async function meetupIcs(request, env, id) {
+  if (!env.DB) return new Response('not found', { status: 404 });
+  await ensure(env);
+  const m = await load(env, id);
+  if (gate(m, { role: 'visitor' }, request) || m.status !== 'live') return new Response('not found', { status: 404 });
+  return new Response(ics([calEvent(m)], (u) => u, m.title), { headers: { 'content-type': 'text/calendar; charset=utf-8', 'content-disposition': 'attachment; filename="meetup.ics"', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex' } });
+}
+
 function body(m, rsvps, updates, now) {
   const { counts } = standing(rsvps, m.max);
   const banner = m.status === 'cancelled' ? 'The host cancelled this meetup.' : m.date < istDate(now) ? 'This meetup has already happened.' : '';
@@ -282,7 +293,8 @@ function body(m, rsvps, updates, now) {
   return `<div class="hero hero-single"><div><div class="eyebrow">${esc(m.kind)} · hosted by ${esc(m.host)}</div><h1>${esc(m.title)}</h1><p class="lede">${esc(when(m.date, m.time))}</p></div></div>
 ${banner ? `<p class="stale" role="status">${banner}</p>` : ''}${img ? `<img class="cal-cover" src="${esc(img)}" alt="" width="1200" height="630">` : ''}
 <section class="section cal-facts"><dl><div><dt>When</dt><dd>${esc(when(m.date, m.time))}</dd></div><div><dt>Where</dt><dd>${esc(m.place)}${m.maps ? ` <a class="chip" href="${esc(m.maps)}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>` : ''}</dd></div><div><dt>Host</dt><dd>${esc(m.host)}</dd></div>${m.max ? `<div><dt>Places</dt><dd>${m.max}; more people go on a waitlist</dd></div>` : ''}</dl>
-${m.description ? `<div class="cal-text">${paras(m.description)}</div>` : ''}${m.info ? `<h2>Good to know</h2><div class="cal-text">${paras(m.info)}</div>` : ''}</section>
+${isOpen(m, now) ? `<p class="cal-row"><a class="chip" href="${esc(googleUrl(calEvent(m), (u) => u))}" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a><a class="chip" href="/api/cal/${m.id}/ics${m.access === 'invite' ? `?i=${m.invite}` : ''}" download="meetup.ics">Download .ics</a></p>
+` : ''}${m.description ? `<div class="cal-text">${paras(m.description)}</div>` : ''}${m.info ? `<h2>Good to know</h2><div class="cal-text">${paras(m.info)}</div>` : ''}</section>
 ${updates.length ? `<section class="section" id="cal-updates"><h2>Updates from ${esc(m.host)}</h2><ul class="cal-updates">${updates.map((u) => `<li><time datetime="${new Date(u.created_at).toISOString()}">${esc(new Date(u.created_at + 5.5 * 3600e3).toISOString().slice(0, 16).replace('T', ' '))} IST</time>${paras(u.text)}</li>`).join('')}</ul></section>` : ''}
 <section class="section" id="cal-going"><h2>Who is coming</h2><p class="cal-counts" id="cal-counts">${esc(countsLine(counts))}</p><div id="cal-people" aria-live="polite"></div></section>
 ${isOpen(m, now) ? `<section class="section post-plan" id="cal-answer"><h2>Are you coming?</h2>

@@ -248,7 +248,8 @@ a.category:nth-child(4n+1){color:#fff}a.category:hover{outline:4px solid var(--r
 /* Post a plan form */
 .plan-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--s4) var(--s6);max-width:880px;position:relative}
 .plan-form label{display:grid;gap:var(--s2);font-weight:700;font-size:15px}
-.plan-form input{min-height:48px;padding:0 var(--s4);border:2px solid var(--rim);border-radius:var(--r-input);background:var(--white);font-weight:500}
+.plan-form input,.plan-form select{min-height:48px;padding:0 var(--s4);border:2px solid var(--rim);border-radius:var(--r-input);background:var(--white);font-weight:500}
+.plan-form select{width:100%;font:500 16px/22px var(--body);color:inherit}.plan-form+.map-list{margin-top:var(--s4)}
 .plan-form .note,.plan-form .primary{grid-column:1/-1}
 .plan-form .primary{justify-self:start}
 .plan-form label>span{display:block;min-height:22px}.plan-form label small{font-weight:500;font-size:13px;color:var(--ink-soft)}
@@ -354,7 +355,7 @@ a.category:nth-child(4n+1){color:#fff}a.category:hover{outline:4px solid var(--r
 #ep-map .map-pop .chip{justify-self:stretch;text-align:center;white-space:normal;height:auto;padding-inline:var(--s3)}
 #ep-map .map-pin[data-type=cafe]{background:var(--haldi)}
 #ep-map .map-pin[data-type=bar]{background:var(--ink)}
-#ep-map .map-pin[data-type=park]{background:var(--sage)}
+#ep-map .map-pin[data-type=park],#ep-map .map-pin[data-type=shop]{background:var(--sage)}
 #ep-map .map-pin[data-type=landmark]{background:var(--clay)}
 #ep-map .map-pin[data-type=hotel]{background:var(--ink-soft)}
 #ep-map .map-pin[data-type=metro]{background:var(--paper);width:22px;height:22px}
