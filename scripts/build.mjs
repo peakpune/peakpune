@@ -1,6 +1,7 @@
 // Static site build: turns site/ fragments and data/ rows into crawlable pages in public/.
 // Audited content renderer used by Astro. Run: npm run build. Set SITE_URL to the production origin.
 import { KP_PATH, KP_TITLE, KP_DESCRIPTION, kpMain, kpLd } from './koregaonpark.mjs';
+import { RUN_PATH, RUN_TITLE, RUN_DESCRIPTION, runMain } from './run.mjs';
 import { HILLS_PATH, HILLS_TITLE, HILLS_DESCRIPTION, hillsData, hillsMain } from './hills.mjs';
 import { PMC_PATH, PMC_TITLE, PMC_DESCRIPTION, pmcMain, pmcLd } from './pmc.mjs';
 import { KH_PATH, KH_TITLE, KH_DESCRIPTION, khMain, khLd } from './kharadi.mjs';
@@ -46,13 +47,13 @@ const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/,
 
 const NAV_GROUPS = [
   ['Explore', [['/guide/', 'Pune guide', 'Start here: every guide in one place'], ['/places/', 'Places', 'Places across Pune'], ['/koregaonpark/', 'Koregaon Park', 'Map guide to the KP area'], ['/eastpune/', 'East Pune', 'Guide to East Pune'], ['/interests/', 'Interests', 'Browse by what you like'], ['/markets/', 'Markets', 'Markets and famous shops'], ['/history/', 'History', 'Sourced history of Pune places'], ['/sky/', 'Sky', 'Moon, eclipses, planets and meteor showers'], ['/nightout/', 'NightOut', 'What is open late at night'], ['/pmc/', 'Who runs Pune', 'Find your ward and corporators']]],
-  ['Outdoors and travel', [['/outdoors/', 'Runs and treks', 'Running loops and treks near Pune'], ['/outdoors/3d-map/', '3D fort map', 'Forts and hills around Pune in 3D'], ['/PuneMetroguide/', 'Metro guide', 'Lines, stations and places nearby']]],
+  ['Outdoors and travel', [['/run/', 'Run Pune', 'Best time to run, loops and pace'], ['/outdoors/', 'Runs and treks', 'Running loops and treks near Pune'], ['/outdoors/3d-map/', '3D fort map', 'Forts and hills around Pune in 3D'], ['/PuneMetroguide/', 'Metro guide', 'Lines, stations and places nearby']]],
   ['Community', [['/meetups/', 'Meetups', 'Groups that organise; we link to them'], ['/enduranceclubs/', 'Endurance clubs', 'Running and cycling clubs'], ['/cal/', 'Plan a meetup', 'One link, see who is coming'], ['/watch-together/', 'Watch together', 'Pool up for the same film'], ['/women/', 'Women in Pune', 'Find your people, at your pace'], ['/about/', 'About Peak Pune', 'Where listings come from']]],
 ];
 const MENU_GROUPS = [
   ['Start', [['/', 'Home'], ['/guide/', 'Pune guide'], ['/events/', 'Events']]],
   ['Explore', [['/places/', 'Places'], ['/koregaonpark/', 'Koregaon Park'], ['/eastpune/', 'East Pune'], ['/interests/', 'Interests'], ['/markets/', 'Markets'], ['/history/', 'History'], ['/sky/', 'Sky'], ['/nightout/', 'NightOut'], ['/pmc/', 'Who runs Pune']]],
-  ['Outdoors and travel', [['/outdoors/', 'Runs and treks'], ['/outdoors/3d-map/', '3D fort map'], ['/PuneMetroguide/', 'Metro guide']]],
+  ['Outdoors and travel', [['/run/', 'Run Pune'], ['/outdoors/', 'Runs and treks'], ['/outdoors/3d-map/', '3D fort map'], ['/PuneMetroguide/', 'Metro guide']]],
   ['Community', [['/meetups/', 'Meetups'], ['/enduranceclubs/', 'Endurance clubs'], ['/cal/', 'Plan a meetup'], ['/watch-together/', 'Watch together'], ['/women/', 'Women in Pune'], ['/about/', 'About Peak Pune']]],
 ];
 const TYPE_LABEL = { museum: 'Museums', heritage: 'Heritage and history', temple: 'Temples', bookstore: 'Bookstores', gallery: 'Galleries', 'cultural-centre': 'Cultural centres', archive: 'Archives', cafe: 'Cafes', restaurant: 'Restaurants', bar: 'Bars and brewpubs', sweets: 'Sweets and snacks', park: 'Parks and gardens', zoo: 'Zoo' };
@@ -285,7 +286,7 @@ function outdoorsIndex(rows) {
   return `<div class="hero"><div><div class="eyebrow">Runs, trails and day trips</div><h1>Get out.<br>Start early.</h1>
 <p class="lede">${runs.length} mapped running loops inside the city and ${treks.length} treks and day trips in the Sahyadri, each with its distance from Pune and a link to the people who know the trail.</p></div>
 <div class="sign">5:30 AM.<br>Tekdi.<br>No excuses.<small>ROUTES BY PUNERUNNERS · GUIDES BY PUNE TREKKERS</small></div></div>
-<nav class="chips" aria-label="Collections"><a class="chip" href="${HILLS_PATH}">3D map of forts and hills</a>${COLLECTIONS.filter((c) => rows.filter(c.test).length >= 2).map((c) => `<a class="chip" href="/outdoors/${c.slug}/">${esc(c.h1)}</a>`).join('')}</nav>
+<nav class="chips" aria-label="Collections"><a class="chip" href="${RUN_PATH}">Best time to run</a><a class="chip" href="${HILLS_PATH}">3D map of forts and hills</a>${COLLECTIONS.filter((c) => rows.filter(c.test).length >= 2).map((c) => `<a class="chip" href="/outdoors/${c.slug}/">${esc(c.h1)}</a>`).join('')}</nav>
 <section class="section" id="runs"><div class="section-head"><h2>Where can I run in Pune?</h2><p>Plotted by PuneRunners Club on OpenStreetMap data. Mapped, not run-tested: footpaths, traffic and lighting are unchecked.</p></div><div class="grid">${runs.map(outdoorCard).join('')}</div></section>
 <section class="section" id="treks"><div class="section-head"><h2>Which treks and day trips are near Pune?</h2><p>Nearest first. Distances and drive times are from Pune Trekkers' volunteer-written guides.</p></div><div class="grid">${treks.map(outdoorCard).join('')}</div></section>
 ${faqSection(outdoorsFaq(runs, treks), 'Questions about runs and treks')}`;
@@ -660,6 +661,10 @@ export function build({ outDir = join(root, 'public'), log = () => {}, dryRun = 
   if (!dryRun && existsSync(outDir2)) rmSync(outDir2, { recursive: true });
   out('/outdoors/', page({ path: '/outdoors/', title: 'Running routes in Pune and treks near Pune, with distances | Peak Pune', description: `${outdoors.filter((r) => !isTrek(r)).length} running loops inside Pune and ${outdoors.filter(isTrek).length} treks and day trips nearby, with distance from Pune, drive time and difficulty from PuneRunners and Pune Trekkers.`, main: outdoorsIndex(outdoors), crumbs: [['Outdoors', '/outdoors/']], ld: [faqLd(outdoorsFaq(outdoors.filter((r) => !isTrek(r)), outdoors.filter(isTrek))), { '@type': 'ItemList', name: 'Runs and treks in and near Pune', numberOfItems: outdoors.length, itemListElement: outdoors.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: `${SITE_URL}/outdoors/${slugOut(r)}/` })) }] }));
   urls.push(['/outdoors/', null]);
+  const loops = outdoors.filter((r) => !isTrek(r)).sort((a, b) => a.distance_km - b.distance_km);
+  const races = RADAR_PICKS.filter((p) => /run|marathon/i.test(p.name) && Date.parse(p.expires_at) >= buildNow());
+  out(RUN_PATH, page({ path: RUN_PATH, title: RUN_TITLE, description: RUN_DESCRIPTION, crumbs: [['Run Pune', RUN_PATH]], main: `${runMain({ loops, loopCards: loops.map(outdoorCard).join(''), raceCards: races.map(radarCard).join('') })}<script type="module" src="${assetUrl('/run.js')}"></script>` }));
+  urls.push([RUN_PATH, null]);
   const onHills = new Set(hillsData(outdoors).map((h) => h.slug));
   for (const r of outdoors) {
     const path = `/outdoors/${slugOut(r)}/`;
