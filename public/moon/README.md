@@ -1,6 +1,6 @@
 # /moon/ assets, used by the 3D Moon on `/sky/`
 
-`three.js` is also used by `/hills/hills.js`. If you rebuild it, raise the `?v=` number where `hills.js` imports it.
+`three.js` is also used by `/hills/hills.js` and `/ring.js` (`/groups/` and `/links/`). If you rebuild it, raise the `?v=` number where both import it.
 
 - `moon.js`: hand-written. Loads the files below only when the Moon is close to the screen.
 - `three.js`: three.js r188 (MIT, `three-LICENSE.txt`), from the `three` npm package (devDependency), cut down to the parts used here.

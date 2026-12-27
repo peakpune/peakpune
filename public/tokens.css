@@ -656,6 +656,7 @@ html{scroll-padding-top:88px}
   @keyframes pp-rise{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
   @media print{.pre-rise{opacity:1}}
 
+  .lk-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
   /* Hover and press: the brand's hard ink shadow, quick and flat */
   a.category{transition:transform .15s,box-shadow .15s,outline-color .15s}
   a.category:hover,a.category:focus-visible{transform:translate(-3px,-3px);box-shadow:var(--lift)}
@@ -665,3 +666,11 @@ html{scroll-padding-top:88px}
   .site-header details[open]>div,.site-header details[open]>nav{animation:pp-drop .16s ease-out}
   @keyframes pp-drop{from{opacity:0;translate:0 -6px}}
 }
+
+/* 3D plates at the top of /groups/ and /links/ (public/ring.js). Space is held only where the script can fill it. */
+@media (scripting:enabled){
+  .lk .mark-wrap:not(.flat){display:flex;align-items:center;justify-content:center;height:240px;touch-action:pan-y;cursor:grab}
+}
+.lk .mark-wrap canvas{display:block}
+.lk .ring-pause{margin:0 auto var(--s5)}
+.lk h1+.note{margin-top:var(--s3)}
