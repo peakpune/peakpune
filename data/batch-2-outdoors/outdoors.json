@@ -887,7 +887,7 @@
   "distance_km": null,
   "difficulty": "Easy",
   "lit_at_night": "UNKNOWN",
-  "distance_from_pune_km": 35,
+  "distance_from_pune_km": 30,
   "travel_time_text": "under an hour by road",
   "trek_time_text": "About 45 minutes to 1 hour up",
   "start_point": "Ghorawadi, near Somatane on the old Mumbai–Pune highway",
@@ -920,10 +920,10 @@
    },
    {
     "field": "distance_from_pune_km",
-    "value": 35,
+    "value": 30,
     "source_url": "https://punetrekkers.org/treks-near-pune/ghoradeshwar",
     "source_type": "primary",
-    "checked_at": "2026-11-13",
+    "checked_at": "2026-12-27",
     "corroborated": false
    },
    {

@@ -86,7 +86,10 @@ test('motion: only for people who have not asked for less, and never fighting th
   // The scroll reveal moves `translate`, so the hover lift (`transform`) keeps working on revealed cards.
   const rise = block.match(/@keyframes pp-rise\{[^}]*\}[^}]*\}/)[0];
   assert.match(rise, /translate:/); assert.doesNotMatch(rise, /transform/);
-  // Content without scroll-driven animation support is simply shown, and the main heading is never animated.
-  assert.match(block, /@supports \(animation-timeline:view\(\)\)\{[^}]*animation-timeline:view\(\)/);
+  // Nothing is hidden unless app.js runs and motion is welcome, and then only below the first screen. The main heading is never animated.
+  assert.doesNotMatch(outside, /pre-rise/);
+  for (const [f, html] of pages) assert.doesNotMatch(html, /class="[^"]*pre-rise/, f);
+  const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+  assert.match(app, /prefers-reduced-motion: reduce/); assert.match(app, /top > innerHeight\) \{ el\.classList\.add\('pre-rise'\)/);
   assert.doesNotMatch(block, /(^|[,{\s])h1[\s,{]/);
 });
