@@ -31,5 +31,7 @@ test('run planner: laps and times', () => {
 test('/run/ lists every loop, links the club, and says who organises runs', () => {
   const html = readFileSync(new URL('../public/run/index.html', import.meta.url), 'utf8');
   assert.equal(html.match(/data-name="/g).length, 8);
+  assert.match(html, /id="baddies"/);
+  assert.match(readFileSync(new URL('../public/baddies/index.html', import.meta.url), 'utf8'), /href="\/run\/#baddies"/);
   assert.match(html, /Peak Pune does not organise runs/); assert.doesNotMatch(html, /undefined|NaN/);
 });
