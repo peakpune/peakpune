@@ -1,14 +1,14 @@
 // Pune Metro guide service worker. Registered with scope /PuneMetroguide/ only.
 // It serves the guide's own files from a versioned cache so the guide and planner work offline.
 // It never handles a request that is not in its precache list, so nothing else on the site is touched.
-const CACHE = 'pp-metro-3f173a7fcb';
+const CACHE = 'pp-metro-9afdc0d9e6';
 const PRECACHE = [
  "/PuneMetroguide/",
  "/icon.svg",
  "/site.webmanifest",
- "/tokens.css?v=7dd6df2594ca",
+ "/tokens.css?v=ed129f5b3f7b",
  "/PuneMetroguide/metro.840b63bc48.css",
- "/app.js?v=d4bd5b3ef6b8",
+ "/app.js?v=08dd9ba6ee79",
  "/PuneMetroguide/guide.9a948d4b28.js",
  "/PuneMetroguide/planner.5da05c7954.js",
  "/fonts/fraunces.woff2?v=1791145ed379",

@@ -41,7 +41,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       target.addEventListener('animationend', (e) => { if (e.target === target) { target.classList.remove('rise'); target.style.animationDelay = ''; } });
     });
   });
-  document.querySelectorAll('.grid>*,.tiles>*,.radar-cards>*,.steps>*,.faq-item,.section-head,.partners>*,.cal-group,.cal-updates li').forEach((el) => {
+  document.querySelectorAll('.grid>*,.tiles>*,.radar-cards>*,.steps>*,.faq-item,.section-head,.partners>*,.cal-group,.cal-updates li,.lk-list>*').forEach((el) => {
     if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('pre-rise'); seen.observe(el); }
   });
 }
