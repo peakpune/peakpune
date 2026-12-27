@@ -1,0 +1,33 @@
+{
+ "read_on": "2026-12-27",
+ "note": "Forts and peaks: positions from punetrekkers.org. A slug that is also in batch-2-outdoors takes its other details from there. City hills: positions from OpenStreetMap.",
+ "treks": [
+  {"slug": "alang-madan-kulang", "lat": 19.58196, "lon": 73.66098, "name": "Alang, Madan and Kulang", "difficulty": "Challenging", "trek_time_text": "Two full days for all three forts", "distance_text": "About 220 km, 5–6 hours by road", "distance_from_pune_km": 220, "start_point": "Ambewadi, near Ghoti", "best_months": "October to February", "url": "https://punetrekkers.org/treks-near-pune/alang-madan-kulang"},
+  {"slug": "chanderi-fort", "lat": 19.06434, "lon": 73.24581},
+  {"slug": "ghoradeshwar", "lat": 18.692, "lon": 73.70581},
+  {"slug": "harihar-fort", "lat": 19.90607, "lon": 73.47215, "name": "Harihar Fort", "difficulty": "Challenging", "trek_time_text": "2–3 hours up from Harshewadi or Nirgudpada", "distance_text": "About 230 km, 5–6 hours by road", "distance_from_pune_km": 230, "start_point": "Harshewadi or Nirgudpada, near Trimbakeshwar", "best_months": "September to February", "url": "https://punetrekkers.org/treks-near-pune/harihar-fort"},
+  {"slug": "harishchandragad", "lat": 19.39145, "lon": 73.79387},
+  {"slug": "jivdhan-fort", "lat": 19.27727, "lon": 73.68711},
+  {"slug": "kalavantin-durg-prabalgad", "lat": 18.98285, "lon": 73.21985},
+  {"slug": "kalsubai-peak", "lat": 19.60031, "lon": 73.71095},
+  {"slug": "korigad-fort", "lat": 18.62028, "lon": 73.38611, "name": "Korigad Fort", "difficulty": "Easy", "trek_time_text": "30 minutes to 1 hour up from Peth Shahpur", "distance_text": "About 85 km, 2–2.5 hours by road", "distance_from_pune_km": 85, "start_point": "Peth Shahpur", "best_months": "July to February", "url": "https://punetrekkers.org/treks-near-pune/korigad-fort"},
+  {"slug": "lohagad-fort", "lat": 18.70987, "lon": 73.476},
+  {"slug": "purandar-fort", "lat": 18.28008, "lon": 73.9743, "name": "Purandar Fort", "difficulty": "Easy", "trek_time_text": "1 to 1.5 hours up from the Army checkpoint", "distance_text": "About 48 km, 1.5–2 hours by road", "distance_from_pune_km": 48, "start_point": "Narayanpur", "best_months": "October to February", "url": "https://punetrekkers.org/treks-near-pune/purandar-fort"},
+  {"slug": "rajgad-fort", "lat": 18.24524, "lon": 73.68289},
+  {"slug": "rajmachi-fort", "lat": 18.8306, "lon": 73.39504, "name": "Rajmachi Fort", "difficulty": "Moderate", "trek_time_text": "4–5 hours from Lonavala", "distance_text": "About 70 km to Lonavala, 1.5–2 hours", "distance_from_pune_km": 70, "start_point": "Udhewadi (Rajmachi village), reached from Lonavala or Kondivade", "best_months": "June to February; late May for fireflies", "url": "https://punetrekkers.org/treks-near-pune/rajmachi-fort"},
+  {"slug": "ratangad-fort", "lat": 19.50019, "lon": 73.70219},
+  {"slug": "rohida-fort", "lat": 18.10283, "lon": 73.82082},
+  {"slug": "shivneri-fort", "lat": 19.19836, "lon": 73.85648, "name": "Shivneri Fort", "difficulty": "Easy", "trek_time_text": "45 minutes to 1 hour up by the steps", "distance_text": "About 95 km, 2–2.5 hours by road", "distance_from_pune_km": 95, "start_point": "Junnar", "best_months": "July to February", "url": "https://punetrekkers.org/treks-near-pune/shivneri-fort"},
+  {"slug": "sinhagad-fort", "lat": 18.36519, "lon": 73.75499},
+  {"slug": "sudhagad-fort", "lat": 18.54039, "lon": 73.32063},
+  {"slug": "tikona-fort", "lat": 18.63198, "lon": 73.5125, "name": "Tikona Fort", "difficulty": "Easy", "trek_time_text": "About 1 hour up from Tikona Peth", "distance_text": "About 50 km, 1.5–2 hours by road", "distance_from_pune_km": 50, "start_point": "Tikona Peth", "best_months": "July to February", "url": "https://punetrekkers.org/treks-near-pune/tikona-fort"},
+  {"slug": "torna-fort", "lat": 18.27572, "lon": 73.62264},
+  {"slug": "tung-fort", "lat": 18.65984, "lon": 73.4636},
+  {"slug": "visapur-fort", "lat": 18.72176, "lon": 73.49276}
+ ],
+ "city": [
+  {"slug": "parvati", "name": "Parvati", "lat": 18.49762, "lon": 73.84708, "about": "Temple hill in the south of the city.", "osm": "way/264282504"},
+  {"slug": "vetal-tekdi", "name": "Vetal Tekdi", "lat": 18.52556, "lon": 73.81534, "about": "The hill between Kothrud, Pashan and Senapati Bapat Road.", "osm": "node/1065052584", "href": "/outdoors/vetal-tekdi-arai-hill-loop/", "link": "Running loop"},
+  {"slug": "baner-hill", "name": "Baner Hill", "lat": 18.54932, "lon": 73.78643, "about": "The hill between Baner and Pashan.", "osm": "node/1063819028", "href": "/outdoors/pashan-baner-hill-loop/", "link": "Running loop"}
+ ]
+}
