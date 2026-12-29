@@ -70,6 +70,11 @@ const HAND = {
   nightout: ['NightOut', 'What is open in the night', 'Pune after midnight: 24-hour spots, late food and bars, with hours and maps.', 'sky'],
   sky: ['Sky', 'Pune sky calendar', 'Moon phases, eclipses, planets and meteor showers for the next 3 months.', 'sky'],
   punemetroguide: ['Metro guide', 'Pune Metro guide', 'Lines, stations, fares and an offline journey planner.', 'metro'],
+  'one-day-in-pune': ['Day machine', 'One day in Pune', 'Pull the lever and get a full day out, picked from hundreds of real places.', 'calendar'],
+  tools: ['Tools', 'Free Pune tools', 'Metro planner, 3D fort map, ward finder, best time to run and more.', 'compass'],
+  'food-check': ['Food check', 'Is this Pune restaurant safe?', 'Check its food licence, or report a dirty kitchen.', 'tags'],
+  run: ['Running', 'Run Pune', 'The best time to run today, city loops and a pace planner.', 'mountain'],
+  pmc: ['City', 'Who runs Pune', 'Find your ward, your corporators and your ward office.', 'people'],
   404: ['404', 'Closed 1 to 4', 'This page is closed, possibly forever.', 'closed'],
 };
 const pages = [];
@@ -83,6 +88,7 @@ mkdirSync(join(root, 'public/og'), { recursive: true });
 let n = 0;
 for (const pg of pages) {
   const slug = ogSlug(pg.path);
+  if (process.env.ONLY && !process.env.ONLY.split(',').includes(slug)) continue; // ONLY=run,pmc makes just those
   if (pg.path === '/stops/') continue; // redirect page, noindex
   let tag, headline, line, motif;
   if (HAND[slug]) [tag, headline, line, motif] = HAND[slug];
@@ -102,7 +108,7 @@ for (const pg of pages) {
 *{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:${PAPER};color:${INK};font-family:Inter,sans-serif;position:relative;overflow:hidden}
 .bar{position:absolute;left:72px;top:56px;font:800 40px Fraunces,Georgia,serif}.bar b{color:${BRICK}}
 .tag{position:absolute;left:72px;top:150px;background:${HALDI};border:4px solid ${INK};box-shadow:5px 5px 0 ${INK};padding:6px 22px;border-radius:999px;font:700 22px Inter,sans-serif}
-h1{position:absolute;left:72px;width:640px;top:216px;margin:0;font:800 ${big}px/1.05 Fraunces,Georgia,serif;letter-spacing:-0.02em;max-height:230px;overflow:hidden}
+h1{position:absolute;left:72px;width:640px;top:216px;margin:0;font:800 ${big}px/1.05 Fraunces,Georgia,serif;letter-spacing:-0.02em;padding-bottom:16px;max-height:246px;overflow:hidden}
 p{position:absolute;left:72px;width:600px;top:458px;margin:0;font:500 26px/1.38 Inter,sans-serif;color:#50453E;max-height:72px;overflow:hidden}
 .card{position:absolute;left:748px;top:96px;width:380px;height:380px;background:${BG[motif]};border:4px solid ${INK};border-radius:28px;box-shadow:10px 10px 0 ${INK};transform:rotate(2deg);display:flex;align-items:center;justify-content:center}
 .card svg{width:320px;height:320px}
