@@ -44,4 +44,21 @@ DESCRIPTION:A mountain trail race on the Sahyadri ridges near Pune\, from 1
 URL:https://thejumpinggorilla.com/burj-mountain-trail-run/
 STATUS:CONFIRMED
 END:VEVENT
+BEGIN:VEVENT
+UID:event-pune-grand-tour-2027@peakpune.com
+DTSTAMP:20261207T000000Z
+SUMMARY:Bajaj Pune Grand Tour 2027
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270201
+LOCATION:Pune district
+DESCRIPTION:International road cycling\, one stage a day. The last stage fi
+ nishes on JM Road on Sunday 31 January. See peakpune.com/grand-tour for wh
+ ere to stand. Tue 26 to Sun 31 Jan\, times not announced\, Six stages acro
+ ss Pune district.\n\nDetails: https://punegrandtour.in/\n\nSaved as a six-
+ day\, date-only entry. The organisers have not published start times. Chec
+ ked against punegrandtour.in on 2026-12-30. Where to watch and live police
+  notices: https://peakpune.com/grand-tour/
+URL:https://punegrandtour.in/
+STATUS:CONFIRMED
+END:VEVENT
 END:VCALENDAR

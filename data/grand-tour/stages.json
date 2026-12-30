@@ -1,0 +1,368 @@
+{
+ "checked_at": "2026-12-30",
+ "note": "Dates, places, distances and climbing are read from the organisers' official stage maps and stage pages. start_time stays null until the organisers or the police publish it: put it as \"12:30\" (24-hour, India time) and rebuild.",
+ "sources": [
+  "https://punegrandtour.in/",
+  "https://punegrandtour.in/season-02-stage-1-ladies-club-nanded-city/",
+  "https://punegrandtour.in/season-02-stage-2-baramati-saswad/",
+  "https://punegrandtour.in/season-02-stage-3-junnar-rajgurunagar/",
+  "https://punegrandtour.in/season-02-stage-4-alandi-lonavala/",
+  "https://punegrandtour.in/season-02-stage-5-lonavala-hinjewadi/",
+  "https://punegrandtour.in/season-02-stage-6-pcmc-pmc/",
+  "https://punegrandtour.in/wp-content/uploads/2026/12/Stage-01-2027.jpg",
+  "https://punegrandtour.in/wp-content/uploads/2026/12/Stage-02-2027.jpg",
+  "https://punegrandtour.in/wp-content/uploads/2026/12/Stage-03-2027.jpg",
+  "https://punegrandtour.in/wp-content/uploads/2026/12/Stage-04-2027.jpg",
+  "https://punegrandtour.in/wp-content/uploads/2026/12/Stage-05-2027.jpg",
+  "https://punegrandtour.in/wp-content/uploads/2026/12/Stage-06-2027.jpg"
+ ],
+ "stages": [
+  {
+   "n": 1,
+   "date": "2027-01-26",
+   "day": "Tuesday",
+   "start": "The Ladies Club, Camp",
+   "finish": "Nanded City, Sinhgad Road",
+   "start_time": null,
+   "km": 177.36,
+   "climb_m": 2352,
+   "places": [
+    "Camp",
+    "Kondhwa",
+    "Bopgaon",
+    "Chambhali",
+    "Kodit",
+    "Narayanpur",
+    "Ketkawale",
+    "Kapurhol",
+    "Kasurdi",
+    "Sangamner",
+    "Lavheri",
+    "Kambare Bk",
+    "Kurunji",
+    "Dere",
+    "Pal",
+    "Vejeghar",
+    "Khodad",
+    "Velhe Bk",
+    "Pabe",
+    "Lashirgaon",
+    "Vinzar",
+    "Karanjawane",
+    "Wangani",
+    "Kusgaon",
+    "Khed Shivapur",
+    "Kondanpur",
+    "Ghera Sinhagad",
+    "Khadakwasla"
+   ],
+   "page": "https://punegrandtour.in/season-02-stage-1-ladies-club-nanded-city/",
+   "map": "https://punegrandtour.in/wp-content/uploads/2026/12/Stage-01-2027.jpg",
+   "see": [
+    {
+     "spot": "The Ladies Club, Camp",
+     "why": "See the whole race roll out together.",
+     "go": "Metro Line 2 to Pune Railway Station, then a short auto ride to Camp."
+    },
+    {
+     "spot": "Nanded City, Sinhgad Road",
+     "why": "The first finish of the tour.",
+     "go": "No Metro nearby: the closest open station, Vanaz, is about 5.5 km away in a straight line. Go early by bus or auto and walk the last part."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2027-01-27",
+   "day": "Wednesday",
+   "start": "Tiranga Circle, Baramati",
+   "finish": "Saswad Municipal Council, Saswad",
+   "start_time": null,
+   "km": 154.0,
+   "climb_m": 1212,
+   "places": [
+    "Indapur Chowk",
+    "Kasba",
+    "Khandobanagar",
+    "Medad",
+    "Karhavagaj",
+    "Jalgaon Kadepathar",
+    "Malwadi",
+    "Tardoli",
+    "Morgaon",
+    "Murti",
+    "Modhave",
+    "Choudharwadi",
+    "Nira",
+    "Pimpre",
+    "Thopatewadi",
+    "Pisurti",
+    "Kamathwadi",
+    "Walhe",
+    "Daundaj Gaon",
+    "Station Nagar",
+    "Jejuri",
+    "Jejuri Rural",
+    "Sakurde",
+    "Pingori",
+    "Adachiwadi",
+    "Harni",
+    "Parinche",
+    "Mahur",
+    "Mandhar",
+    "Dhankawadi",
+    "Kaldari",
+    "Panwadi",
+    "Supe"
+   ],
+   "page": "https://punegrandtour.in/season-02-stage-2-baramati-saswad/",
+   "map": "https://punegrandtour.in/wp-content/uploads/2026/12/Stage-02-2027.jpg",
+   "see": [
+    {
+     "spot": "Saswad",
+     "why": "The finish, and the closest point to Pune on this stage.",
+     "go": "By road from Pune. Reach Saswad before the roads close and stay until they open."
+    },
+    {
+     "spot": "Jejuri",
+     "why": "The race loops around the town, past the halfway point.",
+     "go": "By road, or by train to Jejuri station. Check train times before you go."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2027-01-28",
+   "day": "Thursday",
+   "start": "Chhatrapati Shivaji Maharaj Square, Junnar",
+   "finish": "HRM College, Rajgurunagar",
+   "start_time": null,
+   "km": 130.34,
+   "climb_m": 1855,
+   "places": [
+    "Somatwadi",
+    "Nirgude",
+    "Botarde",
+    "Ralegaon",
+    "Hivare Tarf Minher",
+    "Borghar",
+    "Vachape",
+    "Amade",
+    "Kondhare",
+    "Nanavade",
+    "Tale Ghar",
+    "Rajpur",
+    "Karkudi",
+    "Shirgaon",
+    "Moroshi",
+    "Dhamangaon Kh",
+    "Ghotavadi",
+    "Kude Bk",
+    "Parsul",
+    "Supe",
+    "Adgaon",
+    "Palu",
+    "Hedruj",
+    "Ahire",
+    "Pait",
+    "Talavade",
+    "Gargotwadi",
+    "Kadus",
+    "Donde",
+    "Chandoli"
+   ],
+   "page": "https://punegrandtour.in/season-02-stage-3-junnar-rajgurunagar/",
+   "map": "https://punegrandtour.in/wp-content/uploads/2026/12/Stage-03-2027.jpg",
+   "see": [
+    {
+     "spot": "Rajgurunagar",
+     "why": "The finish, and the closest point to Pune on this stage.",
+     "go": "By road on the Pune to Nashik highway. Leave plenty of time."
+    },
+    {
+     "spot": "Junnar",
+     "why": "The start, in the old town.",
+     "go": "A long drive from Pune. Better if you are staying near Junnar."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2027-01-29",
+   "day": "Friday",
+   "start": "Shree Sant Dnyaneshwar Vidyalaya and Junior College, Alandi",
+   "finish": "Bhagwan Mahavir Chowk, Lonavala",
+   "start_time": null,
+   "km": 175.44,
+   "climb_m": 1756,
+   "places": [
+    "Bhosari",
+    "Chikhali",
+    "Nighoje",
+    "Bhamboli",
+    "Badhalwadi",
+    "Mangarul",
+    "Nigade",
+    "Kalhat",
+    "Kivale",
+    "Kune Ansute",
+    "Pimpari",
+    "Sawale",
+    "Khandi",
+    "Kusur",
+    "Kambare Andar Mawal",
+    "Nagathali",
+    "Vadeshwar",
+    "Takawe Bk",
+    "Kacharewadi",
+    "Nanoli",
+    "Nane",
+    "Kambare N.m.",
+    "Vadavali",
+    "Khandshi",
+    "Valakh",
+    "Takawe Kh",
+    "Waksai",
+    "Valvan"
+   ],
+   "page": "https://punegrandtour.in/season-02-stage-4-alandi-lonavala/",
+   "map": "https://punegrandtour.in/wp-content/uploads/2026/12/Stage-04-2027.jpg",
+   "see": [
+    {
+     "spot": "Bhosari",
+     "why": "Early in the race, inside the city.",
+     "go": "Metro Line 1 to Nashik Phata (Bhosari), then an auto towards Bhosari."
+    },
+    {
+     "spot": "Lonavala",
+     "why": "The finish. The race also starts here the next day.",
+     "go": "Train from Pune to Lonavala station. Check train times before you go."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2027-01-30",
+   "day": "Saturday",
+   "start": "Bhagwan Mahavir Chowk, Lonavala",
+   "finish": "TCS Circle, Hinjewadi",
+   "start_time": null,
+   "km": 136.82,
+   "climb_m": 2119,
+   "places": [
+    "Khondagewadi",
+    "Kurvande",
+    "Ambavne",
+    "Majgaon",
+    "Tail Baila Phata",
+    "Bhambhurde",
+    "Aadgaon",
+    "Nive",
+    "Tamhini",
+    "Mugaon",
+    "Dasve",
+    "Admal",
+    "Mose Bk",
+    "Varasgaon",
+    "Jambhali",
+    "Davaje",
+    "Jatede",
+    "Bharekar Wadi",
+    "Uravade",
+    "Pirangut",
+    "Ghotavade",
+    "Hinjewadi Phase 3"
+   ],
+   "page": "https://punegrandtour.in/season-02-stage-5-lonavala-hinjewadi/",
+   "map": "https://punegrandtour.in/wp-content/uploads/2026/12/Stage-05-2027.jpg",
+   "see": [
+    {
+     "spot": "TCS Circle, Hinjewadi Phase 3",
+     "why": "The finish, on a Saturday.",
+     "go": "Metro Line 3 towards Maan, then walk or take an auto. Some Line 3 stations may still be closed, so check the Metro guide."
+    },
+    {
+     "spot": "Lonavala",
+     "why": "The start, in the hills.",
+     "go": "Train from Pune to Lonavala station. Check train times before you go."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2027-01-31",
+   "day": "Sunday",
+   "start": "Pune International Exhibition and Convention Centre, Moshi",
+   "finish": "Balgandharv Rang Mandir, JM Road",
+   "start_time": null,
+   "km": 185.69,
+   "climb_m": 1066,
+   "places": [
+    "Chikhali",
+    "Spine Road",
+    "Bhakti Shakti",
+    "Ravet",
+    "Sant Tukaram Maharaj Bridge",
+    "Tathawade",
+    "Balewadi (Shree Shiv Chhatrapati Sports Complex)",
+    "Pashan",
+    "Aundh",
+    "Pimple Nilakh",
+    "Wakad",
+    "Sathe Colony",
+    "Nigdi",
+    "KSB Chowk",
+    "Bhosari",
+    "Chinchwad",
+    "Rahatani",
+    "Pimple Saudagar",
+    "Rakshak Chowk",
+    "Rajiv Gandhi Bridge",
+    "University Chowk",
+    "Kothrud",
+    "Karve Nagar",
+    "DP Road",
+    "Navi Peth",
+    "Sarasbaug",
+    "Bibwewadi",
+    "Ganga Dham",
+    "Market Yard",
+    "Seven Loves Chowk",
+    "Sadhu Vaswani Chowk",
+    "Collector Office",
+    "Shaniwar Wada",
+    "PMC",
+    "JM Road"
+   ],
+   "page": "https://punegrandtour.in/season-02-stage-6-pcmc-pmc/",
+   "map": "https://punegrandtour.in/wp-content/uploads/2026/12/Stage-06-2027.jpg",
+   "see": [
+    {
+     "spot": "JM Road, near Balgandharv Rang Mandir",
+     "why": "The last finish. The official map shows two closing laps between Aundh, University Chowk and JM Road, so the riders come past more than once.",
+     "go": "Metro Line 2 to Chhatrapati Sambhaji Udyan, on JM Road."
+    },
+    {
+     "spot": "University Chowk and Aundh",
+     "why": "On the same closing laps, so the riders come past more than once.",
+     "go": "Metro Line 3 to Savitribai Phule Pune University or Aundh. Check that the station is open."
+    },
+    {
+     "spot": "Shaniwar Wada",
+     "why": "The race passes one of Pune’s best-known places.",
+     "go": "Metro Line 2 to PMC or Line 1 to Kasba Peth. Both are about 500 m away."
+    },
+    {
+     "spot": "Sarasbaug",
+     "why": "A park beside the route: good with children.",
+     "go": "Metro Line 1 to Swargate, about 500 m away."
+    },
+    {
+     "spot": "KSB Chowk, Pimpri-Chinchwad",
+     "why": "The route crosses here more than once.",
+     "go": "Metro Line 1 to PCMC, about 600 m away."
+    }
+   ]
+  }
+ ]
+}
