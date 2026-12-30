@@ -70,6 +70,7 @@ const HAND = {
   nightout: ['NightOut', 'What is open in the night', 'Pune after midnight: 24-hour spots, late food and bars, with hours and maps.', 'sky'],
   sky: ['Sky', 'Pune sky calendar', 'Moon phases, eclipses, planets and meteor showers for the next 3 months.', 'sky'],
   punemetroguide: ['Metro guide', 'Pune Metro guide', 'Lines, stations, fares and an offline journey planner.', 'metro'],
+  'grand-tour': ['26 to 31 January 2027', 'Watch the Pune Grand Tour', 'Six stages: where to stand, how to get there, and live police notices.', 'map'],
   'one-day-in-pune': ['Day machine', 'One day in Pune', 'Pull the lever and get a full day out, picked from hundreds of real places.', 'calendar'],
   tools: ['Tools', 'Free Pune tools', 'Metro planner, 3D fort map, ward finder, best time to run and more.', 'compass'],
   'food-check': ['Food check', 'Is this Pune restaurant safe?', 'Check its food licence, or report a dirty kitchen.', 'tags'],
