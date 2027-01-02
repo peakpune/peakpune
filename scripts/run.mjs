@@ -6,6 +6,13 @@ export const RUN_DESCRIPTION = 'The best hours to run in Pune today by heat, rai
 
 const TOOLS = [['Routes with GPX', 'Every loop on a map, with a file for your watch.', '/routes/'], ['Race calendar', 'Races in and around Pune, with registration links.', '/races/'], ['Start running', 'A beginner guide written for Pune.', '/guides/beginner-running-pune/'], ['Weekly workouts', 'Build a free week of running and strength.', '/runnersworkout/'], ['Race fuel', 'Work out carbs and sodium, with Indian food.', '/runnersfuel/'], ['Join the club', 'Free, and every pace is welcome.', '/join/']];
 
+/** One line for people searching for a 5 mile loop: the two mapped loops closest to it, with their real distances. */
+export function fiveMileLine(loops) {
+  const off = (r) => Math.abs(r.distance_km - 8.05);
+  const near = [...loops].sort((a, b) => off(a) - off(b)).slice(0, 2);
+  return `<p style="margin-bottom:var(--s3)">Want a 5 mile (8 km) loop? The closest are ${near.map((r) => `<a href="/outdoors/${r.id.replace(/^run-/, '')}/">${esc(r.name)}</a>, ${r.distance_km} km (${(r.distance_km / 1.609344).toFixed(1)} miles)`).join(', and ')}.</p>`;
+}
+
 /** `loopCards` and `raceCards` are ready-made cards from build.mjs; `loops` are the same loops as data. */
 export function runMain({ loops, loopCards, raceCards }) {
   const pick = loops.find((r) => r.distance_km > 5) ?? loops[0];
@@ -28,7 +35,7 @@ export function runMain({ loops, loopCards, raceCards }) {
 <label class="full"><span>Your pace: <output id="run-pace-text" for="run-pace">7:00 per km</output></span><input id="run-pace" type="range" min="210" max="720" step="5" value="420"></label></form>
 <div class="run-track" aria-hidden="true"><svg width="240" height="120" viewBox="0 0 240 120" fill="none" stroke="var(--ink)" stroke-width="2"><path d="M60 12H180A48 48 0 0 1 180 108H60A48 48 0 0 1 60 12" stroke-dasharray="6 6"/></svg><i id="run-dot"></i></div>
 <p class="lede" id="run-answer" aria-live="polite">The planner needs JavaScript. The loops and their distances are listed below.</p><p id="run-races"></p></section>
-<section class="section" id="loops"><div class="section-head"><h2>Loops in the city</h2><p>Plotted by PuneRunners Club on OpenStreetMap data. Mapped, not run-tested: check footpaths, traffic and lighting yourself.</p></div><div class="grid">${loopCards}</div></section>
+<section class="section" id="loops"><div class="section-head"><h2>Loops in the city</h2><p>Plotted by PuneRunners Club on OpenStreetMap data. Mapped, not run-tested: check footpaths, traffic and lighting yourself.</p></div>${fiveMileLine(loops)}<div class="grid">${loopCards}</div></section>
 <section class="section" id="baddies"><div class="section-head"><h2>Baddies who run</h2><p>For the girls and women of Pune who run, or want to. Any pace, any outfit, walk breaks included.</p></div>
 <div class="grid">
 <article class="card"><div class="inner"><span class="eyebrow">Your crew</span><h3>Bring the group chat</h3><p>Pick a loop and a time, share one link, and see who is in.</p><p class="actions"><a class="chip" href="/cal/">Plan a girls' run</a></p></div></article>

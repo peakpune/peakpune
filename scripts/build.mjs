@@ -3,7 +3,7 @@
 import { KP_PATH, KP_TITLE, KP_DESCRIPTION, kpMain, kpLd } from './koregaonpark.mjs';
 import { GO_PATH, GO_TITLE, GO_DESCRIPTION, goPlaces, goMain, goLd, TOOLS_PATH, TOOLS_TITLE, TOOLS_DESCRIPTION, toolsMain, toolsLd, FOOD_PATH, FOOD_TITLE, FOOD_DESCRIPTION, FOOD_FAQ, foodMain } from './play.mjs';
 import { GT_PATH, GT_TITLE, GT_DESCRIPTION, GT_FAQ, gtMain, gtLd } from './grand-tour.mjs';
-import { RUN_PATH, RUN_TITLE, RUN_DESCRIPTION, runMain } from './run.mjs';
+import { RUN_PATH, RUN_TITLE, RUN_DESCRIPTION, fiveMileLine, runMain } from './run.mjs';
 import { HILLS_PATH, HILLS_TITLE, HILLS_DESCRIPTION, hillsData, hillsMain } from './hills.mjs';
 import { PMC_PATH, PMC_TITLE, PMC_DESCRIPTION, pmcMain, pmcLd } from './pmc.mjs';
 import { KH_PATH, KH_TITLE, KH_DESCRIPTION, khMain, khLd } from './kharadi.mjs';
@@ -148,13 +148,19 @@ ${ctaText}
 
 // Picks the longest wording that fits a search result title (about 60 characters), richest first.
 const fitTitle = (options) => options.find((t) => t.length <= 60) || options[options.length - 1];
+// Hand-written search titles for places whose row is too thin for the generated one. State only what the row's sources support.
+const PLACE_SEO = {
+  'place-toit-pune': { title: 'Toit Pune: brewpub in Kalyani Nagar | Peak Pune', description: 'Toit Pune is a bar and brewpub in Kalyani Nagar, Pune, open since 2019, with breakfast on Sundays. Map location, official site and sources.' },
+};
 export function placeTitle(r) {
+  if (PLACE_SEO[r.id]) return PLACE_SEO[r.id].title;
   const bits = [known(r.hours) && 'timings', r.price_note && 'prices', known(r.address) && 'address'].filter(Boolean);
   const where = known(r.neighbourhood) && !r.name.includes(r.neighbourhood) ? `, ${r.neighbourhood}` : '';
   const city = `${r.name}${where}, Pune`;
   return fitTitle([`${city}${bits.length ? ': ' + bits.join(', ') : ''} | Peak Pune`, `${city}: ${bits.length ? bits.slice(0, 2).join(', ') : 'visit guide'} | Peak Pune`, `${r.name}, Pune: ${bits[0] || 'visit guide'} | Peak Pune`, `${r.name}, Pune | Peak Pune`, `${r.name}, Pune`]);
 }
 export function placeDescription(r) {
+  if (PLACE_SEO[r.id]) return PLACE_SEO[r.id].description;
   const extra = [known(r.hours) && `Hours: ${r.hours}.`, known(r.address) && `Address: ${r.address}.`].filter(Boolean).join(' ');
   return clip(`${r.summary} ${extra}`.trim(), 158);
 }
@@ -497,9 +503,15 @@ function nightoutBlock(d) {
   return `<nav class="chips" aria-label="On this page">${jump}</nav>${byArea}${groups}${rule}${how}`;
 }
 
+function nightoutSeo(d) {
+  const [allNight, food, bars] = ['all-night', 'late-food', 'bars'].map((id) => d.groups.find((g) => g.id === id).spots.length);
+  const n = allNight + food + bars;
+  return { title: `Open late in Pune: 24-hour food and late bars, ${n} places`, description: `${n} places open late in Pune: ${allNight} open 24 hours, ${food} serving food till 2 am or later, and ${bars} bars and pubs till 1:30 am. Hours, map link and source for each.` };
+}
+
 const STATIC = [
   { file: 'history', path: '/history/', fill: 'history', title: 'History of Pune: a sourced timeline in English and Marathi', description: 'A starter timeline of Pune, from stone tools on the Mutha to the modern city. Every entry cites a named source and is written in English and Marathi.', crumbs: [['History', '/history/']] },
-  { file: 'nightout', path: '/nightout/', fill: 'nightout', ctaShort: true, title: 'Pune NightOut: what is open late at night | Peak Pune', description: 'What is open in Pune at night: places listed as open 24 hours, food till 2 am and later and bars that stay open till 1:30 am, by area, with the hours and a source for each.', crumbs: [['NightOut', '/nightout/']] },
+  { file: 'nightout', path: '/nightout/', fill: 'nightout', ctaShort: true, ...nightoutSeo(JSON.parse(read('data/nightout/spots.json'))), crumbs: [['NightOut', '/nightout/']] },
   { file: 'markets', path: '/markets/', fill: 'markets', title: 'Where Pune shops: market areas and standout shops | Peak Pune', description: 'Pune shopping areas from Laxmi Road to FC Road, plus standout retail houses and food institutions, each with a source.', crumbs: [['Markets', '/markets/']] },
   { file: 'sky', path: '/sky/', title: 'Pune sky calendar: moon, eclipses, meteors | Peak Pune', description: 'What to look up for in Pune over the next 3 months: moon phases, eclipses, planets, meteor showers and bright stars, calculated for Pune with times in IST.', crumbs: [['Sky', '/sky/']] },
   { file: 'meetups', path: '/meetups/', fill: 'meetups', ctaShort: true, title: 'Pune communities: running, trekking, travel, cycling', description: 'Pune communities to join: PuneRunners, Pune Trekkers, Karawaan and Morning Pedal, each with a public joining page.', crumbs: [['Meetups', '/meetups/']] },
@@ -558,8 +570,8 @@ export function build({ outDir = join(root, 'public'), log = () => {}, dryRun = 
     for (const [slug, label, areas] of NIGHT_AREAS) {
       const path = `/nightout/${slug}/`;
       const { main, n, groups } = nightAreaMain(nd, label, areas, slug);
-      const head = `Open late in ${label}, Pune: food and bars`;
-      const title = head.length <= 53 ? `${head} | Peak Pune` : head; // keep the words that matter inside what search results show
+      const kind = groups.some((g) => g.id === 'bars') ? 'food and bars' : 'food';
+      const title = fitTitle([`Open late in ${label}, Pune: ${kind} | Peak Pune`, `Open late in ${label}, Pune: ${kind}`, `Open late in ${label}: ${kind}`, `Open late in ${label}`]);
       const description = `${n} place${n === 1 ? '' : 's'} in ${label}, Pune listed as open after midnight, with closing times, a Google Maps link and a source for each.`;
       const list = { '@type': 'ItemList', name: `Open late in ${label}, Pune`, itemListElement: groups.flatMap((g) => g.spots).map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: x.maps })) };
       out(path, page({ path, title, description, main, current: '/nightout/', crumbs: [['NightOut', '/nightout/'], [label, path]], ctaText: ctaShort, ld: [{ '@type': 'CollectionPage', '@id': SITE_URL + path, url: SITE_URL + path, name: title, description, isPartOf: { '@id': `${SITE_URL}/#site` } }, list] }));
@@ -690,7 +702,7 @@ export function build({ outDir = join(root, 'public'), log = () => {}, dryRun = 
   for (const c of COLLECTIONS) {
     const rs = outdoors.filter(c.test).sort(c.sort || byDrive); if (rs.length < 2) continue;
     const path = `/outdoors/${c.slug}/`;
-    out(path, page({ path, current: '/outdoors/', title: c.title, description: clip(`${rs.length} ${c.h1.toLowerCase()}: ${rs.map((r) => r.name).join(', ')}. ${c.blurb}`, 158), crumbs: [['Outdoors', '/outdoors/'], [c.h1, path]], main: `<div class="hero hero-single"><div><div class="eyebrow">Outdoors · ${rs.length} listed</div><h1>${esc(c.h1)}</h1><p class="lede">${esc(c.blurb)}</p></div></div><section class="section"><h2 class="sr-only">${esc(c.h1)}: the list</h2><div class="grid">${rs.map(outdoorCard).join('')}</div></section><section class="section"><div class="section-head"><h2>More ways to get out</h2></div><nav class="chips" aria-label="Collections">${COLLECTIONS.filter((x) => x !== c && outdoors.filter(x.test).length >= 2).map((x) => `<a class="chip" href="/outdoors/${x.slug}/">${esc(x.h1)}</a>`).join('')}</nav></section>`, ld: [{ '@type': 'ItemList', name: c.h1, numberOfItems: rs.length, itemListElement: rs.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: `${SITE_URL}/outdoors/${slugOut(r)}/` })) }] }));
+    out(path, page({ path, current: '/outdoors/', title: c.title, description: clip(`${rs.length} ${c.h1.toLowerCase()}: ${rs.map((r) => r.name).join(', ')}. ${c.blurb}`, 158), crumbs: [['Outdoors', '/outdoors/'], [c.h1, path]], main: `<div class="hero hero-single"><div><div class="eyebrow">Outdoors · ${rs.length} listed</div><h1>${esc(c.h1)}</h1><p class="lede">${esc(c.blurb)}</p></div></div><section class="section"><h2 class="sr-only">${esc(c.h1)}: the list</h2>${c.slug === 'running-routes-in-pune' ? fiveMileLine(rs) : ''}<div class="grid">${rs.map(outdoorCard).join('')}</div></section><section class="section"><div class="section-head"><h2>More ways to get out</h2></div><nav class="chips" aria-label="Collections">${COLLECTIONS.filter((x) => x !== c && outdoors.filter(x.test).length >= 2).map((x) => `<a class="chip" href="/outdoors/${x.slug}/">${esc(x.h1)}</a>`).join('')}</nav></section>`, ld: [{ '@type': 'ItemList', name: c.h1, numberOfItems: rs.length, itemListElement: rs.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: `${SITE_URL}/outdoors/${slugOut(r)}/` })) }] }));
     urls.push([path, null]);
   }
   // Discovery by Metro stop and by interest. Both read only audited rows; see scripts/discover-pages.mjs.
