@@ -35,3 +35,10 @@ test('/run/ lists every loop, links the club, and says who organises runs', () =
   assert.match(readFileSync(new URL('../public/baddies/index.html', import.meta.url), 'utf8'), /href="\/run\/#baddies"/);
   assert.match(html, /Peak Pune does not organise runs/); assert.doesNotMatch(html, /undefined|NaN/);
 });
+
+test('the 5 mile line names the two nearest loops with their real distances, on both pages', () => {
+  for (const p of ['run', 'outdoors/running-routes-in-pune']) {
+    const html = readFileSync(new URL(`../public/${p}/index.html`, import.meta.url), 'utf8');
+    assert.match(html, /5 mile \(8 km\) loop\? The closest are <a href="\/outdoors\/koregaon-park-kalyani-nagar-loop\/">[^<]+<\/a>, 8\.62 km \(5\.4 miles\), and <a href="\/outdoors\/sppu-campus-loop\/">[^<]+<\/a>, 7\.03 km \(4\.4 miles\)\./);
+  }
+});
